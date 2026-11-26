@@ -45,6 +45,20 @@ TICKETS = ("Provincial offences tickets", "Check a ticket, see your options, or 
 FLIC = ("Family Law Information Centres", "Free information about separation, children, child protection and court.",
         "https://www.ontario.ca/page/family-law-information-centres")
 
+CTA = ("Canadian Transportation Agency: air travel complaints",
+       "If an airline doesn't resolve a problem, people can complain to this federal agency.",
+       "https://otc-cta.gc.ca/eng/air-travel-complaints-overview")
+CCTS = ("Commission for Complaints for Telecom-television Services (CCTS)",
+        "A free, independent service for complaints about phone, internet and TV providers.",
+        "https://www.ccts-cprst.ca/for-consumers/telecom-complaints/methods-of-submitting-a-complaint/")
+
+# Next steps by policy library group (see policies.py).
+POLICY_NEXT_STEPS = {
+    "Air travel": [CTA],
+    "Phone and internet": [CCTS],
+    "Stores and returns": [CONSUMER, SMALL_CLAIMS],
+}
+
 NEXT_STEPS = {
     "Residential Tenancies Act, 2006": [LTB],
     "Employment Standards Act, 2000": [ESA_CLAIM, SMALL_CLAIMS],

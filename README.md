@@ -39,6 +39,15 @@ How it works page and in `get_laws.py`.
      (who, dates, amounts, key wording), which are shown to the person, used to
      search the laws, and given to the answer. Files are kept only for the
      browser session.
+   - **Policy library** (`policies.py`, `policies/`): for flights, phone and
+     internet, and store returns, the federal Air Passenger Protection
+     Regulations, the CRTC Wireless and Internet Codes, the Canadian
+     Transportation Agency and CCTS complaint pages, and the published policies
+     of Air Canada, WestJet, Porter, Canadian Tire, Best Buy and Walmart. Each
+     is downloaded from its official page, dated, split into sections and kept
+     in its own search collection. Answers say whether they're quoting a rule
+     companies must follow or a company's own policy. Refresh with
+     `python policies.py`.
 5. **Next steps and safety** (`help.py`): verified links to official bodies
    and free legal help; a "talk to a professional" box for serious situations;
    911 first for immediate danger.
@@ -64,10 +73,13 @@ echo "ANTHROPIC_API_KEY=your-key-here" > .env
 
 ## Limitations
 
-- Only 27 Acts and some of their regulations; no city bylaws or court decisions.
+- Only 27 Ontario Acts and some of their regulations (plus the policy library); no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.
 - Search can miss the right section when people describe problems in everyday words.
 - Translations into other languages are unofficial.
+- Company policies change; the library copies are dated and only cover the
+  companies listed. Flair, Costco and Shoppers Drug Mart couldn't be included
+  because their sites block automated reading.
 - Attached files are sent to Anthropic's API to be read. The Bridge doesn't check
   whether a document is genuine, and court decisions people upload aren't verified.
 - On Streamlit Community Cloud, "Check for updates" changes and flagged answers

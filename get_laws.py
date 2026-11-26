@@ -80,6 +80,7 @@ REGULATIONS = [
     {"citation": "O Reg 472/07", "title": "Behaviour, Discipline and Safety of Pupils", "parent": "Education Act"},
     {"citation": "O Reg 626/00", "title": "Small Claims Court Jurisdiction and Appeal Limit", "parent": "Courts of Justice Act"},
     {"citation": "O Reg 268/18", "title": "General", "parent": "Smoke-Free Ontario Act, 2017"},
+    {"citation": "O Reg 493/17", "title": "Food Premises", "parent": "Health Protection and Promotion Act"},
 ]
 
 

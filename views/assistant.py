@@ -15,7 +15,7 @@ from entropy import quick_confidence
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
                       FileProblem, to_block)
 from get_laws import REGULATIONS
-from help import ESCALATION, FAMILY_ACTS, NEXT_STEPS
+from help import ESCALATION, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS
 from search import retrieve
 from summary import build_summary, make_pdf
 from ui import GROUPS, LAWS, current_lookup, footer, law_dates, safe
@@ -76,6 +76,30 @@ def show_laws(message, lookup):
             ))
 
 
+def cited_policies(message):
+    """Policy passages from the policy library that the reply actually mentions, by source."""
+    by_source = {}
+    for p in message.get("policies", []):
+        if p["name"] in message["content"] or p["name"].split(":")[0] + ":" in message["content"]:
+            by_source.setdefault(p["name"], []).append(p)
+    return by_source
+
+
+def show_policies(message):
+    """A drop-down with the exact policy text the reply used, with its official page and date."""
+    used = cited_policies(message)
+    if not used:
+        return
+    with st.expander(f"Policies and rules used ({len(used)})", icon=":material/policy:"):
+        for name, passages in used.items():
+            first = passages[0]
+            st.markdown(f'<div class="law-title">{html.escape(name)}</div>', unsafe_allow_html=True)
+            st.caption(f"{first['kind']}. Checked on {first['checked']}. Official page: [{first['url']}]({first['url']})")
+            for p in passages:
+                st.markdown(f"**{html.escape(p['heading'])}**")
+                st.markdown(safe(p["text"]).replace("\n", "  \n"))
+
+
 def cited_acts(message):
     """The Acts an answer cites (a regulation counts as its parent Act)."""
     laws = [c["law"] for c in extract_citations(message["content"], None)]
@@ -108,7 +132,9 @@ def next_steps(i, message):
                         " A lawyer or legal clinic can look at your exact situation, and there is free help:")
             items = list(dict.fromkeys(item for r in reasons for item in ESCALATION[r][1]))
             st.markdown(links(items))
-    bodies = list(dict.fromkeys(b for act in acts for b in NEXT_STEPS.get(act, [])))[:3]
+    groups = [ps[0]["group"] for ps in cited_policies(message).values()]
+    bodies = list(dict.fromkeys([b for g in groups for b in POLICY_NEXT_STEPS.get(g, [])]
+                                + [b for act in acts for b in NEXT_STEPS.get(act, [])]))[:3]
     if bodies:
         with st.expander("Options people in your situation typically have", icon=":material/signpost:"):
             for name, what, url in bodies:
@@ -192,7 +218,7 @@ def reply_to(message, new_files=()):
         box.markdown(safe(turn["reply"]))
         return {"role": "assistant", "content": turn["reply"], "sections": turn["sections"],
                 "searched": turn["question"] if history or new_files else "", "flags": turn["flags"],
-                "documents": turn["new_documents"]}
+                "documents": turn["new_documents"], "policies": turn["policies"]}
     except MissingKeyError:
         error = ("The AI answer isn't available yet: no API key is set "
                  "(.env on my computer, or the app's Secrets settings online).")
@@ -284,7 +310,9 @@ if not messages and not new:
             "apply and explain what they say, with the exact sections. I can help with "
             + ", ".join(f"**{topic}**" for topic in TOPICS[:-1])
             + f", and **{TOPICS[-1]}**. You can also attach letters, notices, leases, pay stubs, "
-            "photos or screenshots of texts with the paperclip in the chat box, and I'll read them."
+            "photos or screenshots of texts with the + in the chat box, and I'll read them. For **flights**, "
+            "**phone and internet** and **store returns**, I also check the federal rules and the official "
+            "policies of companies like Air Canada, WestJet, Porter, Canadian Tire, Best Buy and Walmart."
         )
         st.caption("Or start with one of these:")
         left, right = st.columns(2)
@@ -314,6 +342,7 @@ for i, message in enumerate(messages):
             st.markdown('<span class="user-msg"></span>', unsafe_allow_html=True)  # tints the bubble
         if message["role"] == "assistant":
             show_laws(message, lookup)
+            show_policies(message)
             if not message.get("error"):
                 question = messages[i - 1]["content"] if i else ""
                 next_steps(i, message)

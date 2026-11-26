@@ -1,0 +1,42 @@
+{
+ "group": "Air travel",
+ "name": "WestJet: Baggage expenses and claims",
+ "kind": "Company policy",
+ "url": "https://www.westjet.com/en-ca/baggage/delayed-damaged/submit-expenses",
+ "about": "How to ask WestJet to pay you back for delayed or damaged bags.",
+ "checked": "2026-11-25",
+ "parts": [
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage",
+   "text": "If your baggage was delayed or damaged by WestJet, you may also request reimbursement for related reasonable, out-of-pocket expenses.  \n\n**Damage must be reported within 7 days, and delays must be reported within 21 days.**"
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Request for reimbursement",
+   "text": "Submit your request with itemized receipts, and we’ll review it based on our guidelines.  \n\nIf approved, you can choose to receive your reimbursement by electronic payment or as a Travel Bank credit in your WestJet Rewards account."
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Baggage fee refunds",
+   "text": "Fees related to mishandled bags may be eligible for a refund."
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Recommended Amounts",
+   "text": "Interim expenses:  \n\n- Up to $100 CAD/USD for the first 48 hours your bag is delayed\n- Up to an additional $150 after 48 hours, for a total of $250\n\nThis does not limit or reduce the guests' right to claim damages."
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > We don’t reimburse for:",
+   "text": "- Perishable items\n- Dangerous goods\n- Cellular roaming charges\n- Missed events or excursions\n- Lost wages\n- Missed connections to non-partner airlines or cruises\n\nSUCCESS\n\nThank you\n\nThank you for submitting your information. We will get back to you as soon as possible.\n\nOur system is temporarily unavailable and we are unable to submit your information. Please try again later.\n\nSorry about this\n\nSorry! It doesn’t look like your form was submitted. Please try again.\n\n**Have you created a baggage report and received a baggage report number?**\n\nA baggage report number is a 10-digit alpha-numeric code\n\n- Yes\n- No\n\nA baggage report number is required to submit a receipt for reimbursement. Please select an option to proceed. \n\n**Is your baggage delayed or damaged?**\n\n- Delayed\n- Damaged\n\nCreate a delayed baggage report\n\nCreate a damaged baggage report\n\n**What are you requesting reimbursement for?**\n\nIf you need reimbursement for both, you will need to complete each form separately.\n\n- Out of pocket expenses\n- Baggage fee refund"
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Contact information",
+   "text": "First name\n\nx\n\nLast name\n\nx\n\nWestJet Rewards ID\n\nx\n\nOptional\n\nPhone number\n\nx\n\nEmail address\n\nx\n\nConfirm email address\n\nx\n\nAddress line 1\n\nx\n\nAddress line 2\n\nx\n\nOptional\n\nCity\n\nx\n\nZip/postal code\n\nx\n\nState/Province\n\nx\n\nOptional\n\nCountry\n\nx"
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Flight and Baggage Information",
+   "text": "Baggage Report Number\n\nx\n\nA 10-digit alpha-numeric code\n\nReservation code\n\nx\n\n6 letters (ABCDEF) found in your itinerary. Retrieve itinerary\n\nDeparting from\n\nDeparture date\n\nFlight number\n\nx\n\nOptional\n\nFinal destination"
+  },
+  {
+   "heading": "Submit a request for reimbursement – delayed or damaged baggage > Additional information",
+   "text": "Estimated expenses reimbursement amount total\n\nx\n\nCompensation type\n\nCash equivalent, sent by email\nTravel Bank Credit\n\nWestJet specialists will determine currency based on mailing address. Guests residing outside of Canada and the United States may be eligible for a cheque or an international money order.\n\nMaximum upload file size: 20MB (JPG, GIF, PNG, PDF, XLS)\n\nAttach all receiptsPlease choose a file to upload\n\nERROR\n\nComments\n\nx\n\nOptional\nPlease itemize your receipts and give a detail description of the receipt you are claiming. If your receipt is not attached, your request will be denied.\n\nSubmit\n\nComplete a baggage fee refund form\n\nProcessing\n\nManage Cookies"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import streamlit as st
 
 from get_laws import REGULATIONS, load_saved_laws
 from help import FREE_HELP
+from policies import NOT_INCLUDED, load_policies
 from ui import GROUPS, LAWS, STATIC, number_word, footer, grid, nice_date, nice_time, read_status, section_counts
 from update_laws import update
 
@@ -91,6 +92,28 @@ st.caption("Each Act comes with the main regulations made under it (the detailed
            "not included. The speed limits regulation includes its rules but not its lists of highway stretches. "
            "Divorce itself is a federal law (the Divorce Act) and isn't included; separation, support, property "
            "and parenting under Ontario law are.")
+
+# ---- Policy library -----------------------------------------------------------
+st.write("")
+st.markdown("### Beyond Ontario law: federal rules and company policies")
+st.markdown(
+    "Some problems depend on more than Ontario law. For a lost bag, a cancelled flight, a phone contract or a "
+    "store return, The Bridge also checks a library of official rules and company policies. Each one is "
+    "downloaded from the official page and dated, and answers say which kind of rule they're quoting: a "
+    "**federal regulation** or **regulator rules** that companies must follow, or a **company policy**, which "
+    "is the company's own description of its process and can change at any time."
+)
+library = load_policies()
+for tab, group in zip(st.tabs(["Air travel", "Phone and internet", "Stores and returns"]),
+                      ["Air travel", "Phone and internet", "Stores and returns"]):
+    with tab:
+        for pol in [x for x in library if x["group"] == group]:
+            st.markdown(f"**[{pol['name']}]({pol['url']})** ({pol['kind'].lower()}, checked {pol['checked']}): "
+                        f"{pol['about']}")
+st.caption("Not included because their websites don't allow automated reading or the policy text didn't load: "
+           + "; ".join(f"{name} ({why})" for name, why in NOT_INCLUDED.items()) + ". "
+           "Restaurant questions are answered from Ontario law, including the Food Premises regulation "
+           "(O. Reg. 493/17), since restaurants don't publish policies the way airlines and stores do.")
 
 # ---- How an answer is made --------------------------------------------------
 st.write("")
@@ -207,6 +230,7 @@ st.markdown(
 - **{number_word(len(LAWS)).capitalize()} Acts and {len(REGULATIONS)} of their regulations only**, not other laws or regulations, city bylaws or court decisions.
 - **Unofficial copy.** The text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
 - **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
+- **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
 - **Search can miss a section**, especially when a problem is described in everyday words. Check the original text, and when it matters, ask a lawyer, paralegal or community legal clinic.
 """
 )

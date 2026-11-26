@@ -454,3 +454,43 @@ you get there." Same tested tech stack; everything below was added on top.
 - Tested with a sample notice PDF and a sample screenshot of texts (made-up
   test data): both read correctly, and the answer caught that a 30-day notice
   is shorter than the 60 days in s. 48(2) and that s. 48.1 compensation is owed.
+
+## 13. Beyond Ontario law: federal rules and company policies (Nov 25)
+
+- **Policy library** (`policies.py`, saved copies in `policies/`), in its own
+  search collection so the law collection and its tests are unaffected:
+  - Air travel: Air Passenger Protection Regulations (SOR/2019-150, from the
+    official Justice Laws XML), Canadian Transportation Agency complaints page,
+    Air Canada (delayed or damaged baggage; flight disruptions), WestJet
+    (baggage expenses and claims; flight interruptions), Porter (delayed or
+    damaged baggage).
+  - Phone and internet: CRTC Wireless Code and Internet Code (only the code
+    itself, split by rule, e.g. "G. Contract cancellation and extension >
+    2. Early cancellation fees"), CCTS complaints page.
+  - Stores: Canadian Tire, Best Buy Canada and Walmart Canada return policies.
+  - Company and regulator pages are read with Claude's web fetch tool, because
+    most of these sites block ordinary download scripts. The text is kept as
+    fetched (menus and footers removed), never rewritten by the AI. Every copy
+    has the date it was checked.
+  - Left out: Flair (blocks automated reading), Porter's claims page and Costco
+    (their robots rules forbid it), Shoppers Drug Mart (page loads empty).
+- **Restaurants:** answered from Ontario law. Added the Food Premises
+  regulation (O. Reg. 493/17, under the Health Protection and Promotion Act)
+  to the law collection, and a search hint ("restaurant", "dirty kitchen" ->
+  "food premises, sanitation"). Tips and service charges stay under the ESA
+  and Consumer Protection Act already covered.
+- **How answers use it:** up to 4 matching policy passages plus up to 3 official
+  rules (so a company page can't crowd out the regulation it must follow), only
+  when they're similar enough to the question (so rent questions don't get
+  airline rules). Answers cite them by full name, say whether each is a rule
+  companies must follow or the company's own policy, give the date checked,
+  and never apply one company's policy to another. A "Policies and rules used"
+  drop-down shows the exact text, official page and date; next steps link to
+  the Canadian Transportation Agency, the CCTS or Consumer Protection Ontario;
+  the lawyer PDF lists the policies used.
+- **Tests** (saved in `results/policy_test_*.json`), 6 questions: Air Canada lost
+  bag (cited APPR s. 23 and the CTA), WestJet cancellation, cancelling a cell
+  contract (exact CRTC fee limits), Best Buy TV return (30-day policy; noted
+  Ontario law gives no general right to return in-store purchases), mouse in a
+  restaurant kitchen (O. Reg. 493/17 s. 13), Flair lost luggage (said it has
+  no Flair policy and used the federal rule instead).

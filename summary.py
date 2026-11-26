@@ -153,6 +153,21 @@ def make_pdf(summary, messages):
         pdf.set_text_color(25, 25, 25)
         pdf.ln(0.8)
 
+    used = {}
+    for m in messages:
+        for pol in m.get("policies", []):
+            if m["role"] == "assistant" and (pol["name"] in m["content"] or pol["name"].split(":")[0] + ":" in m["content"]):
+                used.setdefault(pol["name"], pol)
+    if used:
+        heading("Policies and rules that apply")
+        for name, pol in used.items():
+            para(name, bold=True)
+            para(f"{pol['kind']}, checked on {pol['checked']}. These can change: check the official page.", indent=2)
+            pdf.set_text_color(90, 90, 90)
+            para(f"Official page: {pol['url']}", size=7.5, indent=2)
+            pdf.set_text_color(25, 25, 25)
+            pdf.ln(0.8)
+
     if summary["options"]:
         heading("Options the law mentions")
         bullets(summary["options"])

@@ -1,0 +1,23 @@
+question,type,correct_answer,source_section,assistant_answer,search_rewrite,sections_retrieved,source_section_retrieved,grade,judge_reason
+How much notice does my landlord need to give before raising my rent?,easy,"At least 90 days' written notice, in the form approved by the Landlord and Tenant Board. An increase without proper notice is void.",RTA 116,"Under the Residential Tenancies Act, 2006, a landlord must give at least 90 days written notice before raising your rent. This notice has to be in a form approved by the Board, and it must state that the landlord intends to increase the rent and the amount of the new rent (Residential Tenancies Act, 2006, s. 116(1), (3)).
+
+A few related points:
+
+- If the landlord does not give this notice, the rent increase is void. The landlord must give a new notice before it can take the increase (Residential Tenancies Act, 2006, s. 116(4)).
+- The landlord cannot increase rent except in accordance with this Part of the Act (Residential Tenancies Act, 2006, s. 110).
+- Rent can only be increased if at least 12 months have passed since the last increase for that tenant in that unit, or since the unit was first rented to that tenant if there has been no earlier increase (Residential Tenancies Act, 2006, s. 119(1)).
+- If you receive notice of an intended increase and do not give a notice of termination under section 47, you are deemed to have accepted whatever increase would be allowed under the Act (Residential Tenancies Act, 2006, s. 118).
+- Rent increases are also subject to a time limit for challenges: an increase is deemed lawful unless an application challenging it is made within one year after it was first charged (Residential Tenancies Act, 2006, s. 136(2)).
+
+The sections I have do not say how much notice is needed for rent increases in other situations, so I can't speak to those.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","notice of rent increase, residential complex, landlord, tenant, lawful rent increase, Residential Tenancies Act, 2006",RTA 116; RTA 110; RTA 118; RTA 119; RTA 120.1; RTA 246; RTA 136.1; RTA 136,yes,correct,"The answer gives the 90-day written notice requirement, the Board-approved form, and the rule that an increase without proper notice is void, all matching the answer key and s. 116. The extra points (ss. 110, 118, 119, 136(2)) are accurately drawn from the provided texts and don't contradict the key."
+How often can my landlord raise my rent?,easy,"Only once every 12 months: at least 12 months must pass since the last increase, or since the tenant first moved in if there hasn't been one.",RTA 119,"A landlord can raise your rent only once every 12 months. Under the law, a landlord may increase rent only if at least 12 months have passed since the day of your last rent increase in that unit. If there has been no previous increase, the 12 months count from the day you first rented the unit (Residential Tenancies Act, 2006, s. 119(1)).
+
+Some related rules:
+
+- **Notice:** The landlord must give you at least 90 days' written notice before the increase, on a form approved by the Board. An increase without this notice is void, and the landlord must give a new notice before taking it (Residential Tenancies Act, 2006, s. 116(1), (3), (4)).
+- **Amount:** Increases during a tenancy are capped at the yearly guideline unless an exception applies (Residential Tenancies Act, 2006, s. 120(1)). The sections I have do not give the guideline amount for any particular year, so I can't tell you that figure.
+- **Exceptions:** The 12-month rule does not apply to an increase agreed to for an added parking space or service under section 123. The law also allows agreed increases above the guideline for certain capital expenditures or new services, and a landlord can apply to the Board for an above-guideline increase in some cases (Residential Tenancies Act, 2006, s. 119(2), s. 121(1), s. 126(1)).
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","rent increase, frequency of rent increases, landlord, tenant, rent increase guideline, Residential Tenancies Act, 2006",RTA 120; RTA 119; RTA 116; RTA 110; RTA 126; RTA 123; RTA 121; RTA 136.1,yes,correct,"The assistant states the core rule from s. 119(1): a landlord may raise rent only after at least 12 months since the last increase, or since the tenancy began if there has been none. The extra points on notice, the guideline, and exceptions are all supported by the provided sections."
