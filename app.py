@@ -13,7 +13,8 @@ import streamlit as st
 from search import build, get_collection
 from ui import apply_style
 
-st.set_page_config(page_title="The Bridge: know your rights in Ontario", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="The Bridge: AI legal assistant for Ontario", page_icon=":material/balance:",
+                   layout="wide")
 
 
 def load_api_key():
@@ -46,12 +47,12 @@ def ensure_database():
 load_api_key()
 ensure_database()
 apply_style()
-st.logo("static/flag-canada.png", size="large", link="https://ontario-law-ai-hairmdjbph7rmavchjbpbd.streamlit.app/")
+st.logo("static/logo.svg", size="large", link="https://ontario-law-ai-hairmdjbph7rmavchjbpbd.streamlit.app/")
 
 pages = st.navigation(
     [
         st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
-        st.Page("views/assistant.py", title="Ask the assistant", icon=":material/forum:", url_path="assistant"),
+        st.Page("views/assistant.py", title="Assistant", icon=":material/forum:", url_path="assistant"),
         st.Page("views/how_it_works.py", title="How it works", icon=":material/menu_book:",
                 url_path="how-it-works"),
     ],

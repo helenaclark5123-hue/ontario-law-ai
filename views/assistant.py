@@ -43,8 +43,8 @@ SUGGESTIONS = [
     "My landlord is trying to kick me out",
     "Can my boss make me work 13 hours?",
     "Can I refuse a job I think is unsafe?",
-    "What happens if I'm caught speeding?",
-    "I hurt myself at work. Can I get paid while I recover?",
+    "Air Canada lost my bag. What can I get?",
+    "Can I cancel my cell phone contract early?",
     "My landlord won't rent to me because I have kids",
 ]
 
@@ -278,17 +278,16 @@ lookup = current_lookup()
 collected, _ = law_dates()
 
 # ---- Header -----------------------------------------------------------------
-title, action = st.columns([4, 1.3], vertical_alignment="bottom")
-with title:
-    st.markdown('<div class="eyebrow">The Bridge</div>', unsafe_allow_html=True)
-    st.markdown('<h2 class="section-title">How can I help?</h2>', unsafe_allow_html=True)
-    chips = "".join(f'<span class="chip">{group}</span>' for group in GROUPS)
-    st.markdown(f'<div class="chips">{chips}<span class="chip">Law text from {collected}</span></div>',
-                unsafe_allow_html=True)
-with action:
-    st.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True,
-              disabled=not messages)
-st.write("")
+if not messages:
+    st.markdown(
+        '<div class="chat-head"><div class="eyebrow">The Bridge · AI legal assistant</div>'
+        "<h2>What's going on?</h2>"
+        f"<p>Ontario law, federal travel and telecom rules, and company policies · Law text from {collected}</p></div>",
+        unsafe_allow_html=True,
+    )
+else:
+    _, action = st.columns([4, 1.3], vertical_alignment="bottom")
+    action.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True)
 
 # ---- Conversation -----------------------------------------------------------
 # The chat box is always pinned to the bottom, so reading it here changes nothing
@@ -304,22 +303,17 @@ if uploads and not new:
 # sent it is cleared at once instead of lingering under the new message.
 welcome = st.empty()
 if not messages and not new:
-    with welcome.container(), st.chat_message("assistant", avatar=":material/gavel:"):
+    with welcome.container():
         st.markdown(
-            "Hi! Tell me what's going on in your own words, and I'll find the Ontario laws that "
-            "apply and explain what they say, with the exact sections. I can help with "
-            + ", ".join(f"**{topic}**" for topic in TOPICS[:-1])
-            + f", and **{TOPICS[-1]}**. You can also attach letters, notices, leases, pay stubs, "
-            "photos or screenshots of texts with the + in the chat box, and I'll read them. For **flights**, "
-            "**phone and internet** and **store returns**, I also check the federal rules and the official "
-            "policies of companies like Air Canada, WestJet, Porter, Canadian Tire, Best Buy and Walmart."
+            '<p class="center muted" style="max-width:600px;margin:0 auto 1.4rem">'
+            "Describe your situation in your own words. I'll find what the law and the relevant company policies "
+            "say, and cite the source for every point. Use the + in the box below to attach a letter, notice or "
+            "photo.</p>",
+            unsafe_allow_html=True,
         )
-        st.caption("Or start with one of these:")
-        left, right = st.columns(2)
-        for i, text in enumerate(SUGGESTIONS):
-            (left if i % 2 == 0 else right).button(
-                text, key=f"suggest-{i}", on_click=suggest, args=(text,), use_container_width=True,
-            )
+        with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
+            for i, text in enumerate(SUGGESTIONS):
+                st.button(text, key=f"suggest-{i}", on_click=suggest, args=(text,))
 
 for i, message in enumerate(messages):
     with st.chat_message(message["role"], avatar=":material/gavel:" if message["role"] == "assistant" else ":material/person:"):

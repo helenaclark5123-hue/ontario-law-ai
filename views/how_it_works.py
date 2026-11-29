@@ -2,28 +2,26 @@
 made and checked, test results, keeping the law current, free legal help, and
 the limitations."""
 
-import json
-from pathlib import Path
 
 import streamlit as st
 
 from get_laws import REGULATIONS, load_saved_laws
 from help import FREE_HELP
 from policies import NOT_INCLUDED, load_policies
-from ui import GROUPS, LAWS, STATIC, number_word, footer, grid, nice_date, nice_time, read_status, section_counts
+from ui import GROUPS, LAWS, number_word, footer, grid, nice_date, nice_time, read_status, section_counts
 from update_laws import update
 
 st.markdown("<style>.block-container { max-width: 960px; }</style>", unsafe_allow_html=True)
 
-# ---- Header (photo: Queen's Park, the Legislative Assembly of Ontario) ------
+# ---- Header -----------------------------------------------------------------
 st.markdown(
-    f"""
-    <div class="page-hero" style="background: linear-gradient(90deg, rgba(11,20,36,.95) 0%,
-         rgba(11,20,36,.78) 55%, rgba(11,20,36,.35) 100%), url('{STATIC}/queens-park.jpg') center 40% / cover;">
+    """
+    <div class="page-hero">
       <div class="eyebrow">How it works</div>
       <h1>A bridge to your rights, built on the text of the law</h1>
-      <p>The Bridge never answers from memory. It looks up the actual sections of Ontario law,
-      explains only what they say, and shows you exactly where each point comes from.</p>
+      <p>The Bridge is an AI legal assistant that never answers from memory. It looks up the actual sections of
+      Ontario law and the official rules and policies that apply, explains only what they say, and shows you
+      exactly where each point comes from.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -72,7 +70,6 @@ for tab, names in zip(st.tabs(list(GROUPS)), GROUPS.values()):
             with column, st.container(border=True, key=f"card-{info['topic'].lower().replace(' ', '-')}"):
                 st.markdown(
                     f"""
-                    <div class="card-photo" style="background-image:url('{info['photo']}'); height:130px"></div>
                     <div class="card-body">
                       <div class="card-title">{info['topic']}</div>
                       <div class="card-law">{name}</div>
@@ -234,15 +231,5 @@ st.markdown(
 - **Search can miss a section**, especially when a problem is described in everyday words. Check the original text, and when it matters, ask a lawyer, paralegal or community legal clinic.
 """
 )
-
-# ---- Photo credits (required by the photos' Creative Commons licences) -----
-st.write("")
-with st.expander("Photo credits"):
-    credits = json.loads((Path(__file__).parent.parent / "static" / "photo_credits.json").read_text())
-    for file, c in credits.items():
-        st.caption(
-            f"**{c['title'].rsplit('.', 1)[0]}** by {c['artist'] or 'unknown'}, "
-            f"[{c['license']}]({c['license_url'] or c['page']}), via [Wikimedia Commons]({c['page']}). Resized."
-        )
 
 footer()

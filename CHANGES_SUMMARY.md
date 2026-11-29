@@ -494,3 +494,20 @@ you get there." Same tested tech stack; everything below was added on top.
   Ontario law gives no general right to return in-store purchases), mouse in a
   restaurant kitchen (O. Reg. 493/17 s. 13), Flair lost luggage (said it has
   no Flair policy and used the federal rule instead).
+
+## 14. A cleaner, more professional design centred on the AI assistant (Nov 29)
+
+- **Home page:** a centred headline ("AI legal assistant for Ontario", then the
+  mission line) with a box to ask a question right away (it opens the chat with
+  the question sent), suggestion pills, and a short trust line. Then "What it
+  can do" (explains your rights, reads your documents, checks company
+  policies, gets you ready for a lawyer), the numbers, the three steps, topics
+  as simple cards with example questions, and a closing call to action.
+- **No photos:** the photo hero and photo cards were replaced with clean panels
+  (the photo credits went with them).
+- **Logo:** a small red bridge mark with "The Bridge, AI legal assistant ·
+  Ontario" (`static/logo.svg`); the browser tab icon is no longer an emoji.
+- **Chat page:** a centred "What's going on?" start screen with suggestion
+  pills, including airline and phone examples.
+- **Styles** (`ui.py`): one consistent set of colours, card corners, borders
+  and spacing; red used only as an accent; layouts adjust for phones.

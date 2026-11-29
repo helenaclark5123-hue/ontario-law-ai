@@ -280,96 +280,139 @@ STYLE = """
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap');
 
 :root {
-    --navy: #0B1424; --panel: #111D33; --panel-2: #14223A; --line: #24344F;
-    --text: #E6EBF2; --muted: #9AA7BA; --red: #D52B1E; --red-soft: #F2A39B;
+    --bg: #0A1120; --panel: #0F1A2E; --panel-2: #132138; --line: #1E2B42; --line-2: #2A3A56;
+    --text: #E8EDF4; --soft: #C2CCDA; --muted: #8E9BB0; --red: #D52B1E; --red-soft: #EF8E85;
 }
 html, body, [class*="css"], .stMarkdown, .stTextInput input, button, textarea {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
-h1, h2, h3, h4, .serif { font-family: 'Source Serif 4', Georgia, serif !important; letter-spacing: -0.01em; color: #FFFFFF; }
-.block-container { padding-top: 3.5rem; padding-bottom: 3rem; max-width: 1080px; }
+h1, h2, h3, h4, .serif { font-family: 'Source Serif 4', Georgia, serif !important; letter-spacing: -0.015em; color: #FFFFFF; }
+h3 { font-size: 1.45rem !important; margin-top: .4rem !important; }
+.block-container { padding-top: 3.2rem; padding-bottom: 3rem; max-width: 1040px; }
 [data-testid="stToolbarActions"], [data-testid="stAppDeployButton"], #MainMenu { display: none; }
-a { color: var(--red-soft) !important; }
+a { color: var(--red-soft) !important; text-decoration: none; }
+a:hover { text-decoration: underline; }
+p, li { color: var(--soft); }
+b, strong { color: #FFFFFF; font-weight: 600; }
 
-/* Small uppercase label above headings, with a red rule */
-.eyebrow {
-    text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; font-weight: 600;
-    color: var(--red-soft); margin-bottom: .6rem; display: flex; align-items: center; gap: .6rem;
+/* Top bar */
+header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter: blur(8px);
+                                  border-bottom: 1px solid var(--line); }
+[data-testid="stLogo"] { height: 2.1rem; }
+
+/* Buttons */
+.stButton button, .stDownloadButton button, .stFormSubmitButton button, .stLinkButton a {
+    border-radius: 10px; font-weight: 500; transition: border-color .15s, background .15s;
 }
-.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--red); display: inline-block; }
+.stButton button[kind="secondary"], .stFormSubmitButton button[kind="secondary"] {
+    background: var(--panel); border: 1px solid var(--line-2);
+}
+.stButton button[kind="secondary"]:hover { border-color: var(--red-soft); color: #FFFFFF; }
+
+/* Labels and headings */
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 600;
+           color: var(--red-soft); margin-bottom: .55rem; }
+.section-title { font-size: 2rem !important; margin: 0 0 .4rem; padding: 0; }
+.section-lead { color: var(--muted); font-size: 1.02rem; max-width: 640px; margin: 0 0 1.6rem; line-height: 1.6; }
+.center { text-align: center; }
+.center .section-lead { margin-left: auto; margin-right: auto; }
 .muted { color: var(--muted); }
 
-/* Home: photo hero */
-.hero {
-    position: relative; border-radius: 18px; overflow: hidden; margin: .5rem 0 0;
-    padding: 4.5rem 3rem 4rem; min-height: 420px;
-    background: linear-gradient(90deg, rgba(11,20,36,.96) 0%, rgba(11,20,36,.82) 45%, rgba(11,20,36,.25) 100%),
-                url('app/static/hero-skyline.jpg') center 35% / cover no-repeat;
-    border: 1px solid var(--line);
-}
-.hero h1 { font-size: 3.2rem !important; line-height: 1.07; margin: 0 0 1.1rem; padding: 0; max-width: 620px; }
-.hero p.lead { font-size: 1.15rem; color: #C9D2DF; max-width: 540px; line-height: 1.6; margin: 0; }
-.flag-line { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.2rem; }
-.flag-line img { height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
-.flag-line span { text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; font-weight: 600; color: #FFFFFF; }
+/* Home: centered hero */
+.hero { text-align: center; padding: 3.2rem 1rem 1.4rem; margin: 0 auto; max-width: 820px;
+        background: radial-gradient(ellipse 60% 55% at 50% 0%, rgba(213,43,30,.13), transparent 70%); }
+.badge { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--line-2);
+         background: var(--panel); border-radius: 999px; padding: .32rem .85rem; font-size: .8rem;
+         color: var(--soft); margin-bottom: 1.6rem; }
+.badge .live { width: .45rem; height: .45rem; border-radius: 50%; background: var(--red); }
+.hero h1 { font-size: 3.4rem !important; line-height: 1.06; margin: 0 0 1.1rem; padding: 0; }
+.hero p.lead { font-size: 1.15rem; color: var(--soft); line-height: 1.6; margin: 0 auto; max-width: 640px; }
 
-/* Page header with photo (How it works) */
-.page-hero {
-    border-radius: 18px; overflow: hidden; padding: 3.2rem 2.6rem; margin-bottom: 2rem;
-    border: 1px solid var(--line);
-}
-.page-hero h1 { font-size: 2.6rem !important; margin: 0 0 .6rem; padding: 0; }
-.page-hero p { color: #C9D2DF; font-size: 1.08rem; max-width: 620px; margin: 0; line-height: 1.6; }
+/* Home: the ask box */
+.st-key-ask-box { max-width: 760px; margin: 0 auto; }
+.st-key-ask-box [data-testid="stForm"] { background: var(--panel); border: 1px solid var(--line-2);
+    border-radius: 16px; padding: .9rem 1rem .8rem; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.st-key-ask-box textarea { background: transparent !important; font-size: 1.02rem; }
+.st-key-ask-box [data-baseweb="textarea"] { background: transparent !important; border: 0 !important; }
+.trust { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--muted);
+         font-size: .84rem; margin: 1rem 0 .4rem; }
+.trust span::before { content: ""; display: inline-block; width: .38rem; height: .38rem; border-radius: 50%;
+                      background: var(--red); margin-right: .5rem; vertical-align: middle; }
+/* Suggestion pills */
+[class*="st-key-pills"] .stButton button { border-radius: 999px; font-size: .86rem; padding: .3rem .9rem;
+    min-height: 0; background: transparent; border: 1px solid var(--line-2); color: var(--soft); }
+[class*="st-key-pills"] .stButton button:hover { border-color: var(--red-soft); color: #FFFFFF; }
 
-/* Trust strip */
+/* Feature cards */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.feature { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem 1.25rem; }
+.feature .icon { width: 2.3rem; height: 2.3rem; border-radius: 10px; display: flex; align-items: center;
+                 justify-content: center; background: rgba(213,43,30,.12); color: var(--red-soft);
+                 font-family: 'Material Symbols Rounded'; font-size: 1.3rem; margin-bottom: .9rem; }
+.feature b { display: block; color: #FFFFFF; font-size: 1rem; margin-bottom: .35rem; }
+.feature span { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+
+/* Page header (How it works) */
+.page-hero { padding: 2.6rem 0 1.6rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+.page-hero h1 { font-size: 2.7rem !important; margin: 0 0 .7rem; padding: 0; max-width: 760px; line-height: 1.1; }
+.page-hero p { color: var(--soft); font-size: 1.08rem; max-width: 660px; margin: 0; line-height: 1.6; }
+
+/* Numbers strip */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
-         border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 2.2rem 0 3.2rem; }
-.stat { background: var(--panel); padding: 1.2rem 1.3rem; }
-.stat b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.55rem; color: #FFFFFF; }
-.stat span { font-size: .85rem; color: var(--muted); }
-
-.section-title { font-size: 1.9rem !important; margin: 0 0 .3rem; padding: 0; }
+         border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 0; }
+.stat { background: var(--panel); padding: 1.15rem 1.3rem; }
+.stat b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.5rem; color: #FFFFFF; }
+.stat span { font-size: .84rem; color: var(--muted); }
 
 /* Cards (bordered containers named "card-...") */
-[class*="st-key-card-"] {
-    background: var(--panel); border-color: var(--line) !important; border-radius: 16px !important;
-    padding: 0 0 1.1rem !important; overflow: hidden;
-}
-.card-photo { height: 170px; background-size: cover; background-position: center; margin-bottom: 1rem; }
-.card-body { padding: 0 1.25rem; margin-bottom: .8rem; }
-.card-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: #FFFFFF; }
-.card-law { font-size: .78rem; color: var(--red-soft); font-weight: 600; margin: .2rem 0 .6rem; letter-spacing: .02em; }
-.card-text { font-size: .93rem; color: #C3CCD9; line-height: 1.55; }
-[class*="st-key-card-"] [data-testid="stElementContainer"]:has(button),
-[class*="st-key-card-"] [data-testid="stElementContainer"]:has(a) { padding: 0 1.25rem; }
+[class*="st-key-card-"] { background: var(--panel); border-color: var(--line) !important;
+                          border-radius: 14px !important; padding: 1.1rem 1.2rem .9rem !important; }
+[class*="st-key-card-"]:hover { border-color: var(--line-2) !important; }
+.card-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.2rem; font-weight: 700; color: #FFFFFF; }
+.card-law { font-size: .76rem; color: var(--muted); font-weight: 500; margin: .15rem 0 .55rem; }
+.card-text { font-size: .9rem; color: var(--soft); line-height: 1.55; }
 /* Example questions inside cards look like links */
 [class*="st-key-card-"] [data-testid="stBaseButton-tertiary"] {
-    justify-content: flex-start; text-align: left; color: #FFFFFF; padding: .2rem 0; min-height: 0;
+    justify-content: flex-start; text-align: left; color: var(--red-soft); padding: .15rem 0; min-height: 0;
 }
-[class*="st-key-card-"] [data-testid="stBaseButton-tertiary"] p { text-align: left; font-size: .9rem; }
-[class*="st-key-card-"] [data-testid="stBaseButton-tertiary"]:hover { color: var(--red-soft); text-decoration: underline; }
+[class*="st-key-card-"] [data-testid="stBaseButton-tertiary"] p { text-align: left; font-size: .87rem; color: inherit; }
+[class*="st-key-card-"] [data-testid="stBaseButton-tertiary"]:hover { color: #FFFFFF; }
 
 /* Numbered steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1rem; }
-.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
-.step-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--red);
-            line-height: 1; margin-bottom: .7rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.35rem; }
+.step-num { font-size: .78rem; font-weight: 600; letter-spacing: .12em; color: var(--red-soft); margin-bottom: .6rem; }
 .step b { display: block; color: #FFFFFF; margin-bottom: .35rem; }
-.step span { font-size: .92rem; color: #C3CCD9; line-height: 1.55; }
+.step span { font-size: .9rem; color: var(--muted); line-height: 1.55; }
 
-/* Chat */
-/* Like Claude: the assistant writes on the page itself, your messages sit in a
-   rounded bubble on the right, and there are no avatars. */
+/* Closing call to action */
+.st-key-cta-box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+                  padding: 2.4rem 1.5rem 2rem; }
+.cta { text-align: center; }
+.cta h2 { font-size: 1.9rem !important; margin: 0 0 .5rem; padding: 0; }
+.cta p { color: var(--muted); margin: 0 auto; max-width: 560px; }
+
+/* Tabs */
+[data-baseweb="tab-list"] { gap: .2rem; border-bottom: 1px solid var(--line); }
+[data-baseweb="tab"] p { font-size: .9rem; }
+
+/* Chat: like Claude, the assistant writes on the page itself, your messages
+   sit in a rounded bubble on the right, and there are no avatars. */
 [data-testid="stChatMessage"] { background: transparent; border: 0; padding: .4rem 0; gap: 0; }
 [data-testid^="stChatMessageAvatar"] { display: none; }
 [data-testid="stChatMessage"]:has(.user-msg) {
-    background: #1E2F4D; border-radius: 20px 20px 6px 20px; padding: .7rem 1.1rem;
-    width: fit-content; max-width: 80%; margin: 1.2rem 0 .6rem auto;
+    background: #1A2A45; border: 1px solid var(--line-2); border-radius: 18px 18px 6px 18px;
+    padding: .65rem 1.05rem; width: fit-content; max-width: 80%; margin: 1.4rem 0 .6rem auto;
 }
-[data-testid="stChatMessage"]:has(.user-msg) p { margin: 0; }
-[data-testid="stChatMessageContent"] { line-height: 1.7; }
+[data-testid="stChatMessage"]:has(.user-msg) p { margin: 0; color: #FFFFFF; }
+[data-testid="stChatMessageContent"] { line-height: 1.72; }
+[data-testid="stChatMessageContent"] p, [data-testid="stChatMessageContent"] li { color: var(--text); }
+[data-testid="stChatInput"] { border-radius: 14px; }
+[data-testid="stExpander"] details { border-color: var(--line) !important; border-radius: 12px !important;
+                                      background: var(--panel); }
+[data-testid="stExpander"] summary p { font-size: .9rem; color: var(--soft); }
 .file-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; justify-content: flex-end; }
-.file-chip { background: rgba(255,255,255,.08); border: 1px solid #2C4166; border-radius: 10px;
+.file-chip { background: rgba(255,255,255,.06); border: 1px solid var(--line-2); border-radius: 10px;
              padding: .25rem .65rem; font-size: .8rem; color: #DCE3EE; border-left: 3px solid var(--red); }
 /* While it works: a pulsing red dot and the current step */
 .thinking { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .92rem;
@@ -382,26 +425,29 @@ a { color: var(--red-soft) !important; }
 [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
 .searched { color: var(--muted); font-size: .8rem; font-style: italic; margin: 0 0 .5rem; }
 .law-title { font-weight: 600; color: #FFFFFF; margin-top: .6rem; }
-.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
-.chip { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem;
-        font-size: .8rem; color: #C3CCD9; white-space: nowrap; background: var(--panel); }
+.chat-head { text-align: center; padding: 2.2rem 0 .6rem; }
+.chat-head h2 { font-size: 2.3rem !important; margin: 0 0 .5rem; padding: 0; }
+.chat-head p { color: var(--muted); font-size: .95rem; margin: 0; }
 
 /* Footer */
 .footer { margin-top: 3.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line);
-          color: var(--muted); font-size: .82rem; line-height: 1.65; }
+          color: var(--muted); font-size: .8rem; line-height: 1.65; }
+.footer b { color: var(--soft); }
 
 /* Phones */
 @media (max-width: 640px) {
-    .hero { padding: 2.6rem 1.4rem 2.4rem; min-height: 0;
-            background: linear-gradient(180deg, rgba(11,20,36,.7) 0%, rgba(11,20,36,.95) 70%),
-                        url('app/static/hero-skyline.jpg') center / cover no-repeat; }
-    .hero h1 { font-size: 2.2rem !important; }
+    .hero { padding: 2rem .2rem 1rem; }
+    .hero h1 { font-size: 2.3rem !important; }
     .hero p.lead { font-size: 1.02rem; }
-    .page-hero { padding: 2.2rem 1.4rem; }
     .page-hero h1 { font-size: 2rem !important; }
+    .features { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; }
-    .block-container { padding-top: 2.5rem; }
+    .section-title { font-size: 1.6rem !important; }
+    .block-container { padding-top: 2.4rem; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+    .features { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 """
@@ -502,8 +548,8 @@ def footer():
           lawyer, paralegal or community legal clinic. Always check the official text on
           <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>.<br>
           Law text: unofficial copy from the A2AJ Canadian Legal Data project (Osgoode Hall Law School and
-          Toronto Metropolitan University). Answers are written by Claude from the retrieved sections.
-          Photos from Wikimedia Commons; credits on the How it works page.
+          Toronto Metropolitan University). Federal rules and company policies: dated copies of the official
+          pages. Answers are written by Claude, an AI, from the retrieved sources.
         </div>
         """,
         unsafe_allow_html=True,
