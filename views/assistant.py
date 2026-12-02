@@ -12,6 +12,7 @@ from answer import MissingKeyError
 from chat import prepare_turn, stream_reply
 from citations import extract_citations
 from entropy import quick_confidence
+from flags import form_url, send_to_form
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
                       FileProblem, to_block)
 from get_laws import REGULATIONS
@@ -263,14 +264,14 @@ def reply_to(message, new_files=()):
     return {"role": "assistant", "content": error, "sections": retrieve([message]), "error": True}
 
 
-# NOTE: on Streamlit Community Cloud this file is wiped whenever the app restarts, so
-# flags from the live site are lost. Suggested fix (not built yet, waiting for approval):
-# send each flag to a Google Form, whose answers collect in a Google Sheet.
+# Flags are kept in two places: logs/flags.jsonl (on my computer; Streamlit Cloud
+# wipes it when the app restarts) and, when FLAGS_FORM_URL is set, a Google Form
+# whose answers collect in a Google Sheet (permanent). See flags.py.
 FLAGS_FILE = Path(__file__).parent.parent / "logs" / "flags.jsonl"
 
 
 def save_flag(question, message, comment):
-    """Add one flagged answer to logs/flags.jsonl (one JSON record per line)."""
+    """Save one flagged answer to logs/flags.jsonl and, if set up, the Google Form."""
     FLAGS_FILE.parent.mkdir(exist_ok=True)
     record = {
         "time": datetime.now().isoformat(timespec="seconds"),
@@ -282,6 +283,8 @@ def save_flag(question, message, comment):
     }
     with FLAGS_FILE.open("a") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    if form_url() and not send_to_form(record):
+        log_error("flag", "The flag couldn't be sent to the Google Form (it's still in logs/flags.jsonl).")
 
 
 def flag_button(i, question, message):
@@ -291,7 +294,8 @@ def flag_button(i, question, message):
         st.caption("Thanks, this answer was flagged for review.")
         return
     with st.popover("Flag this answer", icon=":material/flag:"):
-        st.caption("Think this answer is wrong or unclear? Flag it so it can be checked against the law.")
+        st.caption("Think this answer is wrong or unclear? Flag it so it can be checked against the law. "
+                   "Your question and this answer are saved for review.")
         with st.form(f"flag-{i}", border=False):
             comment = st.text_area("What looks wrong? (optional)", key=f"flag-comment-{i}")
             if st.form_submit_button("Send flag", type="primary"):

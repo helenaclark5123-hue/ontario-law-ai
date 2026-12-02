@@ -592,3 +592,16 @@ attachments, the lawyer PDF and flags work as before.
   mould complaint (RTA s. 83(3)(b)) and Best Buy's 30-day defective policy.
 - Flags are still written to `logs/flags.jsonl`, which Streamlit Cloud wipes on
   restart (noted in the code); a Google Form is the suggested fix, not built.
+
+## 17. Flags saved to a Google Form (Dec 2)
+
+- `flags.py`: each flagged answer is also sent to a Google Form (question,
+  search used, answer, sections, comment), whose responses collect in a Google
+  Sheet, so flags from the live site are no longer lost on restart. The form's
+  pre-filled link goes in Streamlit Secrets as `FLAGS_FORM_URL` (kept out of the
+  code, since the repository is public). Without it, flags go to
+  `logs/flags.jsonl` only, as before. A failed send is logged and never breaks
+  the page.
+- The flag pop-up now says "Your question and this answer are saved for review."
+- Tested with a made-up form link and a fake network: fields map in order,
+  wrong links are ignored, no internet doesn't crash.
