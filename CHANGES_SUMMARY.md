@@ -511,3 +511,22 @@ you get there." Same tested tech stack; everything below was added on top.
   pills, including airline and phone examples.
 - **Styles** (`ui.py`): one consistent set of colours, card corners, borders
   and spacing; red used only as an accent; layouts adjust for phones.
+
+## 15. Karen Mode for small disputes (Dec 2)
+
+- A **Karen Mode** switch on the chat page (and a "Try Karen Mode" section on
+  the home page) for small, everyday disputes with a business: a wrong
+  restaurant or delivery order, a double charge, a refused return, a bad repair.
+- With it on, answers follow a set format: **Where you stand** (what the law
+  and the business's own policy say, cited; says plainly when something is a
+  request rather than a right), **What to ask for**, **Talk tracks** (what to
+  say on the spot, what to say if they say no, and a written message to copy
+  with [placeholders]), and **If that doesn't work** (complaint channels from
+  the sources).
+- Scripts stay polite and firm: no threats (no review or lawsuit threats), no
+  exaggeration, no rights the sources don't give. Serious matters (eviction,
+  job loss, discrimination, danger) get a normal answer instead.
+- Answers written in Karen Mode carry a small "Karen Mode" tag.
+- **Not done yet:** restaurant and delivery app policies (Uber Eats, DoorDash,
+  SkipTheDishes) for the policy library, and testing Karen Mode answers. Both
+  need a working API key.

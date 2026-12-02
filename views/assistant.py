@@ -49,6 +49,24 @@ SUGGESTIONS = [
 ]
 
 
+# Karen Mode: small, everyday disputes with a business.
+KAREN_SUGGESTIONS = [
+    "The restaurant got my order wrong and won't fix it",
+    "My delivery order arrived missing items",
+    "I was charged twice for the same purchase",
+    "The store won't take back something that broke in a week",
+    "My mechanic charged way more than the estimate",
+    "My flight was delayed and the airline won't give me anything",
+]
+KAREN_HELP = ("For small disputes with a business, like a wrong order, a double charge or a refused return. "
+              "You get what the business's policy and the law say, what to ask for, and polite, firm scripts "
+              "for what to say and write.")
+
+
+def karen_toggle():
+    st.toggle("Karen Mode", key="karen", help=KAREN_HELP)
+
+
 def section_title(law, number, info):
     return f"{law}, s. {number}" + (f" — {info['heading']}" if info["heading"] else "")
 
@@ -201,8 +219,9 @@ def reply_to(message, new_files=()):
 
     progress("Reading your message")
     try:
+        karen = st.session_state.get("karen", False)
         turn = prepare_turn(history, message, progress=progress, documents=all_documents(),
-                            new_files=new_files)
+                            new_files=new_files, karen=karen)
         status.empty()
         if turn["new_documents"]:
             show_documents(turn["new_documents"])
@@ -218,7 +237,7 @@ def reply_to(message, new_files=()):
         box.markdown(safe(turn["reply"]))
         return {"role": "assistant", "content": turn["reply"], "sections": turn["sections"],
                 "searched": turn["question"] if history or new_files else "", "flags": turn["flags"],
-                "documents": turn["new_documents"], "policies": turn["policies"]}
+                "documents": turn["new_documents"], "policies": turn["policies"], "karen": karen}
     except MissingKeyError:
         error = ("The AI answer isn't available yet: no API key is set "
                  "(.env on my computer, or the app's Secrets settings online).")
@@ -274,19 +293,28 @@ def new_conversation():
 
 
 messages = st.session_state.setdefault("messages", [])
+# Keep the Karen Mode switch's setting when people visit other pages and come back.
+st.session_state["karen"] = st.session_state.get("karen", False)
 lookup = current_lookup()
 collected, _ = law_dates()
 
 # ---- Header -----------------------------------------------------------------
+karen_on = st.session_state.get("karen", False)
 if not messages:
-    st.markdown(
-        '<div class="chat-head"><div class="eyebrow">The Bridge · AI legal assistant</div>'
-        "<h2>What's going on?</h2>"
-        f"<p>Ontario law, federal travel and telecom rules, and company policies · Law text from {collected}</p></div>",
-        unsafe_allow_html=True,
-    )
+    if karen_on:
+        head = ("<h2>Let's get it fixed.</h2><p>Karen Mode: what the business's policy and the law say, "
+                "what to ask for, and exactly what to say. Polite, firm, no drama.</p>")
+    else:
+        head = ("<h2>What's going on?</h2>"
+                f"<p>Ontario law, federal travel and telecom rules, and company policies · Law text from {collected}</p>")
+    st.markdown(f'<div class="chat-head"><div class="eyebrow">The Bridge · AI legal assistant</div>{head}</div>',
+                unsafe_allow_html=True)
+    with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
+        karen_toggle()
 else:
-    _, action = st.columns([4, 1.3], vertical_alignment="bottom")
+    mode, _, action = st.columns([1.6, 2.4, 1.3], vertical_alignment="center")
+    with mode:
+        karen_toggle()
     action.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True)
 
 # ---- Conversation -----------------------------------------------------------
@@ -312,11 +340,13 @@ if not messages and not new:
             unsafe_allow_html=True,
         )
         with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
-            for i, text in enumerate(SUGGESTIONS):
+            for i, text in enumerate(KAREN_SUGGESTIONS if karen_on else SUGGESTIONS):
                 st.button(text, key=f"suggest-{i}", on_click=suggest, args=(text,))
 
 for i, message in enumerate(messages):
     with st.chat_message(message["role"], avatar=":material/gavel:" if message["role"] == "assistant" else ":material/person:"):
+        if message.get("karen"):
+            st.markdown('<span class="mode-tag">Karen Mode</span>', unsafe_allow_html=True)
         if message.get("searched"):
             st.markdown(f'<div class="searched">Searched the laws for: {html.escape(message["searched"])}</div>',
                         unsafe_allow_html=True)

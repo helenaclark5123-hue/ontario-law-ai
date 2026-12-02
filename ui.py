@@ -423,6 +423,12 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 @keyframes fade { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 /* Don't grey out the page while an answer is being written */
 [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
+.mode-tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+            color: var(--red-soft); border: 1px solid rgba(239,142,133,.4); border-radius: 999px; padding: .12rem .6rem;
+            margin-bottom: .5rem; }
+.st-key-karen-box { background: linear-gradient(120deg, rgba(213,43,30,.12), var(--panel) 55%);
+                   border: 1px solid rgba(239,142,133,.28); border-radius: 18px; padding: 1.8rem 1.9rem; }
+.st-key-karen-row { margin: -.2rem 0 1rem; }
 .searched { color: var(--muted); font-size: .8rem; font-style: italic; margin: 0 0 .5rem; }
 .law-title { font-weight: 600; color: #FFFFFF; margin-top: .6rem; }
 .chat-head { text-align: center; padding: 2.2rem 0 .6rem; }
@@ -534,9 +540,11 @@ def grid(items, per_row=3):
             yield column, item
 
 
-def start_chat(text):
-    """Open the assistant page with this message already sent."""
+def start_chat(text, karen=None):
+    """Open the assistant page with this message already sent (and Karen Mode on or off)."""
     st.session_state["pending"] = text
+    if karen is not None:
+        st.session_state["karen"] = karen
     st.switch_page("views/assistant.py")
 
 

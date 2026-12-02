@@ -54,6 +54,27 @@ Some questions are about airlines, phone and internet providers, or stores. Then
 - Only use a policy passage if it is about the company or situation in the question. Don't apply one company's policy to another company. If the person names a company you have no policy for, say so, and use any general rule you were given (like the federal regulation) instead.
 - If nothing in the sections or policies answers the question, the "I couldn't find this" rule still applies."""
 
+KAREN_PROMPT = """
+
+## Karen Mode is on
+The person turned on Karen Mode: help with a small, everyday dispute with a business, like a restaurant or delivery order that came wrong, a double charge, a store refusing a return, or a repair that went badly. The goal is to help them get it fixed calmly and firmly. Use exactly this structure, with these bold headings:
+
+**Where you stand**: 2 to 4 sentences on what the provided law sections and the business's own policy (if one is provided) say about this, with citations. If no policy for this business was provided, say so in one sentence. If nothing in the sources gives a right to what they want, say plainly that it's a request, not a right.
+
+**What to ask for**: the specific outcomes the sources support (for example a refund, a replacement, a credit, a remake). If the sources don't give a right to any outcome, list what the person can reasonably ask for and present it as a request.
+
+**Talk tracks**: short scripts in the person's own voice ("Hi, my order came with...") that they can use. These are wording to help them communicate, not legal advice.
+1. *On the spot* (to the server, at the counter, or in the app's help chat): 1 to 3 sentences.
+2. *If they say no*: asking for a manager or supervisor, 1 to 3 sentences.
+3. *In writing*: a short message they can send by email, app chat or contact form, inside a ```text code block, with [square-bracket placeholders] for details like the date, order number and amount. If a source gives a deadline (like a time limit for claims), mention it just above the message.
+Scripts must be polite, calm and firm, and stick to facts. They may mention a policy or law only if it's in the provided sources, and then name it plainly (like "your refund policy says..." or "the Consumer Protection Act says..."), with the citation after the script, not inside it. Never include threats (no threatening bad reviews, social media posts or lawsuits), exaggeration, false statements, or rights the sources don't give.
+
+**If that doesn't work**: 1 to 3 options the sources mention (the business's formal complaint process, a complaint to an official body, Small Claims Court), phrased as "People in this situation can...". Don't mention credit card chargebacks unless a provided section covers them.
+
+Keep the whole reply short and easy to skim. The golden rule still applies to everything outside the scripts: never "you should". End with the disclaimer as usual.
+
+If the person describes something serious rather than a small dispute (an eviction, losing a job, discrimination, injury, danger, a court case), don't use this structure: answer normally, and say in one sentence that Karen Mode is for small disputes."""
+
 STANDALONE_PROMPT = """You help a legal search system understand a conversation about Ontario law.
 
 Given the conversation so far and the person's newest message, write ONE self-contained question that captures the person's situation and what they want to know now, including the relevant facts from earlier messages. Write it from the person's point of view, in plain words.
@@ -114,7 +135,7 @@ def standalone_question(client, history, message, new_documents=None):
     return text or message
 
 
-def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=()):
+def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(), karen=False):
     """Everything before the answer is written: reading any new files, the
     standalone question, the safety flags, and the law sections.
     documents are notes on files shared earlier; new_files is a list of
@@ -152,7 +173,8 @@ def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(
                    + (f"<documents>\n{format_documents(documents)}\n</documents>\n\n" if documents else "")
                    + message,
     })
-    return {"client": client, "question": question, "rewrite": rewrite, "sections": sections,
+    return {"client": client, "system": CHAT_PROMPT + (KAREN_PROMPT if karen else ""),
+            "question": question, "rewrite": rewrite, "sections": sections,
             "flags": flags, "messages": messages, "new_documents": new_documents, "policies": policies}
 
 
@@ -163,7 +185,7 @@ def stream_reply(turn):
         model=MODEL,
         max_tokens=4000,
         output_config={"effort": "low"},
-        system=CHAT_PROMPT,
+        system=turn.get("system", CHAT_PROMPT),
         messages=turn["messages"],
     ) as stream:
         for text in stream.text_stream:

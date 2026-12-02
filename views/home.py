@@ -80,6 +80,26 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ---- Karen Mode ---------------------------------------------------------------
+st.write("")
+with st.container(key="karen-box"):
+    text, action = st.columns([2.2, 1], vertical_alignment="center", gap="large")
+    with text:
+        st.markdown(
+            '<div class="eyebrow">New: Karen Mode</div>'
+            '<h2 class="section-title" style="font-size:1.7rem !important">Wrong order? Double charge? Refused return?</h2>'
+            '<p class="muted" style="margin:0">Turn on Karen Mode for small disputes with a business. The Bridge '
+            "checks the business's own policy and the law, tells you what you can ask for, and gives you polite, "
+            "firm talk tracks for what to say in person and what to write to get your money back.</p>",
+            unsafe_allow_html=True,
+        )
+    with action:
+        if st.button("Try Karen Mode  →", type="primary", use_container_width=True, key="karen-try"):
+            st.session_state["karen"] = True
+            st.switch_page("views/assistant.py")
+        if st.button("The restaurant got my order wrong", use_container_width=True, key="karen-ex"):
+            start_chat("The restaurant got my order wrong and won't fix it. What can I do?", karen=True)
+
 # ---- Numbers -----------------------------------------------------------------
 st.write("")
 st.write("")
