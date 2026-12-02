@@ -1,182 +1,143 @@
-"""Home page: The Bridge as an AI legal assistant. Ask right away, see what it
-can do, how it works, and the topics it covers."""
+"""Home page: a short, visual landing page for The Bridge.
+
+Hero with the ask box, how it works, a preview of a real answer, topic tiles,
+Karen Mode, why trust it, and a final call to action.
+"""
 
 import streamlit as st
 
-from get_laws import REGULATIONS
-from policies import load_policies
-from ui import GROUPS, LAWS, footer, grid, law_dates, number_word, section_counts, start_chat
+from ui import LAWS, footer, law_dates, section_counts, start_chat
+from results_summary import latest_result
 
 collected, _ = law_dates()
 sections = sum(section_counts().values())
+result = latest_result()
 
-SUGGESTIONS = [
-    "My landlord is trying to evict me",
-    "Air Canada lost my bag",
-    "I was fired without notice",
-    "Can I cancel my phone contract?",
-]
 
-# ---- Hero: what it is, and a box to ask right away ---------------------------
+def section(title, line=""):
+    st.markdown(f'<div class="sec"><h2>{title}</h2>' + (f"<p>{line}</p>" if line else "") + "</div>",
+                unsafe_allow_html=True)
+
+
+# ---- 1. Hero --------------------------------------------------------------------
 st.markdown(
     """
     <div class="hero">
       <div class="badge"><span class="live"></span>AI legal assistant for Ontario</div>
       <h1>You deserve justice.<br>We help you get there.</h1>
-      <p class="lead">Describe your problem in your own words. The Bridge finds the laws and rules that
-      apply, explains them in plain language, and cites the exact section for every point.</p>
+      <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
     </div>
     """,
     unsafe_allow_html=True,
 )
-
 with st.container(key="ask-box"):
     with st.form("ask", border=True, clear_on_submit=True):
-        question = st.text_area(
-            "Your question", label_visibility="collapsed", height=90,
-            placeholder="For example: My landlord gave me 30 days' notice because his son is moving in. "
-                        "Is that allowed?",
-        )
-        hint, send = st.columns([4, 1], vertical_alignment="center")
-        hint.caption("You can attach letters, notices or photos once the chat opens.")
-        asked = send.form_submit_button("Ask", type="primary", icon=":material/arrow_upward:",
-                                        use_container_width=True)
+        question = st.text_area("Your question", label_visibility="collapsed", height=80,
+                                placeholder="What happened? Describe it in your own words.")
+        _, send = st.columns([3, 1], vertical_alignment="center")
+        asked = send.form_submit_button("Ask The Bridge", type="primary", use_container_width=True)
     if asked and question.strip():
         start_chat(question.strip())
-
     with st.container(key="pills", horizontal=True, horizontal_alignment="center"):
-        for i, text in enumerate(SUGGESTIONS):
+        for i, text in enumerate(["My landlord is evicting me", "Fired without notice", "Air Canada lost my bag"]):
             if st.button(text, key=f"pill-{i}"):
                 start_chat(text)
+st.markdown('<div class="trust"><span>Free</span><span>Cites the law</span><span>Information, not advice</span></div>',
+            unsafe_allow_html=True)
 
-st.markdown(
-    '<div class="trust"><span>Free to use</span><span>Every point cites the law</span>'
-    '<span>Your files aren\'t stored</span><span>Information, not legal advice</span></div>',
-    unsafe_allow_html=True,
-)
-
-# ---- What the assistant can do -----------------------------------------------
-st.write("")
-st.write("")
+# ---- 2. How it works -------------------------------------------------------------
+section("How it works")
 st.markdown(
     """
-    <div class="center">
-      <div class="eyebrow">What it can do</div>
-      <h2 class="section-title">An assistant that reads the law for you</h2>
-      <p class="section-lead">Built to help people who can't easily get a lawyer understand where they stand,
-      and walk into any meeting prepared.</p>
-    </div>
-    <div class="features">
-      <div class="feature"><div class="icon">gavel</div><b>Explains your rights</b>
-        <span>Plain-language answers from the actual text of Ontario law, with the section for every point.</span></div>
-      <div class="feature"><div class="icon">description</div><b>Reads your documents</b>
-        <span>Attach a notice, lease, pay stub or screenshot and it points out the dates, amounts and wording that matter.</span></div>
-      <div class="feature"><div class="icon">flight</div><b>Checks company policies</b>
-        <span>Federal air travel and telecom rules, plus the published policies of airlines and major stores.</span></div>
-      <div class="feature"><div class="icon">assignment</div><b>Gets you ready</b>
-        <span>A one-page summary to bring to a lawyer or clinic, and links to free legal help near you.</span></div>
+    <div class="flow">
+      <div><span class="icon-chip mi">chat</span><b>Tell us what happened</b>
+        <span>In your own words, in any language.</span></div>
+      <div><span class="icon-chip mi">travel_explore</span><b>It finds the law</b>
+        <span>It searches every section of the laws it covers.</span></div>
+      <div><span class="icon-chip mi">verified</span><b>You get a cited answer</b>
+        <span>Every point links to its source.</span></div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# ---- Karen Mode ---------------------------------------------------------------
+# ---- 3. Product preview (shortened from a real answer in a test run) -----------
+section("Plain answers, with sources")
+st.markdown(
+    """
+    <div class="preview">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="q">My mechanic charged way more than the estimate.</div>
+      <div class="a">That sounds frustrating. Under the Consumer Protection Act, 2002, a repairer cannot charge more
+        than 10 per cent above a written estimate for the work. A repairer also cannot charge for work you did
+        not authorize.</div>
+      <span class="cite"><span class="mi">gavel</span>Consumer Protection Act, 2002 · s. 58(2)</span>
+      <span class="cite"><span class="mi">gavel</span>Consumer Protection Act, 2002 · s. 58(1)</span>
+      <div class="note">Shortened from a real answer in a test run on Dec 2, 2026.</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ---- 4. What it helps with --------------------------------------------------------
+section("What it helps with", "Tap a topic to start with an example.")
+TOPICS = [
+    ("Renting", ":material/home:", "My landlord is trying to kick me out. What are my rights?"),
+    ("Work", ":material/work:", "I got fired without warning. Do they owe me anything?"),
+    ("Buying", ":material/shopping_bag:", "Someone sold me something at my door yesterday and I want to cancel."),
+    ("Travel", ":material/flight:", "My flight was cancelled. Do I get compensation?"),
+    ("Family", ":material/family_restroom:", "We're separating. Who decides where the kids live?"),
+    ("Benefits", ":material/payments:", "Who can get Ontario Works?"),
+    ("Health", ":material/medical_services:", "How do I get a copy of my medical records?"),
+    ("Driving", ":material/directions_car:", "What happens if I get caught speeding 50 km/h over the limit?"),
+]
+with st.container(key="tiles"):
+    for title, icon, example in TOPICS:
+        if st.button(title, icon=icon, key=f"tile-{title}"):
+            start_chat(example)
+
+# ---- 5. Karen Mode -----------------------------------------------------------------
+st.write("")
 st.write("")
 with st.container(key="karen-box"):
     text, action = st.columns([2.2, 1], vertical_alignment="center", gap="large")
     with text:
         st.markdown(
-            '<div class="eyebrow">New: Karen Mode</div>'
-            '<h2 class="section-title" style="font-size:1.7rem !important">Wrong order? Double charge? Refused return?</h2>'
-            '<p class="muted" style="margin:0">Turn on Karen Mode for small disputes with a business. The Bridge '
-            "checks the business's own policy and the law, tells you what you can ask for, and gives you polite, "
-            "firm talk tracks for what to say in person and what to write to get your money back.</p>",
+            '<div class="eyebrow">Karen Mode</div>'
+            '<h2 class="section-title" style="font-size:1.7rem !important">Wrong order? Double charge?</h2>'
+            '<p class="muted" style="margin:0">Get the policy, the law, and what to say to get your money back.</p>',
             unsafe_allow_html=True,
         )
     with action:
-        if st.button("Try Karen Mode  →", type="primary", use_container_width=True, key="karen-try"):
+        if st.button("Try Karen Mode", type="primary", use_container_width=True, key="karen-try"):
             st.session_state["karen"] = True
             st.switch_page("views/assistant.py")
-        if st.button("The restaurant got my order wrong", use_container_width=True, key="karen-ex"):
-            start_chat("The restaurant got my order wrong and won't fix it. What can I do?", karen=True)
 
-# ---- Numbers -----------------------------------------------------------------
-st.write("")
-st.write("")
+# ---- 6. Why trust it (real numbers only) -------------------------------------------
+section("Why you can trust it")
+test_tile = (f'<div><b>{result["correct"]} / {result["total"]}</b><span>test questions right '
+             f'({result["date"]})</span></div>') if result else ""
 st.markdown(
     f"""
-    <div class="stats">
-      <div class="stat"><b>{len(LAWS)}</b><span>Ontario laws, plus {len(REGULATIONS)} regulations</span></div>
-      <div class="stat"><b>{sections:,}</b><span>sections of law searched</span></div>
-      <div class="stat"><b>{len(load_policies())}</b><span>federal rules and company policies</span></div>
-      <div class="stat"><b>{collected}</b><span>law text last updated</span></div>
+    <div class="trust-tiles">
+      <div><b>{len(LAWS)}</b><span>Ontario laws, law text from {collected}</span></div>
+      <div><b>{sections:,}</b><span>sections of law searched</span></div>
+      {test_tile}
+      <div><b class="mi" style="color:var(--red-soft)">fact_check</b><span>Checks its own answers.</span><br>
+        <a href="/how-it-works" target="_self">See how</a></div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# ---- How it works -------------------------------------------------------------
-st.write("")
-st.write("")
-st.markdown(
-    f"""
-    <div class="center">
-      <div class="eyebrow">How it works</div>
-      <h2 class="section-title">Answers from the law itself, not from memory</h2>
-      <p class="section-lead">The AI is only allowed to use the sources it finds, and it says so when they
-      don't cover your question.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-num">STEP 1</div><b>Describe what's happening</b>
-        <span>Write it the way you'd tell a friend. It asks a follow-up question if it needs more details.</span></div>
-      <div class="step"><div class="step-num">STEP 2</div><b>It finds what applies</b>
-        <span>Your words are matched against every section of the {number_word(len(LAWS))} Acts, their
-        regulations, and the policy library, even if you don't know the legal terms.</span></div>
-      <div class="step"><div class="step-num">STEP 3</div><b>You get a cited answer</b>
-        <span>Every point names its source, and you can open the original text to check it yourself.</span></div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# ---- Topics -------------------------------------------------------------------
-st.write("")
-st.write("")
-st.markdown(
-    """
-    <div class="center">
-      <div class="eyebrow">Topics</div>
-      <h2 class="section-title">What people ask about</h2>
-      <p class="section-lead">Pick an example to start, or just describe your own situation.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-for tab, names in zip(st.tabs(list(GROUPS)), GROUPS.values()):
-    with tab:
-        for column, (law, info) in grid((n, LAWS[n]) for n in names):
-            with column, st.container(border=True, key=f"card-{info['topic'].lower().replace(' ', '-')}"):
-                st.markdown(
-                    f'<div class="card-title">{info["topic"]}</div><div class="card-law">{law}</div>'
-                    f'<div class="card-text">{info["about"]}</div>',
-                    unsafe_allow_html=True,
-                )
-                for i, example in enumerate(info["examples"]):
-                    if st.button(f"{example}  →", key=f"ex-{law}-{i}", type="tertiary"):
-                        start_chat(example)
-
-# ---- Closing call to action ----------------------------------------------------
+# ---- 7. Final call to action ---------------------------------------------------------
 st.write("")
 st.write("")
 with st.container(key="cta-box"):
-    st.markdown(
-        '<div class="cta"><h2>Not sure where you stand?</h2>'
-        "<p>Tell The Bridge what's going on. It's free, it shows its sources, and it can point you to free "
-        "legal help when you need a person.</p></div>",
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="cta"><h2>Not sure where you stand?</h2>'
+                "<p>Ask The Bridge. It's free and shows its sources.</p></div>", unsafe_allow_html=True)
     _, middle, _ = st.columns([2, 1.3, 2])
-    if middle.button("Start a conversation  →", type="primary", use_container_width=True, key="cta-bottom"):
+    if middle.button("Ask The Bridge", type="primary", use_container_width=True, key="cta-bottom"):
         st.switch_page("views/assistant.py")
 
 footer()

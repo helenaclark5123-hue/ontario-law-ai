@@ -281,7 +281,7 @@ STYLE = """
 
 :root {
     --bg: #0A1120; --panel: #0F1A2E; --panel-2: #132138; --line: #1E2B42; --line-2: #2A3A56;
-    --text: #E8EDF4; --soft: #C2CCDA; --muted: #8E9BB0; --red: #D52B1E; --red-soft: #EF8E85;
+    --text: #E8EDF4; --soft: #C9D2DF; --muted: #A7B3C5; --red: #D52B1E; --red-soft: #F6B1AA;
 }
 html, body, [class*="css"], .stMarkdown, .stTextInput input, button, textarea {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -440,6 +440,62 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
           color: var(--muted); font-size: .8rem; line-height: 1.65; }
 .footer b { color: var(--soft); }
 
+/* Captions use the brighter grey (Streamlit's default is too faint on navy) */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
+
+/* Material icons inside our own HTML */
+.mi { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1;
+      letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+      -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+.icon-chip { width: 2.4rem; height: 2.4rem; border-radius: 11px; display: inline-flex; align-items: center;
+             justify-content: center; background: rgba(213,43,30,.13); color: var(--red-soft); font-size: 1.35rem; }
+
+/* Sections: short headline + one line, lots of space between */
+.sec { text-align: center; margin: 4.2rem 0 1.6rem; }
+.sec h2 { font-size: 2rem !important; margin: 0 0 .45rem; padding: 0; }
+.sec p { color: var(--muted); margin: 0 auto; max-width: 560px; font-size: 1.02rem; }
+
+/* Three steps with icons */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.flow > div { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem;
+              display: flex; flex-direction: column; gap: .8rem; }
+.flow b { color: #FFFFFF; font-size: 1.02rem; }
+.flow span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+/* Product preview: a crisp mock of a real answer */
+.preview { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line-2);
+           border-radius: 18px; padding: 1.4rem 1.5rem 1.2rem; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.preview .bar { display: flex; gap: .4rem; margin-bottom: 1.1rem; }
+.preview .bar i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--line-2); display: block; }
+.preview .q { margin-left: auto; width: fit-content; max-width: 80%; background: #1A2A45; border: 1px solid var(--line-2);
+              border-radius: 16px 16px 5px 16px; padding: .55rem .9rem; color: #FFFFFF; font-size: .95rem; }
+.preview .a { color: var(--text); font-size: .95rem; line-height: 1.65; margin: 1rem 0 .8rem; }
+.cite { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; color: var(--soft);
+        background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 999px; padding: .18rem .65rem; }
+.cite .mi { font-size: .95rem; color: var(--red-soft); }
+.preview .note { color: var(--muted); font-size: .76rem; margin-top: .9rem; }
+
+/* Topic tiles: icon + title buttons in an even grid */
+.st-key-tiles { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.st-key-tiles > div, .st-key-tiles [data-testid="stElementContainer"], .st-key-tiles .stButton,
+.st-key-tiles .stButton button { width: 100% !important; }
+.st-key-tiles .stButton button { min-height: 5.6rem; flex-direction: column; gap: .45rem; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--line); font-size: .98rem; color: #FFFFFF; }
+.st-key-tiles .stButton button:hover { border-color: var(--red-soft); background: var(--panel-2); }
+.st-key-tiles .stButton button span[data-testid="stIconMaterial"] { font-size: 1.6rem; color: var(--red-soft); }
+
+/* Trust tiles */
+.trust-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.trust-tiles > div { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.3rem; }
+.trust-tiles b { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.7rem; color: #FFFFFF; }
+.trust-tiles span { color: var(--muted); font-size: .88rem; }
+.trust-tiles b.mi { font-family: 'Material Symbols Rounded' !important; font-size: 1.9rem; margin-bottom: .2rem; }
+.trust-tiles a { font-size: .88rem; }
+
+/* Footer links */
+.foot-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .5rem 0 .6rem; }
+.foot-links a { color: var(--soft) !important; }
+
 /* Phones */
 @media (max-width: 640px) {
     .hero { padding: 2rem .2rem 1rem; }
@@ -447,6 +503,11 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
     .hero p.lead { font-size: 1.02rem; }
     .page-hero h1 { font-size: 2rem !important; }
     .features { grid-template-columns: 1fr; }
+    .flow, .trust-tiles { grid-template-columns: 1fr; }
+    .st-key-tiles { grid-template-columns: repeat(2, 1fr); }
+    .sec { margin-top: 3rem; }
+    .sec h2 { font-size: 1.6rem !important; }
+    .stButton button, .stFormSubmitButton button { width: 100%; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; }
     .section-title { font-size: 1.6rem !important; }
@@ -454,6 +515,7 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 }
 @media (min-width: 641px) and (max-width: 960px) {
     .features { grid-template-columns: repeat(2, 1fr); }
+    .trust-tiles { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 """
@@ -584,12 +646,16 @@ def footer():
     st.markdown(
         """
         <div class="footer">
-          <b>This is legal information, not legal advice.</b> For advice about your situation, contact a
-          lawyer, paralegal or community legal clinic. Always check the official text on
-          <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>.<br>
-          Law text: unofficial copy from the A2AJ Canadian Legal Data project (Osgoode Hall Law School and
-          Toronto Metropolitan University). Federal rules and company policies: dated copies of the official
-          pages. Answers are written by Claude, an AI, from the retrieved sources.
+          <b>This is legal information, not legal advice.</b> For advice about your situation, talk to a lawyer,
+          paralegal or community legal clinic.
+          <div class="foot-links">
+            <a href="/" target="_self">Home</a><a href="/assistant" target="_self">Assistant</a>
+            <a href="/how-it-works" target="_self">How it works</a>
+            <a href="/how-it-works#free-legal-help" target="_self">Free legal help</a>
+          </div>
+          Sources: Ontario law from the A2AJ Canadian Legal Data project (unofficial copy; check
+          <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules from Justice Laws,
+          and dated copies of company policy pages. Answers are written by Claude, an AI.
         </div>
         """,
         unsafe_allow_html=True,
