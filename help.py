@@ -57,6 +57,7 @@ POLICY_NEXT_STEPS = {
     "Air travel": [CTA],
     "Phone and internet": [CCTS],
     "Stores and returns": [CONSUMER, SMALL_CLAIMS],
+    "Food and delivery": [CONSUMER, SMALL_CLAIMS],
 }
 
 NEXT_STEPS = {

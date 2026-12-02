@@ -1,0 +1,127 @@
+[
+ {
+  "q": "The restaurant got my order wrong and won't fix it. What can I do?",
+  "policies": [
+   "0.76 DoorDash: Missing or incorrect items",
+   "0.746 DoorDash: Missing or incorrect items",
+   "0.725 DoorDash: Missing or incorrect items",
+   "0.72 DoorDash: Missing or incorrect items",
+   "0.629 Air Passenger Protection Regulations"
+  ],
+  "laws": [
+   "Consumer Protection Act, 2002 s. 9",
+   "Consumer Protection Act, 2002 s. 18",
+   "Consumer Protection Act, 2002 s. 92",
+   "O. Reg. 493/17 s. 26",
+   "O. Reg. 493/17 s. 7",
+   "O. Reg. 493/17 s. 1",
+   "O. Reg. 493/17 s. 3",
+   "Consumer Protection Act, 2002 s. 26"
+  ],
+  "answer": "**Where you stand**: The laws I have don't say a restaurant must remake or refund a wrong order. The Consumer Protection Act, 2002 says services under a consumer agreement must be of \"reasonably acceptable quality\" (Consumer Protection Act, 2002, s. 9), but that doesn't clearly cover a wrong item. I also don't have any policy from this restaurant. So getting it fixed is a request, not a right, unless the order came through DoorDash (see below).\n\n**What to ask for**: A corrected dish, a replacement, or a refund or credit for the wrong item.\n\n**Talk tracks**:\n\n1. *On the spot*:\n\"Hi, I ordered [dish], but I got [what you got]. Could you please replace it with what I ordered?\"\n\n2. *If they say no*:\n\"Could I speak with a manager or supervisor about my order? I'd like to find a fix that works for both of us.\"\n\n3. *In writing* (for a restaurant you ordered from directly, by email or contact form):\n```text\nHello,\n\nOn [date], I ordered [dish] from [restaurant name] (order number [number] if you have one). I received [what you got] instead. I'd appreciate a replacement of [dish] or a refund of [amount]. Please let me know how you'd like to resolve this.\n\nThank you,\n[Your name]\n```\n\n**If that doesn't work**: If you ordered through DoorDash, its policy says a support representative can offer a credit, refund, or redelivery of missing or incorrect items \"when available,\" and that you can report this through the app (DoorDash: Missing or incorrect items, \"How can I report a missing or incorrect item from my order?\"). The policy also says to include clear photos of what you received and a photo of the receipt if you have one. For an order you picked up yourself, the same policy says to contact the restaurant directly. People in this situation can also make a complaint to the Ministry of Consumer Affairs, though I can't find details of that process in the laws I have.\n\nDid you order through an app like DoorDash, or did you order directly from the restaurant (in person, by phone, or on their website)?\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ },
+ {
+  "q": "My DoorDash order arrived missing two items.",
+  "policies": [
+   "0.805 DoorDash: Missing or incorrect items",
+   "0.796 DoorDash: Missing or incorrect items",
+   "0.793 DoorDash: Missing or incorrect items",
+   "0.79 DoorDash: Missing or incorrect items",
+   "0.645 CRTC Internet Code",
+   "0.64 Air Passenger Protection Regulations",
+   "0.639 Air Passenger Protection Regulations"
+  ],
+  "laws": [
+   "Consumer Protection Act, 2002 s. 9",
+   "Consumer Protection Act, 2002 s. 6",
+   "Consumer Protection Act, 2002 s. 20",
+   "Consumer Protection Act, 2002 s. 96",
+   "Consumer Protection Act, 2002 s. 26",
+   "O. Reg. 17/05 s. 83",
+   "O. Reg. 17/05 s. 80",
+   "Consumer Protection Act, 2002 s. 43.1"
+  ],
+  "answer": "**Where you stand**: The provided law sections don't say that DoorDash must refund or credit missing items, so what you can ask for is a request. DoorDash's own policy lists missing items as a reportable issue, including when a whole item is missing or part of an item is missing. It says that through its Self-Help tool, a support representative may offer a Credit, Refund, or Redelivery \"depending on the specific circumstances\" (DoorDash: Missing or incorrect items, \"How can I report a missing or incorrect item from my order? > DoorDash Platform\"). The policy was checked on 2026-12-02. DoorDash's policy describes its process. It is not law.\n\n**What to ask for**: A credit or refund for the two missing items, or redelivery of them if that's available. The policy says these are the options a representative may offer, but it doesn't promise any of them.\n\n**Talk tracks**:\n\n1. *On the spot* (in the DoorDash app chat):\n   \"Hi, my order from [restaurant] on [date] was missing two items: [item 1] and [item 2]. Can you help me get a credit, refund, or redelivery for them?\"\n\n2. *If they say no* (asking for a supervisor):\n   \"Thanks for checking. Could I speak with a supervisor about these missing items? My order number is [order number].\"\n\n3. *In writing* (app chat or contact form):\n   ```text\n   Hello,\n\n   My order [order number] from [restaurant] on [date] arrived missing two items: [item 1] and [item 2]. I'd like a credit or refund for these items, or redelivery if it's available.\n\n   Thank you for your help.\n   [Your name]\n   ```\n   DoorDash's policy says a representative may offer a credit, refund, or redelivery. Your message is a request for one of these.\n\n**If that doesn't work**: People in this situation can contact DoorDash support through the app chat, or by phone at 855-431-0459. The policy says chat and call support are available 24/7. I couldn't find other complaint options for this in the laws I have.\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ },
+ {
+  "q": "I was charged twice for the same purchase at a store.",
+  "policies": [
+   "0.666 Air Passenger Protection Regulations",
+   "0.636 Air Passenger Protection Regulations",
+   "0.632 Air Passenger Protection Regulations",
+   "0.631 CRTC Internet Code",
+   "0.629 Air Passenger Protection Regulations",
+   "0.62 Air Passenger Protection Regulations"
+  ],
+  "laws": [
+   "Consumer Protection Act, 2002 s. 98",
+   "O. Reg. 17/05 s. 21",
+   "O. Reg. 17/05 s. 90",
+   "Consumer Protection Act, 2002 s. 109",
+   "Consumer Protection Act, 2002 s. 1",
+   "Consumer Protection Act, 2002 s. 99",
+   "O. Reg. 17/05 s. 85",
+   "O. Reg. 17/05 s. 25.4"
+  ],
+  "answer": "That sounds frustrating. Here's what the sources I have say, and what they don't cover.\n\n**Where you stand**: The Consumer Protection Act, 2002 lets a consumer demand a refund of a charge or payment made \"in contravention of this Act,\" by giving notice within one year (Consumer Protection Act, 2002, s. 98(1)). The supplier must then provide the refund within the prescribed period (s. 98(2)). The sources I have don't say that a duplicate charge is a contravention, and they don't give the refund deadline for this kind of charge. The store's own refund policy wasn't provided, so I can't say what it promises.\n\n**What to ask for**: A refund of the second charge. The sources don't give you a right to anything beyond that, so any other request, such as a store credit or an apology, is a request, not a right.\n\n**Talk tracks**\n\n1. *On the spot*: \"I was charged twice for the same purchase. Can you check the transaction and refund the extra charge?\"\n\n2. *If they say no*: \"Could I speak with a manager or supervisor about this duplicate charge?\"\n\n3. *In writing*: The sources mention a written notice demanding a refund, but they don't give the details of how it must be sent (that's in section 92, which I don't have). So this is a general message:\n\n```text\nSubject: Duplicate charge on [date] at [store name]\n\nHello,\n\nOn [date], I was charged twice for the same purchase: [item or receipt number]. The two charges were [amount 1] and [amount 2], both posted on [date].\n\nPlease refund the duplicate charge of [amount] to my [payment method] and confirm when this is done.\n\nThank you,\n[Your name]\n[Phone or email]\n```\n\n**If that doesn't work**: The sources mention these options:\n- People in this situation can demand a refund by written notice within one year of the charge (Consumer Protection Act, 2002, s. 98(1)).\n- If the charge went on a credit card, the law allows a request to the card issuer to cancel or reverse the charge, but only after the supplier has failed to refund the payment within the required period (Consumer Protection Act, 2002, s. 99(3)). That request must be in writing and made within 60 days after the end of the supplier's refund period (O. Reg. 17/05, s. 85(1)).\n- People in this situation can take an action to recover an illegal charge (Consumer Protection Act, 2002, s. 98(3)).\n\nDid the second charge go on a credit card, a debit card, or another payment method? That affects which of these options may apply.\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ },
+ {
+  "q": "Best Buy won't take back headphones that broke after a week.",
+  "policies": [
+   "0.672 Best Buy Canada: Return and exchange policies",
+   "0.648 Best Buy Canada: Return and exchange policies",
+   "0.643 Best Buy Canada: Return and exchange policies",
+   "0.643 Best Buy Canada: Return and exchange policies",
+   "0.631 Air Passenger Protection Regulations"
+  ],
+  "laws": [
+   "Consumer Protection Act, 2002 s. 96",
+   "Consumer Protection Act, 2002 s. 9",
+   "O. Reg. 17/05 s. 79",
+   "O. Reg. 17/05 s. 82",
+   "O. Reg. 17/05 s. 80",
+   "Consumer Protection Act, 2002 s. 18",
+   "Consumer Protection Act, 2002 s. 15",
+   "Consumer Protection Act, 2002 s. 14"
+  ],
+  "answer": "That's frustrating, especially after only a week.\n\n**Where you stand**: Best Buy's policy says a defective item can be returned or exchanged within 30 days, if it's in its original packaging with all items originally included (Best Buy Canada: Return and exchange policies, \"Returning a defective item\"). Headphones aren't on Best Buy's non-returnable list (Best Buy Canada: Return and exchange policies, \"Non-returnable items\"). The Consumer Protection Act says the implied warranties from the Sale of Goods Act apply to goods sold under a consumer agreement, and any term that tries to remove them is void (Consumer Protection Act, 2002, s. 9(2), s. 9(3)). I couldn't find in the laws I have what those implied warranties say, so I can't say whether a headphone breaking after a week breaks them.\n\n**What to ask for**: A return or exchange for the headphones, under Best Buy's defective-item policy. A refund is what the policy describes for returns, but the policy I have doesn't say whether a defective item gets a refund or only an exchange.\n\n**Talk tracks**:\n1. *On the spot*: \"Hi, I bought these headphones on [date] and they stopped working after a week. Your defective-item policy allows returns within 30 days, so I'd like to return or exchange them. Here's my receipt.\"\n2. *If they say no*: \"Could I speak with a manager? I've read the defective-item section of Best Buy's return policy, and I'd like to understand why these headphones don't qualify.\"\n3. *In writing*: Send this by Best Buy's contact form or online chat. Best Buy's policy sets a 30-day limit, so include your purchase date.\n```text\nHello,\n\nI bought [product name] from Best Buy on [purchase date] (order or receipt number [number]). The headphones stopped working on [date], about a week after purchase. I'm within the 30-day period in your defective-item policy.\n\nI'd like to return or exchange the item. I have the [original packaging / receipt / all included accessories, if you have them]. Please let me know the next steps.\n\nThank you,\n[Your name]\n[Phone or email]\n```\n\n**If that doesn't work**: The sources I have don't describe a complaint body for store returns, so I can't list one. If the store made a false statement about the headphones, such as saying they were a different quality than they are, the Consumer Protection Act says that is an unfair practice (Consumer Protection Act, 2002, s. 14(1), s. 14(2)3). People in this situation can give written notice to the business about it (Consumer Protection Act, 2002, s. 18(3), s. 18(4)).\n\nDid you buy the headphones in store or online, and do you still have the box and receipt?\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ },
+ {
+  "q": "My mechanic charged way more than the estimate.",
+  "policies": [
+   "0.646 Air Passenger Protection Regulations",
+   "0.643 Air Passenger Protection Regulations",
+   "0.642 Air Passenger Protection Regulations",
+   "0.636 Air Passenger Protection Regulations",
+   "0.633 Air Passenger Protection Regulations",
+   "0.632 Air Passenger Protection Regulations",
+   "0.63 Air Passenger Protection Regulations"
+  ],
+  "laws": [
+   "Consumer Protection Act, 2002 s. 58",
+   "Consumer Protection Act, 2002 s. 56",
+   "O. Reg. 17/05 s. 48",
+   "Consumer Protection Act, 2002 s. 55",
+   "O. Reg. 17/05 s. 51",
+   "O. Reg. 17/05 s. 50",
+   "Consumer Protection Act, 2002 s. 10",
+   "Consumer Protection Act, 2002 s. 57"
+  ],
+  "answer": "That sounds frustrating. Here is what the law says about repair bills.\n\n**Where you stand**: Under the Consumer Protection Act, 2002, a repairer cannot charge more than 10 per cent above a written estimate for the work (Consumer Protection Act, 2002, s. 58(2)). A repairer also cannot charge for work you did not authorize (Consumer Protection Act, 2002, s. 58(1)). The estimate itself must be in writing and must include a statement that the repairer will not charge more than 10 per cent over it (O. Reg. 17/05, s. 48, para. 15). The company's own policy was not provided, so I can't say what it says.\n\n**What to ask for**: Under the law, the most you can be required to pay is the estimate plus 10 per cent, and nothing for work you did not authorize (Consumer Protection Act, 2002, s. 58(1) and (2)). The invoice must also show the estimated total and any extra work and charges, so you can ask for an itemized invoice (O. Reg. 17/05, s. 51, paras. 9 to 17). Asking for a lower amount is a request, not a right, unless the bill goes past the 10 per cent limit or includes unauthorized work.\n\n**Talk tracks**:\n1. *On the spot*: \"My estimate was [amount]. Can you show me the itemized invoice and where I approved these extra charges?\"\n2. *If they say no*: \"Could I speak with a manager? I'd like to pay the estimate amount plus up to 10 per cent, as the law allows.\"\n3. *In writing*:\n```text\nHi, I'm writing about my invoice for [vehicle make/model] dated [date].\nMy written estimate was $[amount]. The invoice total is $[amount].\nUnder the Consumer Protection Act, 2002, a repairer cannot charge more than\n10 per cent above a written estimate, or charge for work I did not authorize.\nPlease send me an itemized invoice showing the work I approved and any\namounts above the estimate.\nThank you,\n[Your name]\n```\n\n**If that doesn't work**: The law mentions that you can contact the Ministry of Consumer and Business Services about your rights or concerns with a repairer (O. Reg. 17/05, s. 51, para. 23). People in this situation can contact that Ministry.\n\nDid you get your estimate in writing, and roughly how much is the bill over it?\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ },
+ {
+  "q": "My landlord is evicting me next week.",
+  "policies": [],
+  "laws": [
+   "Residential Tenancies Act, 2006 s. 69",
+   "Residential Tenancies Act, 2006 s. 71",
+   "Residential Tenancies Act, 2006 s. 46",
+   "Residential Tenancies Act, 2006 s. 74",
+   "Residential Tenancies Act, 2006 s. 59",
+   "Residential Tenancies Act, 2006 s. 83",
+   "Residential Tenancies Act, 2006 s. 47",
+   "Residential Tenancies Act, 2006 s. 77"
+  ],
+  "answer": "That sounds really stressful. The law doesn't let a landlord remove you on their own. Under the law, a landlord may apply to the Board (the Landlord and Tenant Board) for an order terminating the tenancy and evicting the tenant, and that application has to follow a notice of termination (Residential Tenancies Act, 2006, s. 69(1)).\n\n**Timing rules that may matter:**\n- **Notice for non-payment of rent:** The landlord can't apply to the Board until the day after the termination date in the notice (s. 74(1)). The notice has to set out the rent due and say you can avoid termination by paying it on or before the termination date (s. 59(2)).\n- **If you pay before the application:** A non-payment notice is void if you pay the rent in arrears and the additional rent due by the time the landlord applies (s. 59(3)). If an eviction order has been issued, it is void if you pay the arrears, the additional rent, the landlord's application fee and any Board costs before the order becomes enforceable (s. 74(2), (4)).\n- **Other notices:** For most notices, the landlord must apply within 30 days after the termination date, or the notice becomes void (s. 69(2); s. 46(1)). The landlord can apply immediately after giving the notice (s. 71).\n\n**Protections the Board must or may consider:**\n- The Board can refuse the application, or delay the eviction, if it would be unfair to grant it (s. 83(1)).\n- The Board must refuse the application if it finds the landlord is in serious breach of their responsibilities or of a material term of the tenancy agreement (s. 83(3)(a)).\n- The Board must also refuse if the eviction is because you complained to a government authority about health, safety, housing or maintenance violations (s. 83(3)(b)), or because you tried to secure or enforce your legal rights (s. 83(3)(c)).\n\n**What I couldn't find:** I don't have enough information to say whether your specific notice or timeline is valid. I also don't know what kind of notice you received, or whether an application has already been filed with the Board.\n\nDid your landlord give you anything in writing, and if so, what reason did it give?\n\nThis is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic."
+ }
+]

@@ -527,6 +527,20 @@ you get there." Same tested tech stack; everything below was added on top.
   exaggeration, no rights the sources don't give. Serious matters (eviction,
   job loss, discrimination, danger) get a normal answer instead.
 - Answers written in Karen Mode carry a small "Karen Mode" tag.
-- **Not done yet:** restaurant and delivery app policies (Uber Eats, DoorDash,
-  SkipTheDishes) for the policy library, and testing Karen Mode answers. Both
-  need a working API key.
+- **Food and delivery policies** added to the library: DoorDash (missing or
+  incorrect items; DoorDash's general help page) and SkipTheDishes (FAQ:
+  wrong orders, cancellations, refunds). Left out: Uber Eats (blocks automated
+  reading), Amazon.ca (robots rules forbid it), Tim Hortons and McDonald's
+  Canada (no published refund policy for wrong orders found). Next steps for
+  this group link to Consumer Protection Ontario and Small Claims Court.
+- `python policies.py --new` downloads only sources that aren't saved yet.
+- Extra official-rule slots now need a match score of 0.68, so unrelated
+  federal rules aren't added (checked: the lost-bag and cancellation questions
+  still get APPR s. 23 and s. 19).
+- **Tested** on 6 questions (saved in `results/karen_test_*.json`): wrong
+  restaurant order, DoorDash missing items, double charge (CPA s. 98 refund
+  demand and s. 99 credit card reversal), Best Buy headphones (30-day
+  defective policy), mechanic over estimate (CPA s. 58: no more than 10% over a
+  written estimate), and an eviction, which correctly got a normal answer
+  instead of Karen Mode. Scripts stayed polite, with no threats, and said
+  plainly when something is a request rather than a right.

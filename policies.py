@@ -11,7 +11,8 @@ own published policy, not just Ontario law. This file:
      collection, separate from the laws.
 
 Run `python policies.py` to download everything again (to refresh),
-`python policies.py --resume` to skip sources already checked today, or
+`python policies.py --resume` to skip sources already checked today,
+`python policies.py --new` to download only sources not saved yet, or
 `python policies.py --index` to only rebuild the search collection.
 
 How pages are downloaded: the federal regulation comes from the Justice Laws
@@ -82,6 +83,14 @@ SOURCES = [
     {"group": "Phone and internet", "name": "CCTS: How to file a complaint", "kind": REGULATOR,
      "url": "https://www.ccts-cprst.ca/for-consumers/telecom-complaints/methods-of-submitting-a-complaint/",
      "about": "The free complaints commission for phone, internet and TV services."},
+    # ---- Food and delivery (for Karen Mode) ----------------------------------
+    {"group": "Food and delivery", "name": "DoorDash: Missing or incorrect items", "kind": COMPANY,
+     "url": "https://help.doordash.com/en-us/consumers/article/my-order-was-missing-an-item-incorrect-order",
+     "about": "How to report a missing or wrong item in a DoorDash order, and what DoorDash may do "
+              "(DoorDash's general help page, not a Canada-only page)."},
+    {"group": "Food and delivery", "name": "SkipTheDishes: Frequently asked questions", "kind": COMPANY,
+     "url": "https://www.skipthedishes.com/faq",
+     "about": "Skip's answers on wrong orders, cancellations, refunds and contacting support."},
     # ---- Stores -------------------------------------------------------------
     {"group": "Stores and returns", "name": "Canadian Tire: Returns", "kind": COMPANY,
      "url": "https://www.canadiantire.ca/en/customer-service/returns.html",
@@ -100,6 +109,9 @@ NOT_INCLUDED = {
     "Porter (claims page)": "its robots rules don't allow automated reading",
     "Costco Canada": "its robots rules don't allow automated reading",
     "Shoppers Drug Mart": "its return page loads without the policy text",
+    "Uber Eats": "its help pages block automated reading",
+    "Amazon.ca": "its robots rules don't allow automated reading",
+    "Tim Hortons and McDonald's Canada": "no published refund policy for wrong orders was found",
 }
 
 # Headings of menus, footers and other parts that aren't the policy itself.
@@ -261,8 +273,11 @@ def download():
     client = anthropic.Anthropic(timeout=120, max_retries=1)  # don't wait forever on a slow site
     POLICY_DIR.mkdir(exist_ok=True)
     resume = "--resume" in sys.argv
+    only_new = "--new" in sys.argv
     for source in SOURCES:
         saved = POLICY_DIR / f"{slug(source['name'])}.json"
+        if only_new and saved.exists():
+            continue
         if resume and saved.exists() and json.loads(saved.read_text())["checked"] == date.today().isoformat():
             print(f"  already  {source['name']} (checked today)")
             continue
@@ -326,6 +341,7 @@ def build_index():
 # Only passages at least this similar to the question are used, so a
 # question about rent doesn't get airline policies mixed in.
 MIN_SCORE = 0.62
+RULE_MIN_SCORE = 0.68
 
 
 def retrieve_policies(queries, k=4, rules=3):
@@ -346,7 +362,8 @@ def retrieve_policies(queries, k=4, rules=3):
                 best[id_] = {**meta, "text": doc.split("\n", 1)[1], "score": score}
     ranked = sorted(best.values(), key=lambda p: p["score"], reverse=True)
     picked = ranked[:k]
-    picked += [p for p in ranked[k:] if p["kind"] != COMPANY][:rules]
+    # Extra rule slots need a closer match, so unrelated rules aren't added.
+    picked += [p for p in ranked[k:] if p["kind"] != COMPANY and p["score"] >= RULE_MIN_SCORE][:rules]
     return picked
 
 

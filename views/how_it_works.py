@@ -101,8 +101,8 @@ st.markdown(
     "is the company's own description of its process and can change at any time."
 )
 library = load_policies()
-for tab, group in zip(st.tabs(["Air travel", "Phone and internet", "Stores and returns"]),
-                      ["Air travel", "Phone and internet", "Stores and returns"]):
+GROUPS_POLICY = ["Air travel", "Phone and internet", "Food and delivery", "Stores and returns"]
+for tab, group in zip(st.tabs(GROUPS_POLICY), GROUPS_POLICY):
     with tab:
         for pol in [x for x in library if x["group"] == group]:
             st.markdown(f"**[{pol['name']}]({pol['url']})** ({pol['kind'].lower()}, checked {pol['checked']}): "
