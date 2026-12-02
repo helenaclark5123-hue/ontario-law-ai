@@ -492,6 +492,17 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 .trust-tiles b.mi { font-family: 'Material Symbols Rounded' !important; font-size: 1.9rem; margin-bottom: .2rem; }
 .trust-tiles a { font-size: .88rem; }
 
+/* Small buttons under each answer, in one row */
+[class*="st-key-actions-"] .stButton button, [class*="st-key-actions-"] [data-testid="stPopover"] button {
+    min-height: 0; padding: .28rem .75rem; font-size: .82rem; border-radius: 999px; background: transparent;
+    border: 1px solid var(--line-2); color: var(--soft); }
+[class*="st-key-actions-"] .stButton button:hover, [class*="st-key-actions-"] [data-testid="stPopover"] button:hover {
+    border-color: var(--red-soft); color: #FFFFFF; }
+[class*="st-key-actions-"] p { font-size: .82rem; }
+.st-key-lawyer-box { background: var(--panel); border-color: var(--line) !important; border-radius: 14px !important; }
+.footer.compact { margin-top: 2rem; font-size: .78rem; }
+.footer details { margin-top: .3rem; } .footer summary { cursor: pointer; color: var(--soft); }
+
 /* Footer links */
 .foot-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .5rem 0 .6rem; }
 .foot-links a { color: var(--soft) !important; }
@@ -642,7 +653,20 @@ def start_chat(text, karen=None):
     st.switch_page("views/assistant.py")
 
 
-def footer():
+def footer(compact=False):
+    if compact:  # the chat page: one short line, sources behind a click
+        st.markdown(
+            """
+            <div class="footer compact"><b>Legal information, not legal advice.</b>
+              Talk to a lawyer, paralegal or legal clinic about your situation.
+              <details><summary>Sources</summary>Ontario law from the A2AJ Canadian Legal Data project (unofficial
+              copy; check <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules
+              from Justice Laws, and dated copies of company policy pages. Answers are written by Claude, an AI.
+              </details></div>
+            """,
+            unsafe_allow_html=True,
+        )
+        return
     st.markdown(
         """
         <div class="footer">

@@ -42,21 +42,17 @@ TOPICS = [group.lower() for group in GROUPS]
 SUGGESTIONS = [
     "My landlord is trying to kick me out",
     "Can my boss make me work 13 hours?",
-    "Can I refuse a job I think is unsafe?",
     "Air Canada lost my bag. What can I get?",
     "Can I cancel my cell phone contract early?",
-    "My landlord won't rent to me because I have kids",
 ]
 
 
 # Karen Mode: small, everyday disputes with a business.
 KAREN_SUGGESTIONS = [
-    "The restaurant got my order wrong and won't fix it",
+    "The restaurant got my order wrong",
     "My delivery order arrived missing items",
     "I was charged twice for the same purchase",
-    "The store won't take back something that broke in a week",
-    "My mechanic charged way more than the estimate",
-    "My flight was delayed and the airline won't give me anything",
+    "The store won't take back a broken item",
 ]
 KAREN_HELP = ("For small disputes with a business, like a wrong order, a double charge or a refused return. "
               "You get what the business's policy and the law say, what to ask for, and polite, firm scripts "
@@ -170,7 +166,7 @@ def how_sure(i, message, question):
                 "low": f"The answers disagreed ({sizes} split), so The Bridge may be guessing. "
                        "Please check with a professional."}[label]
         st.caption(f"Confidence: **{label}**. {text}")
-    elif st.button("How sure is this?", key=f"sure-{i}", icon=":material/fact_check:", type="tertiary",
+    elif st.button("How sure is this?", key=f"sure-{i}", icon=":material/fact_check:",
                    help="The Bridge answers the same question 5 more times from the same law sections. "
                         "If the answers disagree, it's probably guessing. Takes about 30 seconds."):
         with st.spinner("Asking itself the same question 5 times and comparing the answers..."):
@@ -318,14 +314,9 @@ collected, _ = law_dates()
 # ---- Header -----------------------------------------------------------------
 karen_on = st.session_state.get("karen", False)
 if not messages:
-    if karen_on:
-        head = ("<h2>Let's get it fixed.</h2><p>Karen Mode: what the business's policy and the law say, "
-                "what to ask for, and exactly what to say. Polite, firm, no drama.</p>")
-    else:
-        head = ("<h2>What's going on?</h2>"
-                f"<p>Ontario law, federal travel and telecom rules, and company policies · Law text from {collected}</p>")
-    st.markdown(f'<div class="chat-head"><div class="eyebrow">The Bridge · AI legal assistant</div>{head}</div>',
-                unsafe_allow_html=True)
+    head = ("<h2>Let's get it fixed.</h2><p>What the policy and the law say, and exactly what to say.</p>"
+            if karen_on else "<h2>What's going on?</h2><p>Tell me in your own words. I'll find the law that applies.</p>")
+    st.markdown(f'<div class="chat-head">{head}</div>', unsafe_allow_html=True)
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
 else:
@@ -349,13 +340,6 @@ if uploads and not new:
 welcome = st.empty()
 if not messages and not new:
     with welcome.container():
-        st.markdown(
-            '<p class="center muted" style="max-width:600px;margin:0 auto 1.4rem">'
-            "Describe your situation in your own words. I'll find what the law and the relevant company policies "
-            "say, and cite the source for every point. Use the + in the box below to attach a letter, notice or "
-            "photo.</p>",
-            unsafe_allow_html=True,
-        )
         with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
             for i, text in enumerate(KAREN_SUGGESTIONS if karen_on else SUGGESTIONS):
                 st.button(text, key=f"suggest-{i}", on_click=suggest, args=(text,))
@@ -387,10 +371,8 @@ for i, message in enumerate(messages):
             if not message.get("error"):
                 question = messages[i - 1]["content"] if i else ""
                 next_steps(i, message)
-                left, right = st.columns(2)
-                with left:
+                with st.container(key=f"actions-{i}", horizontal=True, vertical_alignment="center"):
                     how_sure(i, message, question)
-                with right:
                     flag_button(i, question, message)
 
 # ---- A new message: show it and type out the answer live --------------------
@@ -423,10 +405,8 @@ if new:
 
 # ---- "Get ready for a lawyer" ------------------------------------------------
 if any(m["role"] == "assistant" and not m.get("error") for m in messages):
-    with st.container(border=True):
-        st.markdown("**Get ready for a lawyer.** Turn this conversation into a one-page summary to bring to a "
-                    "lawyer, paralegal or legal clinic: what happened, the laws that apply, your options, and "
-                    "questions to ask.")
+    with st.container(border=True, key="lawyer-box"):
+        st.markdown("**Get ready for a lawyer.** A one-page summary of this conversation to bring with you.")
         ready = st.session_state.get("lawyer_pdf")
         if ready and ready[0] == len(messages):
             st.download_button("Download summary (PDF)", ready[1], file_name="the-bridge-summary.pdf",
@@ -441,4 +421,4 @@ if any(m["role"] == "assistant" and not m.get("error") for m in messages):
                     log_error("lawyer summary", e)
                     st.error(TROUBLE)
 
-footer()
+footer(compact=True)
