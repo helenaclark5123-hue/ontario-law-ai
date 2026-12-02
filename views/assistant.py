@@ -204,6 +204,21 @@ def show_documents(documents):
                    "tell it in the chat.")
 
 
+def key_check():
+    """A safe description of the API key in use, for fixing key problems. It never shows the key:
+    the fingerprint is a one-way scramble that only says whether two keys are the same."""
+    import hashlib
+    import os
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key:
+        return "Key check: no key was found."
+    starts = "yes" if key.startswith("sk-ant-") else "no"
+    odd = "yes" if any(c in key for c in " '\"\u201c\u201d\n\t") else "no"
+    fingerprint = hashlib.sha256(key.encode()).hexdigest()[:8]
+    return (f"Key check: {len(key)} characters, starts with sk-ant-: {starts}, "
+            f"spaces or quotes inside: {odd}, fingerprint {fingerprint}.")
+
+
 def reply_to(message, new_files=()):
     """Answer a new message live: show each step while it searches, then type
     the answer out as it's written (like Claude). Returns the stored reply."""
@@ -243,7 +258,7 @@ def reply_to(message, new_files=()):
                  "(.env on my computer, or the app's Secrets settings online).")
     except anthropic.AuthenticationError:
         error = ("The AI answer isn't available: the API key isn't working. Check it was pasted "
-                 "correctly (.env on my computer, or the app's Secrets settings online).")
+                 "correctly (.env on my computer, or the app's Secrets settings online). " + key_check())
     except anthropic.AnthropicError as e:
         error = f"The AI answer isn't available: {e}"
     status.empty()
