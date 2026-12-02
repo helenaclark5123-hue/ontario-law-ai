@@ -1,190 +1,210 @@
-"""How it works: why The Bridge exists, information vs advice, how answers are
-made and checked, test results, keeping the law current, free legal help, and
-the limitations."""
+"""How it works: a short, visual page. The detail (laws covered, policies,
+limitations, earlier test runs) is kept, but behind "Learn more" sections."""
 
+import html
 
 import streamlit as st
 
 from get_laws import REGULATIONS, load_saved_laws
 from help import FREE_HELP
 from policies import NOT_INCLUDED, load_policies
-from ui import (GROUPS, LAWS, footer, grid, is_admin, law_dates, nice_date, nice_time, number_word,
+from results_summary import latest_result
+from ui import (GROUPS, LAWS, footer, is_admin, law_dates, nice_date, nice_time, number_word,
                 read_status, section_counts)
 from update_laws import update
 
 st.markdown("<style>.block-container { max-width: 960px; }</style>", unsafe_allow_html=True)
+collected, _ = law_dates()
+result = latest_result()
 
-# ---- Header -----------------------------------------------------------------
+
+def section(title, line=""):
+    st.markdown(f'<div class="sec" style="text-align:left;margin-top:3.4rem"><h2>{title}</h2>'
+                + (f'<p style="margin:0">{line}</p>' if line else "") + "</div>", unsafe_allow_html=True)
+
+
+# ---- 1. Hero ----------------------------------------------------------------------
 st.markdown(
     """
     <div class="page-hero">
       <div class="eyebrow">How it works</div>
-      <h1>A bridge to your rights, built on the text of the law</h1>
-      <p>The Bridge is an AI legal assistant that never answers from memory. It looks up the actual sections of
-      Ontario law and the official rules and policies that apply, explains only what they say, and shows you
-      exactly where each point comes from.</p>
+      <h1>Built on the real text of the law</h1>
+      <p>The Bridge never answers from memory. It finds the sections that apply and explains only what they say.</p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# ---- Why The Bridge exists ---------------------------------------------------
-st.markdown("### Why The Bridge exists")
-st.markdown(
-    "Many people with a legal problem never get help. Lawyers are expensive, people often don't know their rights, "
-    "and the process can feel scary and lonely. So people with a bad landlord, an unpaid paycheque or a store that "
-    "won't give a refund often just give up.\n\n"
-    "The Bridge helps people in Ontario understand their rights in plain, warm language, grounded in the real text "
-    "of the law. It doesn't replace lawyers. It helps you show up ready: knowing what the law says, what options "
-    "people in your situation have, and what to ask. **You deserve justice. We help you get there.**"
-)
-
-# ---- Information, not advice ------------------------------------------------
-st.write("")
-st.markdown("### Information, not advice")
-st.markdown(
-    "The Bridge gives **legal information**: what the law says, and the options people in a situation like yours "
-    "typically have. It never gives **legal advice**: it won't tell you what you should do in your case. That's "
-    "because the right choice depends on details only a lawyer or legal clinic can look at properly, and because "
-    "in Ontario, giving legal advice is the job of licensed lawyers and paralegals.\n\n"
-    "So instead of \"you should file a complaint\", The Bridge says \"the law says...\" and \"people in this "
-    "situation can...\". For serious situations (criminal charges, immigration, a court date that's already set, "
-    "family and custody matters, or when it isn't sure), it shows a box pointing to a professional and free help. "
-    "If someone may be in danger, it says to call 911 first."
-)
-
-# ---- The laws ---------------------------------------------------------------
-st.write("")
-st.markdown("### The laws it covers")
-counts = section_counts()
-saved = {law["name"]: law for law in load_saved_laws()}
-for tab, names in zip(st.tabs(list(GROUPS)), GROUPS.values()):
-    with tab:
-        for column, (name, info) in grid((n, LAWS[n]) for n in names):
-            law = saved.get(name, {})
-            count = counts.get(name, 0)
-            regs = [r for r in REGULATIONS if r["parent"] == name]
-            reg_list = "".join(
-                f'<div class="card-text" style="font-size:.82rem">{r["name"]}: {r["title"]} '
-                f'({counts.get(r["name"], 0)} sections)</div>' for r in regs
-            )
-            with column, st.container(border=True, key=f"card-{info['topic'].lower().replace(' ', '-')}"):
-                st.markdown(
-                    f"""
-                    <div class="card-body">
-                      <div class="card-title">{info['topic']}</div>
-                      <div class="card-law">{name}</div>
-                      <div class="card-text">{info['about']}</div>
-                      <div class="card-text" style="margin:.7rem 0 .8rem"><b>{count}</b> sections ·
-                      collected {nice_date(law['scraped_timestamp']) if law else '?'}</div>
-                      <div class="card-law" style="margin-top:.2rem">Regulations included</div>
-                      {reg_list}
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-                if law:
-                    st.link_button("Official text on ontario.ca", law["url"], icon=":material/open_in_new:", use_container_width=True)
-st.caption("Each Act comes with the main regulations made under it (the detailed rules, amounts and "
-           "definitions). Other regulations, the yearly rent increase guideline amount, and court decisions are "
-           "not included. The speed limits regulation includes its rules but not its lists of highway stretches. "
-           "Divorce itself is a federal law (the Divorce Act) and isn't included; separation, support, property "
-           "and parenting under Ontario law are.")
-
-# ---- Policy library -----------------------------------------------------------
-st.write("")
-st.markdown("### Beyond Ontario law: federal rules and company policies")
-st.markdown(
-    "Some problems depend on more than Ontario law. For a lost bag, a cancelled flight, a phone contract or a "
-    "store return, The Bridge also checks a library of official rules and company policies. Each one is "
-    "downloaded from the official page and dated, and answers say which kind of rule they're quoting: a "
-    "**federal regulation** or **regulator rules** that companies must follow, or a **company policy**, which "
-    "is the company's own description of its process and can change at any time."
-)
-library = load_policies()
-GROUPS_POLICY = ["Air travel", "Phone and internet", "Food and delivery", "Stores and returns"]
-for tab, group in zip(st.tabs(GROUPS_POLICY), GROUPS_POLICY):
-    with tab:
-        for pol in [x for x in library if x["group"] == group]:
-            st.markdown(f"**[{pol['name']}]({pol['url']})** ({pol['kind'].lower()}, checked {pol['checked']}): "
-                        f"{pol['about']}")
-st.caption("Not included because their websites don't allow automated reading or the policy text didn't load: "
-           + "; ".join(f"{name} ({why})" for name, why in NOT_INCLUDED.items()) + ". "
-           "Restaurant questions are answered from Ontario law, including the Food Premises regulation "
-           "(O. Reg. 493/17), since restaurants don't publish policies the way airlines and stores do.")
-
-# ---- How an answer is made --------------------------------------------------
-st.write("")
-st.markdown("### How an answer is made")
-st.markdown(
-    f"""
-    <div class="steps">
-      <div class="step"><div class="step-num">01</div><b>Understand the question</b>
-        <span>Your message, plus anything you said earlier in the conversation, is turned into a
-        search question, and rewritten in the law's own words (for example, "door-to-door" becomes
-        "direct agreement").</span></div>
-      <div class="step"><div class="step-num">02</div><b>Find the law</b>
-        <span>Both versions are matched by meaning against every section of the {number_word(len(LAWS))} Acts
-        and {len(REGULATIONS)} regulations. Claude then reads short previews of about 40 matches and picks the 8
-        sections that answer the question best, which are pulled in whole so related rules and exceptions
-        stay together.</span></div>
-      <div class="step"><div class="step-num">03</div><b>Answer only from it</b>
-        <span>Claude writes the answer using only those sections, cites a section for every point, says
-        "I couldn't find this" when the law doesn't cover it, and asks a follow-up if a key fact is missing.</span></div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-# ---- How The Bridge checks itself ------------------------------------------
-st.write("")
-st.markdown("### How The Bridge checks itself")
+# ---- 2. Three steps -----------------------------------------------------------------
+section("Three steps")
 st.markdown(
     """
-- **An AI judge.** A set of test questions, each with an answer key written from the law text, is run through
-  The Bridge. A separate AI judge grades every answer as correct, wrong, or made up (stating law that isn't there).
-- **A citation checker.** For every section an answer cites, it checks that the section exists and actually says
-  what the answer claims.
-- **A confidence score (semantic entropy).** The Bridge asks itself the same question 5 times, from the same law
-  sections, and compares the answers by meaning. If they all agree, it's confident. If they disagree, it's
-  probably guessing. You can run this yourself with the **How sure is this?** button under any answer; a low score
-  shows the "talk to a professional" box.
-- **You.** Every answer has a **Flag this answer** button. Flagged answers are saved with the question so they can
-  be checked against the law and used to improve the search.
-"""
+    <div class="flow">
+      <div><span class="icon-chip mi">chat</span><b>Understand the question</b>
+        <span>Your words are rewritten in the law's own terms.</span></div>
+      <div><span class="icon-chip mi">travel_explore</span><b>Find the law</b>
+        <span>About 40 matching sections; the AI keeps the best 8.</span></div>
+      <div><span class="icon-chip mi">verified</span><b>Answer only from it</b>
+        <span>Every point cites a section. If it's not there, it says so.</span></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+with st.expander("Learn more about how an answer is made"):
+    st.markdown(
+        f"Your message, plus anything you said earlier in the conversation, is turned into one search question and "
+        f"rewritten in the law's own words (for example, \"door-to-door\" becomes \"direct agreement\"). Both versions "
+        f"are matched by meaning against every section of the {number_word(len(LAWS))} Acts and {len(REGULATIONS)} "
+        "regulations. Claude reads short previews of about 40 matches and picks the 8 sections that answer the "
+        "question best, pulled in whole so related rules and exceptions stay together. For flights, phone and "
+        "internet, food delivery and store returns, matching federal rules and company policies are added too. "
+        "Claude then writes the answer using only those sources, cites one for every point, says \"I couldn't find "
+        "this\" when they don't cover the question, and asks a follow-up if a key fact is missing."
+    )
 
-# ---- Test results (numbers copied exactly from the files in results/) -------
-st.write("")
-st.markdown("### Test results")
-st.markdown("**Latest run: November 23, 2026**, with all " + number_word(len(LAWS)) + " Acts and the new warmer tone")
-a, b, c = st.columns(3)
-a.metric("Test questions answered correctly", "35 / 37", help="results/eval_2026-11-23_181903_warm-tone")
-b.metric("Answers graded as made-up law", "1", help="See the note below.")
-c.metric("Out-of-scope questions declined", "5 / 5", help="Questions about laws The Bridge doesn't cover, "
-         "such as criminal law, divorce, tax and immigration.")
-st.caption(
-    "The one answer graded as made up was about a landlord's son moving in. Search missed the section on "
-    "compensation (Residential Tenancies Act, s. 48.1), and the answer said it couldn't find a compensation rule. "
-    "We think the judge was too strict, but we report the grade as it was given. Before the tone change, the same "
-    "test scored 34 / 37 with none graded made up."
-)
-st.markdown("**First final run: November 21, 2026**, on the original three laws (renting, work and buying)")
-a, b, c = st.columns(3)
-a.metric("Test questions answered correctly", "33 / 35", help="results/eval_2026-11-21_125426_final")
-b.metric("Answers that made up law", "0")
-c.metric("Out-of-scope questions declined", "6 / 6")
+# ---- 3. It checks itself -------------------------------------------------------------
+section("It checks itself")
 st.markdown(
-    "When The Bridge gets something wrong, it's usually because search missed a section, and it says it couldn't "
-    "find the rule rather than guessing. Full results are in the project's "
-    "[GitHub repository](https://github.com/helenaclark5123-hue/ontario-law-ai)."
+    """
+    <div class="flow">
+      <div><span class="icon-chip mi">grading</span><b>AI judge</b>
+        <span>Test questions are graded correct, wrong or made up.</span></div>
+      <div><span class="icon-chip mi">link</span><b>Citation checker</b>
+        <span>Each cited section must say what the answer claims.</span></div>
+      <div><span class="icon-chip mi">replay</span><b>Asks itself 5 times</b>
+        <span>If the answers disagree, it's probably guessing.</span></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+with st.expander("Learn more about the checks"):
+    st.markdown(
+        "- **AI judge.** Each test question has an answer key written from the law text. A separate AI judge grades "
+        "every answer as correct, wrong, or made up (stating law that isn't there).\n"
+        "- **Citation checker.** For every section an answer cites, it checks that the section exists and actually "
+        "says what the answer claims.\n"
+        "- **Confidence score (semantic entropy).** The Bridge answers the same question 5 times from the same "
+        "sections and compares the answers by meaning. Run it yourself with **How sure is this?** under any answer; "
+        "a low score shows the \"talk to a professional\" box.\n"
+        "- **You.** Every answer has a **Flag this answer** button, so it can be checked against the law."
+    )
 
-# ---- Keeping it current (the update button is for the admin only) -----------
-st.write("")
-st.markdown("### Keeping the law current")
-collected, _ = law_dates()
-st.markdown(f"Law text last updated: **{collected}**. Federal rules and company policies are dated one by one.")
+# ---- 4. Results (numbers read from the newest full test run in results/) -----------
+section("Test results", f"Latest full run: {result['date']}." if result else "")
+if result:
+    st.markdown(
+        f"""
+        <div class="trust-tiles" style="grid-template-columns: repeat(3, 1fr)">
+          <div><b>{result['correct']} / {result['total']}</b><span>test questions right</span></div>
+          <div><b>{result['made_up']}</b><span>answers graded as made-up law</span></div>
+          <div><b>{result['declined']}</b><span>out-of-scope questions declined</span></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with st.expander("Earlier test runs"):
+    st.markdown(
+        "- **November 23, 2026** (all 27 Acts, warmer tone): 35 / 37 correct, 1 graded as made up, 5 / 5 "
+        "out-of-scope questions declined. The one graded as made up was about a landlord's son moving in: search "
+        "missed the section on compensation (Residential Tenancies Act, s. 48.1), and the answer said it couldn't "
+        "find a compensation rule. We think the judge was too strict, but we report the grade as it was given. "
+        "Before the tone change, the same test scored 34 / 37 with none graded made up.\n"
+        "- **November 21, 2026** (the original three laws: renting, work and buying): 33 / 35 correct, 0 made up, "
+        "6 / 6 out-of-scope questions declined.\n\n"
+        "When The Bridge gets something wrong, it's usually because search missed a section, and it says it "
+        "couldn't find the rule rather than guessing. Full results are in the project's "
+        "[GitHub repository](https://github.com/helenaclark5123-hue/ontario-law-ai)."
+    )
+
+# ---- 5. Information, not advice -------------------------------------------------------
+section("Information, not advice")
+st.markdown("The Bridge tells you what the law says and what options people typically have.  \n"
+            "It never tells you what you should do. For that, talk to a lawyer or legal clinic.")
+with st.expander("Learn more"):
+    st.markdown(
+        "The right choice depends on details only a lawyer or legal clinic can look at properly, and in Ontario, "
+        "giving legal advice is the job of licensed lawyers and paralegals. So instead of \"you should file a "
+        "complaint\", The Bridge says \"the law says...\" and \"people in this situation can...\". For serious "
+        "situations (criminal charges, immigration, a court date that's already set, family and custody matters, or "
+        "when it isn't sure), it shows a box pointing to a professional and free help. If someone may be in "
+        "danger, it says to call 911 first.\n\n"
+        "**Why The Bridge exists.** Many people with a legal problem never get help: lawyers are expensive, people "
+        "often don't know their rights, and the process can feel scary and lonely. The Bridge helps people in "
+        "Ontario understand their rights in plain language, grounded in the real text of the law, so they show up "
+        "ready. **You deserve justice. We help you get there.**"
+    )
+
+# ---- 6. Free legal help -----------------------------------------------------------------
+st.markdown('<div id="free-legal-help"></div>', unsafe_allow_html=True)
+section("Free legal help", "Every link checked on the organization's own website (November 2026). "
+        "In immediate danger, call 911.")
+cards = "".join(
+    f'<div><a href="{url}" target="_blank"><b>{html.escape(name)}</b></a><span>{html.escape(what)}</span>'
+    + (f'<span class="phone">{phone}</span>' if phone else "") + "</div>"
+    for name, what, url, phone in FREE_HELP
+)
+st.markdown(f'<div class="help-grid">{cards}</div>', unsafe_allow_html=True)
+
+# ---- 7. The detail, closed by default ----------------------------------------------------
+section("The details")
+counts = section_counts()
+saved = {law["name"]: law for law in load_saved_laws()}
+with st.expander(f"Laws covered ({len(LAWS)} Acts and {len(REGULATIONS)} regulations)"):
+    for group, names in GROUPS.items():
+        st.markdown(f"**{group}**")
+        for name in names:
+            law = saved.get(name, {})
+            regs = [r for r in REGULATIONS if r["parent"] == name]
+            line = (f"- [{name}]({law['url']})" if law else f"- {name}") + \
+                   f": {counts.get(name, 0)} sections, collected {nice_date(law['scraped_timestamp']) if law else '?'}"
+            if regs:
+                line += ". Regulations: " + "; ".join(
+                    f"{r['name']} ({r['title']}, {counts.get(r['name'], 0)} sections)" for r in regs)
+            st.markdown(line)
+    others = [r for r in REGULATIONS if r["parent"] not in LAWS]
+    if others:
+        st.markdown("**Other regulations**")
+        for r in others:
+            st.markdown(f"- {r['name']} ({r['title']}, under the {r['parent']}): "
+                        f"{counts.get(r['name'], 0)} sections")
+    st.caption("Each Act comes with the main regulations made under it (the detailed rules, amounts and "
+               "definitions). Other regulations, the yearly rent increase guideline amount, and court decisions are "
+               "not included. The speed limits regulation includes its rules but not its lists of highway stretches. "
+               "Divorce itself is a federal law (the Divorce Act) and isn't included; separation, support, property "
+               "and parenting under Ontario law are.")
+
+with st.expander(f"Federal rules and company policies ({len(load_policies())} sources)"):
+    st.markdown(
+        "For a lost bag, a cancelled flight, a phone contract, a delivery order or a store return, The Bridge also "
+        "checks official rules and company policies, each downloaded from the official page and dated. Answers say "
+        "which kind of rule they're quoting: a **federal regulation** or **regulator rules** that companies must "
+        "follow, or a **company policy**, which is the company's own description of its process and can change."
+    )
+    library = load_policies()
+    for group in ["Air travel", "Phone and internet", "Food and delivery", "Stores and returns"]:
+        st.markdown(f"**{group}**")
+        for pol in [x for x in library if x["group"] == group]:
+            st.markdown(f"- [{pol['name']}]({pol['url']}) ({pol['kind'].lower()}, checked {pol['checked']}): "
+                        f"{pol['about']}")
+    st.caption("Not included: " + "; ".join(f"{name} ({why})" for name, why in NOT_INCLUDED.items()) + ". "
+               "Restaurant questions are answered from Ontario law, including the Food Premises regulation "
+               "(O. Reg. 493/17), since restaurants don't publish policies the way airlines and stores do.")
+
+with st.expander("Limitations"):
+    st.markdown(
+        f"""
+- **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
+- **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
+- **{number_word(len(LAWS)).capitalize()} Acts and {len(REGULATIONS)} regulations only**, plus the policy library: not other laws, city bylaws or court decisions.
+- **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
+- **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
+- **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
+- **Search can miss a section**, especially when a problem is described in everyday words. Check the original text, and when it matters, ask a lawyer, paralegal or community legal clinic.
+"""
+    )
+
+# ---- Keeping it current (date for everyone; the update button only for the admin) --
+st.caption(f"Law text last updated: {collected}.")
 if is_admin():
     status = read_status()
     with st.container(border=True):
@@ -209,29 +229,5 @@ if is_admin():
                 for item in [f"Changed: {c['where']}" for c in report["changed"]] + \
                             [f"Added: {a}" for a in report["added"]] + [f"Removed: {r}" for r in report["removed"]]:
                     st.write(f"• {item}")
-
-# ---- Where to get more help -------------------------------------------------
-st.write("")
-st.markdown("### Where to get more help")
-st.markdown("Free and low-cost legal help in Ontario. Every link was checked on the organization's own website "
-            "(November 2026). **If you're in immediate danger, call 911.**")
-for column, (name, what, url, phone) in grid(FREE_HELP):
-    with column, st.container(border=True):
-        st.markdown(f"**[{name}]({url})**  \n{what}" + (f"  \nPhone: {phone}" if phone else ""))
-
-# ---- Limitations ------------------------------------------------------------
-st.write("")
-st.markdown("### Limitations")
-st.markdown(
-    f"""
-- **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
-- **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
-- **{number_word(len(LAWS)).capitalize()} Acts and {len(REGULATIONS)} of their regulations only**, not other laws or regulations, city bylaws or court decisions.
-- **Unofficial copy.** The text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
-- **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
-- **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
-- **Search can miss a section**, especially when a problem is described in everyday words. Check the original text, and when it matters, ask a lawyer, paralegal or community legal clinic.
-"""
-)
 
 footer()

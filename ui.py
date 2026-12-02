@@ -503,6 +503,13 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 .footer.compact { margin-top: 2rem; font-size: .78rem; }
 .footer details { margin-top: .3rem; } .footer summary { cursor: pointer; color: var(--soft); }
 
+/* Free legal help: an even grid of cards */
+.help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.help-grid > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem;
+                   display: flex; flex-direction: column; gap: .4rem; }
+.help-grid b { color: var(--red-soft); } .help-grid span { color: var(--soft); font-size: .9rem; line-height: 1.5; }
+.help-grid .phone { color: #FFFFFF; font-weight: 500; margin-top: auto; }
+
 /* Footer links */
 .foot-links { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .5rem 0 .6rem; }
 .foot-links a { color: var(--soft) !important; }
@@ -514,7 +521,7 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
     .hero p.lead { font-size: 1.02rem; }
     .page-hero h1 { font-size: 2rem !important; }
     .features { grid-template-columns: 1fr; }
-    .flow, .trust-tiles { grid-template-columns: 1fr; }
+    .flow, .trust-tiles, .help-grid { grid-template-columns: 1fr !important; }
     .st-key-tiles { grid-template-columns: repeat(2, 1fr); }
     .sec { margin-top: 3rem; }
     .sec h2 { font-size: 1.6rem !important; }
@@ -526,7 +533,7 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 }
 @media (min-width: 641px) and (max-width: 960px) {
     .features { grid-template-columns: repeat(2, 1fr); }
-    .trust-tiles { grid-template-columns: repeat(2, 1fr); }
+    .trust-tiles, .help-grid { grid-template-columns: repeat(2, 1fr) !important; }
 }
 </style>
 """
