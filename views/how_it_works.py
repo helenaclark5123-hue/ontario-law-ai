@@ -8,7 +8,8 @@ import streamlit as st
 from get_laws import REGULATIONS, load_saved_laws
 from help import FREE_HELP
 from policies import NOT_INCLUDED, load_policies
-from ui import GROUPS, LAWS, number_word, footer, grid, nice_date, nice_time, read_status, section_counts
+from ui import (GROUPS, LAWS, footer, grid, is_admin, law_dates, nice_date, nice_time, number_word,
+                read_status, section_counts)
 from update_laws import update
 
 st.markdown("<style>.block-container { max-width: 960px; }</style>", unsafe_allow_html=True)
@@ -179,34 +180,35 @@ st.markdown(
     "[GitHub repository](https://github.com/helenaclark5123-hue/ontario-law-ai)."
 )
 
-# ---- Keeping it current -----------------------------------------------------
+# ---- Keeping it current (the update button is for the admin only) -----------
 st.write("")
 st.markdown("### Keeping the law current")
-status = read_status()
-with st.container(border=True):
-    info, action = st.columns([3, 1.2], vertical_alignment="center")
-    with info:
-        checked = nice_time(status["last_checked"]) if "last_checked" in status else "never"
-        st.markdown(f"**Last checked for updates:** {checked}")
-        st.caption(f"Checking re-downloads the {number_word(len(LAWS))} Acts and {len(REGULATIONS)} regulations, compares every section, and updates only the "
-                   "ones that changed.")
-    with action:
-        if st.button("Check for updates", icon=":material/refresh:", use_container_width=True):
-            with st.spinner("Downloading the latest laws and comparing every section..."):
-                st.session_state["update_report"] = update()
-            st.cache_data.clear()
-            st.rerun()
-    report = st.session_state.get("update_report")
-    if report:
-        n = len(report["changed"]) + len(report["added"]) + len(report["removed"])
-        if n == 0:
-            st.success("No changes: the laws are up to date.")
-        else:
-            st.warning(f"Updated: {len(report['changed'])} changed, {len(report['added'])} added, "
-                       f"{len(report['removed'])} removed.")
-            for item in [f"Changed: {c['where']}" for c in report["changed"]] + \
-                        [f"Added: {a}" for a in report["added"]] + [f"Removed: {r}" for r in report["removed"]]:
-                st.write(f"• {item}")
+collected, _ = law_dates()
+st.markdown(f"Law text last updated: **{collected}**. Federal rules and company policies are dated one by one.")
+if is_admin():
+    status = read_status()
+    with st.container(border=True):
+        info, action = st.columns([3, 1.2], vertical_alignment="center")
+        with info:
+            checked = nice_time(status["last_checked"]) if "last_checked" in status else "never"
+            st.markdown(f"**Admin. Last checked for updates:** {checked}")
+        with action:
+            if st.button("Check for updates", icon=":material/refresh:", use_container_width=True):
+                with st.spinner("Downloading the latest laws and comparing every section..."):
+                    st.session_state["update_report"] = update()
+                st.cache_data.clear()
+                st.rerun()
+        report = st.session_state.get("update_report")
+        if report:
+            n = len(report["changed"]) + len(report["added"]) + len(report["removed"])
+            if n == 0:
+                st.success("No changes: the laws are up to date.")
+            else:
+                st.warning(f"Updated: {len(report['changed'])} changed, {len(report['added'])} added, "
+                           f"{len(report['removed'])} removed.")
+                for item in [f"Changed: {c['where']}" for c in report["changed"]] + \
+                            [f"Added: {a}" for a in report["added"]] + [f"Removed: {r}" for r in report["removed"]]:
+                    st.write(f"• {item}")
 
 # ---- Where to get more help -------------------------------------------------
 st.write("")

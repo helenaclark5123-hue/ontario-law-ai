@@ -459,6 +459,38 @@ header[data-testid="stHeader"] { background: rgba(10,17,32,.92); backdrop-filter
 """
 
 
+# What visitors see when something goes wrong. The real error goes to the app's
+# log (Streamlit Cloud: Manage app > logs; on my computer: the terminal).
+TROUBLE = "The Bridge is having trouble answering right now. Please try again in a minute."
+
+
+def log_error(where, error):
+    """Write the real error to the app's log, never to the page."""
+    import logging
+    logging.getLogger("the_bridge").error("%s: %s: %s", where, type(error).__name__, error)
+
+
+def is_admin():
+    """True only with ?admin in the address and the right password (ADMIN_PASSWORD in
+    Streamlit Secrets). With no ADMIN_PASSWORD set, nobody is an admin on the website;
+    run update_laws.py on your computer instead."""
+    if "admin" not in st.query_params:
+        return False
+    try:
+        password = st.secrets.get("ADMIN_PASSWORD")
+    except Exception:  # no secrets file on my computer
+        password = None
+    if not password:
+        return False
+    if st.session_state.get("admin_ok"):
+        return True
+    entered = st.text_input("Admin password", type="password", key="admin_pw")
+    if entered and entered == password:
+        st.session_state["admin_ok"] = True
+        return True
+    return False
+
+
 def apply_style():
     st.markdown(STYLE, unsafe_allow_html=True)
 

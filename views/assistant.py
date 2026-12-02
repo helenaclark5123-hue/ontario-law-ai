@@ -18,7 +18,7 @@ from get_laws import REGULATIONS
 from help import ESCALATION, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS
 from search import retrieve
 from summary import build_summary, make_pdf
-from ui import GROUPS, LAWS, current_lookup, footer, law_dates, safe
+from ui import TROUBLE, log_error, GROUPS, LAWS, current_lookup, footer, law_dates, safe
 
 # A narrower column reads better for a conversation.
 st.markdown(
@@ -178,7 +178,8 @@ def how_sure(i, message, question):
                 message["confidence"] = quick_confidence(anthropic.Anthropic(), message.get("searched") or question,
                                                          message["sections"])
             except anthropic.AnthropicError as e:
-                st.error(f"The check isn't available right now: {e}")
+                log_error("how sure", e)
+                st.error(TROUBLE)
                 return
         st.rerun()
 
@@ -253,14 +254,15 @@ def reply_to(message, new_files=()):
         return {"role": "assistant", "content": turn["reply"], "sections": turn["sections"],
                 "searched": turn["question"] if history or new_files else "", "flags": turn["flags"],
                 "documents": turn["new_documents"], "policies": turn["policies"], "karen": karen}
-    except MissingKeyError:
-        error = ("The AI answer isn't available yet: no API key is set "
-                 "(.env on my computer, or the app's Secrets settings online).")
-    except anthropic.AuthenticationError:
-        error = ("The AI answer isn't available: the API key isn't working. Check it was pasted "
-                 "correctly (.env on my computer, or the app's Secrets settings online). " + key_check())
+    except MissingKeyError as e:
+        log_error("answer", f"{e} No ANTHROPIC_API_KEY in Secrets or .env.")
+        error = TROUBLE
+    except anthropic.AuthenticationError as e:
+        log_error("answer", f"{e} The API key was rejected. {key_check()}")
+        error = TROUBLE
     except anthropic.AnthropicError as e:
-        error = f"The AI answer isn't available: {e}"
+        log_error("answer", e)
+        error = TROUBLE
     status.empty()
     return {"role": "assistant", "content": error, "sections": retrieve([message]), "error": True}
 
@@ -436,6 +438,7 @@ if any(m["role"] == "assistant" and not m.get("error") for m in messages):
                     st.session_state["lawyer_pdf"] = (len(messages), pdf)
                     st.rerun()
                 except anthropic.AnthropicError as e:
-                    st.error(f"The summary isn't available right now: {e}")
+                    log_error("lawyer summary", e)
+                    st.error(TROUBLE)
 
 footer()
