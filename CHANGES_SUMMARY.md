@@ -544,3 +544,51 @@ you get there." Same tested tech stack; everything below was added on top.
   written estimate), and an eviction, which correctly got a normal answer
   instead of Karen Mode. Scripts stayed polite, with no threats, and said
   plainly when something is a request rather than a right.
+
+## 16. Simpler, more professional website (Dec 2)
+
+Design and copy only; search, answers, citations, checks, Karen Mode,
+attachments, the lawyer PDF and flags work as before.
+
+- **Home page** rebuilt as a short landing page: hero with the ask box, 3
+  example chips and a trust row; how it works in 3 icon cards; a crisp preview
+  of a real answer (shortened from the Dec 2 test run, labelled as such); 8
+  topic tiles that start a chat; a short Karen Mode band; "Why you can trust it"
+  tiles with real numbers; a final call to action.
+- **Assistant page:** calmer start (one greeting line, 4 example chips), the
+  buttons under each answer in one row of small buttons, a shorter lawyer
+  summary box, and a one-line footer with sources behind a click.
+- **How it works** cut down to: hero, 3 steps, "It checks itself", test results
+  tiles, information not advice, free legal help cards, and closed sections for
+  laws covered, federal rules and company policies, limitations and earlier
+  test runs. Every fact that was there is kept.
+- **Style:** brighter grey and link text (all text now 7.6:1 contrast or
+  better on its background, above the WCAG AA 4.5:1), red only for buttons and
+  accents, one icon set (Material Symbols), equal-height cards, and layouts
+  checked at 390px (phone), tablet and desktop widths.
+- **Footer** on every page: "This is legal information, not legal advice",
+  links to Home, Assistant, How it works and Free legal help, and sources.
+- **Errors:** visitors see "The Bridge is having trouble answering right now.
+  Please try again in a minute." The real error (including a safe key check:
+  length, format and a one-way fingerprint, never the key) goes to the app log.
+- **"Check for updates"** is hidden: it only appears with `?admin` in the
+  address and the password in `ADMIN_PASSWORD` (Streamlit Secrets). Without
+  that secret, use `python update_laws.py` on your computer. The "law text last
+  updated" date stays visible to everyone.
+- **Test numbers** on the site now come from `results_summary.py`, which reads
+  the newest full run in `results/`, so they are never typed in by hand.
+- **Speed** (measured on my computer): loading the code 4.0 s; search model and
+  database 0.7 s once, then reused; a later search 0.07 s; one answer about 8 s
+  in total (first words after about 5.7 s).
+- **Tests:** `evaluate.py --app` runs questions through the website's own chat
+  pipeline (laws plus the policy library, Karen Mode for "karen" questions).
+  Added 7 questions (3 policy, 3 Karen Mode, 1 food premises). The search
+  rewrite now knows about the federal air rules, CRTC codes and company
+  policies (it sometimes refused to write a query for flight questions).
+  Full run, Dec 2, 2026 (`results/eval_2026-12-02_112024_app-pipeline`):
+  **40/44 correct, 0 graded as made up, 5/5 out-of-scope questions declined.**
+  The 4 misses all said they couldn't find the key rule rather than guessing:
+  RTA s. 48.1 compensation, the gym membership definition (CPA s. 20), the
+  mould complaint (RTA s. 83(3)(b)) and Best Buy's 30-day defective policy.
+- Flags are still written to `logs/flags.jsonl`, which Streamlit Cloud wipes on
+  restart (noted in the code); a Google Form is the suggested fix, not built.

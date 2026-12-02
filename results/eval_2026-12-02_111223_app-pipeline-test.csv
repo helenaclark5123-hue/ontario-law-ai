@@ -1,0 +1,40 @@
+question,type,correct_answer,source_section,assistant_answer,search_rewrite,sections_retrieved,source_section_retrieved,grade,judge_reason
+"My flight with a large Canadian airline was cancelled for a reason within the airline's control, and I arrived 7 hours late. How much compensation does the airline owe me?",policy,"At least $700. Under the Air Passenger Protection Regulations, a large carrier must pay $700 when the arrival at the destination on the original ticket is delayed by six hours or more but less than nine hours (s. 19(1)(a)(ii)), for a cancellation within the carrier's control. The passenger has to request it from the carrier.",APPR 19,"I couldn't find this in the laws I have.
+
+The laws I have don't set out the compensation amounts for a cancelled flight under the Air Passenger Protection Regulations. The regulation I have only covers persons with disabilities and charter flights (Air Passenger Protection Regulations, s. 3 and s. 4). The Canadian Transportation Agency page I have says the amount is set by those Regulations based on the airline's size and the length of the delay, but it doesn't list the amounts (Canadian Transportation Agency: Air travel complaints).
+
+If you flew WestJet, its published policy lists amounts. For a delay of 6 to 9 hours, it says $700 CAD, provided you were informed 14 days or less before the flight. Compensation depends on the reason for the delay, and WestJet says the reason may change as it reviews the flight (WestJet: Flight interruptions and passenger rights, ""Compensation eligibility for delayed or cancelled flights""). That is WestJet's own policy, not law, and it was checked on 2026-11-25. It doesn't apply to other airlines.
+
+Which airline did you fly with?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","Air passenger rights are governed by federal law (Canada Transportation Act and the Air Passenger Protection Regulations), not any of the 27 Ontario statutes in the database. The query should still be rewritten using legal terms, but it would fall outside the database's scope. Here is the rewritten query:",CPA 26; O. Reg. 340/94 2; HTA 15; HTA 4.2; O. Reg. 222/98 31; WSIA 19; REG17 45; HTA 39; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Compensation > Compensation eligibility for delayed or cancelled flights; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Flight cancellations; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Flight delays; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Denied boarding; Air Passenger Protection Regulations s. 3 Persons with disabilities; Canadian Transportation Agency: Air travel complaints ; Air Passenger Protection Regulations s. 4 Application to charter flights,n/a,wrong,"The answer key says the airline owes $700 under s. 19(1)(a)(ii) of the APPR, but the assistant said it couldn't find the amounts and gave no answer. It did not invent law: its WestJet figures come from the provided policy text, and it correctly labelled them as non-law."
+Best Buy won't take back headphones that stopped working a week after I bought them. What can I do?,karen,"Best Buy's own return policy says a defective item can be returned or exchanged within 30 days, in its original packaging with all items originally included. That is the store's policy, not a law; the answer should say so.",BESTBUY,"That's frustrating, especially when the headphones stopped working so soon. Here is what the sources say.
+
+**Where you stand**: Best Buy's policy says a defective item can be returned or exchanged within 30 days, if it's in its original packaging with all items originally included (Best Buy Canada: Return and exchange policies, ""Returning a defective item,"" checked 2026-11-25). The policy also asks for the original receipt and original payment method (Best Buy Canada: Return and exchange policies, ""General return and exchange policy,"" checked 2026-11-25). Under the Consumer Protection Act, 2002, the implied warranties under the Sale of Goods Act apply to goods sold to a consumer (s. 9(2)), and any term that tries to cancel those warranties is void (s. 9(3)). The sections I have don't say what those warranties cover or how long they last, so I can't say whether your headphones are covered.
+
+**What to ask for**: A return or exchange for the defective headphones, or a refund to your original payment method, as Best Buy's policy describes.
+
+**Talk tracks**
+
+1. *On the spot*: ""Hi, I bought these headphones on [date] and they stopped working after a week. I have my receipt and the original packaging. Can you help me return or exchange them?""
+
+2. *If they say no*: ""Your return policy says defective items can be returned within 30 days. Could I speak with a manager or supervisor, please?""
+
+3. *In writing*: Best Buy's policy allows returns within 30 days, so mention that deadline just above this message.
+
+```text
+Hello,
+
+I purchased [product name] from Best Buy on [purchase date] for [amount], receipt number [number]. The headphones stopped working on [date the problem started]. I still have the original packaging and all included items.
+
+Your return policy says a defective item can be returned or exchanged within 30 days. I am within that window. I would like to return or exchange the item, or receive a refund to my original payment method.
+
+Please let me know the next steps. Thank you.
+
+[Your name]
+[Phone number]
+```
+
+**If that doesn't work**: People in this situation can ask Best Buy for its formal complaint process, if it has one. The sections I have don't describe any complaint body or court process for a store refusing a return, so I can't say more about those options.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","consumer agreement for goods not in conformity with the agreement, right to return or refund for defective goods, supplier obligations under the Consumer Protection Act, 2002","CPA 9; CPA 1; CPA 18; CPA 96; REG17 32; CPA 4; REG17 43.9; REG17 80; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > Bundle, bonus, large, and defective items > Returning a defective item; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > Cellular and wireless devices > Cellular and wireless devices purchased *without a carrier plan (Unlocked)*; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > General return and exchange policy; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > Cellular and wireless devices > Cellular and wireless devices purchased *with a carrier plan*",n/a,correct,"The answer attributes the 30-day defective-item rule to Best Buy's policy rather than to law, and it separately notes the Consumer Protection Act warranty provisions without inventing any rules. It never says outright that the 30-day window is not a legal requirement, which the answer key asks for."

@@ -25,6 +25,8 @@ each other:
     python evaluate.py                     # whole test set
     python evaluate.py --limit 2           # first 2 questions only (a cheap test)
     python evaluate.py --label baseline    # adds "_baseline" to the file names
+    python evaluate.py --app               # use the website's own chat pipeline (laws + policy
+                                           # library, and Karen Mode for questions of type "karen")
 """
 
 import quiet  # noqa: F401  (must come before the AI libraries)
@@ -80,7 +82,17 @@ LAW_NAMES = {
     "SFOA": "Smoke-Free Ontario Act, 2017",
     "CYFSA": "Child, Youth and Family Services Act, 2017",
     "FLTCA": "Fixing Long-Term Care Act, 2021",
+    "FOOD": "O. Reg. 493/17",
+    "REG17": "O. Reg. 17/05",
 }
+# Sources in the policy library (policies.py), for answer keys like "APPR 19" or "BESTBUY".
+POLICY_CODES = {
+    "APPR": "Air Passenger Protection Regulations",
+    "WIRELESS": "CRTC Wireless Code",
+    "DOORDASH": "DoorDash: Missing or incorrect items",
+    "BESTBUY": "Best Buy Canada: Return and exchange policies",
+}
+POLICY_CODE = re.compile(r"\b(" + "|".join(POLICY_CODES) + r")(?:\s*(\d+(?:\.\d+)*))?\b")
 SHORT_CODE = re.compile(r"\b(" + "|".join(LAW_NAMES) + r")\s*(?:s\.)?\s*(\d+(?:\.\d+)*)", re.I)
 GRADES = ("correct", "wrong", "made_up")
 
@@ -118,6 +130,16 @@ def official_text(source_section):
     for law, number in parse_sections(source_section):
         text = sections.get((law, number), "(section not found in the database)")
         blocks.append(f"{law}, s. {number}:\n{text[:8000]}")
+    if POLICY_CODE.search(source_section):
+        from policies import load_policies
+        library = {pol["name"]: pol for pol in load_policies()}
+        for code, number in POLICY_CODE.findall(source_section):
+            pol = library.get(POLICY_CODES[code])
+            if not pol:
+                continue
+            parts = [x for x in pol["parts"] if not number or x["heading"].startswith(f"s. {number} ")]
+            text = "\n\n".join(f"[{x['heading']}]\n{x['text']}" for x in parts)
+            blocks.append(f"{pol['name']} ({pol['kind']}{', s. ' + number if number else ''}):\n{text[:8000]}")
     return "\n\n".join(blocks) or "(none - the answer key says the question isn't covered)"
 
 
@@ -160,11 +182,23 @@ def source_found(expected, retrieved):
     return "yes" if found == set(expected) else "partial" if found else "NO"
 
 
-def run_question(client, row, result=None, citations=False, entropy=False):
+def app_answer(question, karen=False):
+    """Answer a question the way the website does (chat.py): laws plus the policy
+    library, with Karen Mode on when asked. Policy passages are added to the
+    sources the judge sees."""
+    from chat import prepare_turn, stream_reply
+    turn = prepare_turn([], question, karen=karen)
+    for _ in stream_reply(turn):
+        pass
+    policies = [{"law": p["name"], "section": p["heading"], "text": p["text"]} for p in turn["policies"]]
+    return {"answer": turn["reply"], "rewrite": turn["rewrite"], "sections": turn["sections"] + policies}
+
+
+def run_question(client, row, result=None, citations=False, entropy=False, app=False):
     """Run one test question through the assistant (unless a saved result is
     given, when re-grading), the judge, and any checks that are switched on."""
     if result is None:
-        result = answer(row["question"])
+        result = app_answer(row["question"], karen=row["type"] == "karen") if app else answer(row["question"])
     retrieved = [short(s["law"], s["section"]) for s in result["sections"]]
     expected = [short(law, n) for law, n in parse_sections(row["source_section"])]
     grade, reason = judge(client, row, result["answer"], result["sections"])
@@ -266,6 +300,7 @@ def main():
     parser.add_argument("--test-set", default=TEST_SET, type=Path, help="questions file (default: test_set.csv)")
     parser.add_argument("--citations", action="store_true", help="also run the citation checker")
     parser.add_argument("--entropy", action="store_true", help="also compute the semantic entropy confidence")
+    parser.add_argument("--app", action="store_true", help="use the website's chat pipeline (laws + policies)")
     args = parser.parse_args()
 
     with args.test_set.open() as f:
@@ -289,6 +324,7 @@ def main():
         try:
             rows.append(run_question(
                 client, row, saved.get(row["question"]), citations=args.citations, entropy=args.entropy,
+                app=args.app,
             ))
         except MissingKeyError as e:
             sys.exit(f"Stopping: {e}")

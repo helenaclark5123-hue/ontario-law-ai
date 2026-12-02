@@ -263,6 +263,9 @@ def reply_to(message, new_files=()):
     return {"role": "assistant", "content": error, "sections": retrieve([message]), "error": True}
 
 
+# NOTE: on Streamlit Community Cloud this file is wiped whenever the app restarts, so
+# flags from the live site are lost. Suggested fix (not built yet, waiting for approval):
+# send each flag to a Google Form, whose answers collect in a Google Sheet.
 FLAGS_FILE = Path(__file__).parent.parent / "logs" / "flags.jsonl"
 
 

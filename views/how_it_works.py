@@ -90,7 +90,9 @@ with st.expander("Learn more about the checks"):
     )
 
 # ---- 4. Results (numbers read from the newest full test run in results/) -----------
-section("Test results", f"Latest full run: {result['date']}." if result else "")
+section("Test results", (f"Latest full run: {result['date']}"
+                         + (", through the website itself, including company policies and Karen Mode."
+                            if "app-pipeline" in result["file"] else ".")) if result else "")
 if result:
     st.markdown(
         f"""
@@ -104,6 +106,8 @@ if result:
     )
 with st.expander("Earlier test runs"):
     st.markdown(
+        "- **November 25, 2026** (37 questions, law answers only, after adding the policy library and the Food "
+        "Premises regulation): 34 / 37 correct, 0 graded as made up, 5 / 5 out-of-scope questions declined.\n"
         "- **November 23, 2026** (all 27 Acts, warmer tone): 35 / 37 correct, 1 graded as made up, 5 / 5 "
         "out-of-scope questions declined. The one graded as made up was about a landlord's son moving in: search "
         "missed the section on compensation (Residential Tenancies Act, s. 48.1), and the answer said it couldn't "

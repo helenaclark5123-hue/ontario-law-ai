@@ -60,7 +60,9 @@ How it works page and in `get_laws.py`.
    section, and re-embeds only the ones that changed (`logs/update_log.md`).
 9. **App** (`app.py`, `views/`, `ui.py`): a Streamlit website.
 
-Test results are saved in `results/`; the full history is in `CHANGES_SUMMARY.md`.
+Test results are saved in `results/` (`python evaluate.py --app` runs the 44 test questions through the website's own pipeline; latest full run, Dec 2, 2026: 40/44 correct, 0 made up). The website reads its numbers from the newest full run (`results_summary.py`). The full history is in `CHANGES_SUMMARY.md`.
+
+Admin: the "Check for updates" button only appears with `?admin` in the address and the password set as `ADMIN_PASSWORD` in Streamlit Secrets; otherwise run `python update_laws.py` on your computer.
 
 ## Run it on your computer
 

@@ -1,0 +1,12 @@
+Questions: 2
+Accuracy:           1/2 = 50%
+Hallucination rate: 0/2 = 0%  (graded made_up)
+Wrong (not made up): 1/2
+
+By type:
+  karen          1/1 correct, 0 made up
+  policy         0/1 correct, 0 made up
+
+Per question:
+   1. [wrong  ] search found source: n/a      My flight with a large Canadian airline was cancelled for a reason within the airline's control, and I arrived 7 hours late. How much compensation does the airline owe me?
+   2. [correct] search found source: n/a      Best Buy won't take back headphones that stopped working a week after I bought them. What can I do?
