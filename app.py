@@ -13,7 +13,7 @@ import streamlit as st
 from search import build, get_collection
 from ui import apply_style
 
-st.set_page_config(page_title="The Bridge: AI legal assistant for Ontario", page_icon=":material/balance:",
+st.set_page_config(page_title="The Bridge: Your rights, in plain words", page_icon=":material/balance:",
                    layout="wide")
 
 

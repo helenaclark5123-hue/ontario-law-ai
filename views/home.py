@@ -23,7 +23,7 @@ def section(title, line=""):
 st.markdown(
     """
     <div class="hero">
-      <div class="badge"><span class="live"></span>AI legal assistant for Ontario</div>
+      <div class="badge"><span class="live"></span>Your rights, in plain words</div>
       <h1>You deserve justice.<br>We help you get there.</h1>
       <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
     </div>
