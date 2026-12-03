@@ -19,7 +19,7 @@ from get_laws import REGULATIONS
 from help import ESCALATION, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS
 from search import retrieve
 from summary import build_summary, make_pdf
-from ui import TROUBLE, log_error, GROUPS, LAWS, current_lookup, footer, law_dates, safe
+from ui import CHAT_PHOTO, STATIC, TROUBLE, log_error, GROUPS, LAWS, current_lookup, footer, law_dates, safe
 
 # A narrower column reads better for a conversation.
 st.markdown(
@@ -323,7 +323,9 @@ karen_on = st.session_state.get("karen", False)
 if not messages:
     head = ("<h2>Let's get it fixed.</h2><p>What the policy and the law say, and exactly what to say.</p>"
             if karen_on else "<h2>What's going on?</h2><p>Tell me in your own words. I'll find the law that applies.</p>")
-    st.markdown(f'<div class="chat-head">{head}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="chat-banner" style="background-image: linear-gradient(180deg, rgba(255,255,255,0) 40%, '
+                f'rgba(255,255,255,.35) 100%), url(\'{STATIC}/{CHAT_PHOTO}\')"></div>'
+                f'<div class="chat-head">{head}</div>', unsafe_allow_html=True)
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
 else:

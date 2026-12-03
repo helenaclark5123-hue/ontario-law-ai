@@ -605,3 +605,19 @@ attachments, the lawyer PDF and flags work as before.
 - The flag pop-up now says "Your question and this answer are saved for review."
 - Tested with a made-up form link and a fake network: fields map in order,
   wrong links are ignored, no internet doesn't crash.
+
+## 18. White design with a bridge illustration and photos (Dec 3)
+
+- **White theme** with soft shading: a light blue-grey glow at the top of every
+  page, white cards with soft shadows, navy text and Canadian red for buttons
+  and accents (`.streamlit/config.toml`, `ui.py`). All text colours pass WCAG
+  AA on white (lowest 5.2:1).
+- **Home page:** a two-column hero, with the headline, ask box and examples on
+  the left and an original bridge illustration on the right
+  (`static/bridge-hero.svg`: red towers, navy cables, sky and water). The topic
+  tiles are now photo cards (Renting, Work, Buying, Family, Benefits, Human
+  rights, Health, Driving) that start a chat.
+- **Chat page:** a soft photo banner (Queen's Park) above "What's going on?".
+- **Photo credits** are back on the How it works page (Wikimedia Commons,
+  Creative Commons licences), and the footer says where to find them.
+- The logo's text is now navy so it shows on white.

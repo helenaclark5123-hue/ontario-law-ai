@@ -6,7 +6,7 @@ Karen Mode, why trust it, and a final call to action.
 
 import streamlit as st
 
-from ui import LAWS, footer, law_dates, section_counts, start_chat
+from ui import LAWS, STATIC, TOPIC_PHOTOS, footer, law_dates, section_counts, start_chat
 from results_summary import latest_result
 
 collected, _ = law_dates()
@@ -19,31 +19,36 @@ def section(title, line=""):
                 unsafe_allow_html=True)
 
 
-# ---- 1. Hero --------------------------------------------------------------------
-st.markdown(
-    """
-    <div class="hero">
-      <div class="badge"><span class="live"></span>Your rights, in plain words</div>
-      <h1>You deserve justice.<br>We help you get there.</h1>
-      <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-with st.container(key="ask-box"):
-    with st.form("ask", border=True, clear_on_submit=True):
-        question = st.text_area("Your question", label_visibility="collapsed", height=80,
-                                placeholder="What happened? Describe it in your own words.")
-        _, send = st.columns([3, 1], vertical_alignment="center")
-        asked = send.form_submit_button("Ask The Bridge", type="primary", use_container_width=True)
-    if asked and question.strip():
-        start_chat(question.strip())
-    with st.container(key="pills", horizontal=True, horizontal_alignment="center"):
-        for i, text in enumerate(["My landlord is evicting me", "Fired without notice", "Air Canada lost my bag"]):
-            if st.button(text, key=f"pill-{i}"):
-                start_chat(text)
-st.markdown('<div class="trust"><span>Free</span><span>Cites the law</span><span>Information, not advice</span></div>',
-            unsafe_allow_html=True)
+# ---- 1. Hero: words and the ask box on the left, the bridge on the right -------
+words, art = st.columns([1.1, 1], vertical_alignment="center", gap="large")
+with words:
+    st.markdown(
+        """
+        <div class="hero hero-left">
+          <div class="badge"><span class="live"></span>Your rights, in plain words</div>
+          <h1>You deserve justice.<br>We help you get there.</h1>
+          <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.container(key="ask-box"):
+        with st.form("ask", border=True, clear_on_submit=True):
+            question = st.text_area("Your question", label_visibility="collapsed", height=80,
+                                    placeholder="What happened? Describe it in your own words.")
+            _, send = st.columns([2, 1.3], vertical_alignment="center")
+            asked = send.form_submit_button("Ask The Bridge", type="primary", use_container_width=True)
+        if asked and question.strip():
+            start_chat(question.strip())
+        with st.container(key="pills", horizontal=True):
+            for i, text in enumerate(["My landlord is evicting me", "Fired without notice", "Air Canada lost my bag"]):
+                if st.button(text, key=f"pill-{i}"):
+                    start_chat(text)
+    st.markdown('<div class="trust trust-left"><span>Free</span><span>Cites the law</span>'
+                '<span>Information, not advice</span></div>', unsafe_allow_html=True)
+with art:
+    st.markdown(f'<img class="hero-art" src="{STATIC}/bridge-hero.svg" alt="A red suspension bridge over water">',
+                unsafe_allow_html=True)
 
 # ---- 2. How it works -------------------------------------------------------------
 section("How it works")
@@ -82,18 +87,23 @@ st.markdown(
 # ---- 4. What it helps with --------------------------------------------------------
 section("What it helps with", "Tap a topic to start with an example.")
 TOPICS = [
-    ("Renting", ":material/home:", "My landlord is trying to kick me out. What are my rights?"),
-    ("Work", ":material/work:", "I got fired without warning. Do they owe me anything?"),
-    ("Buying", ":material/shopping_bag:", "Someone sold me something at my door yesterday and I want to cancel."),
-    ("Travel", ":material/flight:", "My flight was cancelled. Do I get compensation?"),
-    ("Family", ":material/family_restroom:", "We're separating. Who decides where the kids live?"),
-    ("Benefits", ":material/payments:", "Who can get Ontario Works?"),
-    ("Health", ":material/medical_services:", "How do I get a copy of my medical records?"),
-    ("Driving", ":material/directions_car:", "What happens if I get caught speeding 50 km/h over the limit?"),
+    ("Renting", "My landlord is trying to kick me out. What are my rights?"),
+    ("Work", "I got fired without warning. Do they owe me anything?"),
+    ("Buying", "Someone sold me something at my door yesterday and I want to cancel."),
+    ("Family", "We're separating. Who decides where the kids live?"),
+    ("Benefits", "Who can get Ontario Works?"),
+    ("Human rights", "My landlord won't rent to me because I have kids. Is that legal?"),
+    ("Health", "How do I get a copy of my medical records?"),
+    ("Driving", "What happens if I get caught speeding 50 km/h over the limit?"),
 ]
+# Each tile shows its photo, darkened at the bottom so the white title stays readable.
+st.markdown("<style>" + "".join(
+    f".st-key-tile-{title.replace(' ', '-')} button {{ background-image: linear-gradient(180deg, rgba(17,26,43,0) 35%, "
+    f"rgba(17,26,43,.78) 100%), url('{STATIC}/{TOPIC_PHOTOS[title]}') !important; }}"
+    for title, _ in TOPICS) + "</style>", unsafe_allow_html=True)
 with st.container(key="tiles"):
-    for title, icon, example in TOPICS:
-        if st.button(title, icon=icon, key=f"tile-{title}"):
+    for title, example in TOPICS:
+        if st.button(title, key=f"tile-{title.replace(' ', '-')}"):
             start_chat(example)
 
 # ---- 5. Karen Mode -----------------------------------------------------------------

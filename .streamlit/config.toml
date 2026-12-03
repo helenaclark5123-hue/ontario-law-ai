@@ -5,11 +5,11 @@ gatherUsageStats = false
 [server]
 enableStaticServing = true
 
-# Dark navy, with Canadian flag red for buttons and links.
+# White, with Canadian flag red for buttons and accents.
 [theme]
-base = "dark"
-primaryColor = "#D52B1E"
-backgroundColor = "#0B1424"
-secondaryBackgroundColor = "#14223A"
-textColor = "#E6EBF2"
+base = "light"
+primaryColor = "#C8261A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7FB"
+textColor = "#18212F"
 font = "sans serif"
