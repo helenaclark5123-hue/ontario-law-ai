@@ -626,3 +626,21 @@ attachments, the lawyer PDF and flags work as before.
   original illustration). "The Bridge" sits in front in large red letters, then
   the headline and one line, with the ask box overlapping the bottom of the
   banner. On phones the bridge shrinks to fit and stays visible above the box.
+
+## 19. A cleaner, classier look with line art (Dec 3)
+
+- **Line-art bridge** (`static/bridge-lineart.svg`, original artwork): thin ink
+  lines for the towers, cables and hangers, faint water lines, and one hairline
+  of red under the deck. It replaces the coloured cartoon bridge.
+- **Hero:** a small spaced-out line ("Ontario · Your rights, in plain words"),
+  "The Bridge" in a large display serif (Instrument Serif), then "You deserve
+  justice. *We help you get there.*" with the second half in red italics, on
+  the plain ivory page with the line-art bridge below.
+- **Palette:** warm ivory background (#FBFAF7), navy ink text, a deep red used
+  only for small accents, hairline borders and very light shadows. All text
+  passes WCAG AA (lowest 5.1:1).
+- **Buttons:** main buttons are navy ink. **Corners:** smaller (10 to 14px).
+  **Icon chips:** outlined instead of pink.
+- **Photos:** topic tiles and the chat banner are shown in muted monochrome;
+  tiles come into colour on hover. Tile titles are in the display serif.
+- **Logo:** a fine line bridge mark with the wordmark in ink.

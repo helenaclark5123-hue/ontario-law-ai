@@ -22,10 +22,11 @@ def section(title, line=""):
 # ---- 1. Hero: the bridge big in the background, the name and headline in front --
 st.markdown(
     f"""
-    <div class="hero-banner" style="background-image: url('{STATIC}/bridge-banner.svg')">
+    <div class="hero-banner" style="background-image: url('{STATIC}/bridge-lineart.svg')">
       <div class="hero-words">
+        <div class="hero-kicker">Ontario · Your rights, in plain words</div>
         <div class="hero-name">The Bridge</div>
-        <h1>You deserve justice. We help you get there.</h1>
+        <h1>You deserve justice. <em>We help you get there.</em></h1>
         <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
       </div>
     </div>

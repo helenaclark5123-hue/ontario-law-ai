@@ -5,11 +5,11 @@ gatherUsageStats = false
 [server]
 enableStaticServing = true
 
-# White, with Canadian flag red for buttons and accents.
+# Ivory, navy ink, and a deep Canadian red used only as an accent.
 [theme]
 base = "light"
-primaryColor = "#C8261A"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F5F7FB"
-textColor = "#18212F"
+primaryColor = "#0F1724"
+backgroundColor = "#FBFAF7"
+secondaryBackgroundColor = "#F3F1EC"
+textColor = "#1C2430"
 font = "sans serif"
