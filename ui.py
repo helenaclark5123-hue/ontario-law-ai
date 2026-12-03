@@ -516,6 +516,20 @@ header[data-testid="stHeader"] { background: rgba(255,255,255,.92); backdrop-fil
 .trust.trust-left { justify-content: flex-start; }
 .st-key-ask-box { max-width: none !important; margin: 0 !important; }
 
+/* Home hero: the bridge as a big background, the name and headline in front */
+.hero-banner { position: relative; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg);
+               background-size: 100% auto; background-repeat: no-repeat; background-position: center bottom;
+               background-color: #F4F7FC; min-height: 600px;
+               display: flex; align-items: flex-start; justify-content: center; padding: 3.6rem 1.5rem 0;
+               margin: .4rem 0 0; }
+.hero-words { text-align: center; max-width: 820px; }
+.hero-name { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; color: var(--red);
+             font-size: 5.2rem; line-height: 1; letter-spacing: -0.03em; margin-bottom: .9rem; }
+.hero-words h1 { font-size: 2.5rem !important; line-height: 1.12; margin: 0 0 .8rem; padding: 0; color: var(--ink); }
+.hero-words .lead { font-size: 1.12rem; color: var(--soft); margin: 0 auto; max-width: 560px; }
+/* the ask box overlaps the bottom of the banner */
+.st-key-ask-box { max-width: 760px !important; margin: -3.2rem auto 0 !important; position: relative; z-index: 2; }
+
 /* Chat page banner photo */
 .chat-banner { height: 150px; border-radius: 22px; background-size: cover; background-position: center 40%;
                box-shadow: var(--shadow); margin: .4rem 0 .2rem; }
@@ -554,6 +568,11 @@ header[data-testid="stHeader"] { background: rgba(255,255,255,.92); backdrop-fil
 @media (max-width: 640px) {
     .hero { padding: 2rem .2rem 1rem; }
     .hero h1, .hero.hero-left h1 { font-size: 2.2rem !important; }
+    .hero-banner { min-height: 470px; padding-top: 2.2rem; background-size: auto 230px; background-position: 50% bottom; }
+    .st-key-ask-box { margin-top: -1.2rem !important; }
+    .hero-name { font-size: 3.4rem; }
+    .hero-words h1 { font-size: 1.7rem !important; }
+    .hero-words .lead { font-size: 1rem; }
     .hero.hero-left { padding-top: 1rem; }
     .hero p.lead { font-size: 1.02rem; }
     .page-hero h1 { font-size: 2rem !important; }

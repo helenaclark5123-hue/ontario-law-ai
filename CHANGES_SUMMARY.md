@@ -621,3 +621,8 @@ attachments, the lawyer PDF and flags work as before.
 - **Photo credits** are back on the How it works page (Wikimedia Commons,
   Creative Commons licences), and the footer says where to find them.
 - The logo's text is now navy so it shows on white.
+- **Hero updated (Dec 3):** the bridge is now a big background across the top
+  of the home page (`static/bridge-banner.svg`, a wider version of the same
+  original illustration). "The Bridge" sits in front in large red letters, then
+  the headline and one line, with the ask box overlapping the bottom of the
+  banner. On phones the bridge shrinks to fit and stays visible above the box.
