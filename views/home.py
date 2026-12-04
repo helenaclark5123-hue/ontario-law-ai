@@ -6,7 +6,7 @@ Karen Mode, why trust it, and a final call to action.
 
 import streamlit as st
 
-from ui import LAWS, STATIC, TOPIC_PHOTOS, footer, law_dates, section_counts, start_chat
+from ui import KAREN_BAND_STYLE, LAWS, STATIC, TOPIC_PHOTOS, footer, law_dates, section_counts, start_chat
 from results_summary import latest_result
 
 collected, _ = law_dates()
@@ -47,6 +47,38 @@ with st.container(key="ask-box"):
                 start_chat(text)
 st.markdown('<div class="trust"><span>Free</span><span>Cites the law</span><span>Information, not advice</span></div>',
             unsafe_allow_html=True)
+
+# ---- Karen Mode: a big, loud section right after the hero ----------------------
+st.markdown(KAREN_BAND_STYLE, unsafe_allow_html=True)
+with st.container(key="karen-hero"):
+    st.markdown(
+        """
+        <span class="kb-tag">New</span>
+        <div class="kb-title">Karen Mode</div>
+        <div class="kb-sub">Wrong order? Double charge? Refused return? <span>Get your money back. Keep your dignity.</span></div>
+        <div class="kb-grid">
+          <div class="kb-steps">
+            <div class="kb-step"><div class="kb-num">1</div><div><b>Where you stand</b>
+              <span>The business's own policy and the law, side by side.</span></div></div>
+            <div class="kb-step"><div class="kb-num">2</div><div><b>What to ask for</b>
+              <span>A refund, a redo, a credit, and whether it's a right or a request.</span></div></div>
+            <div class="kb-step"><div class="kb-num">3</div><div><b>What to say</b>
+              <span>Polite, firm talk tracks, plus a message ready to copy.</span></div></div>
+          </div>
+          <div class="kb-msg"><div class="kb-label">Talk track: ready to send</div>
+            <p>My order [order number] from [restaurant] on [date] arrived missing two items: [item 1] and
+            [item 2]. I'd like a credit or refund for these items, or redelivery if it's available.</p>
+            <p class="kb-note">From a real Karen Mode answer in a test run, Dec 2, 2026.</p>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.write("")
+    _, cta, _ = st.columns([1, 1.3, 1])
+    if cta.button("Turn on Karen Mode", use_container_width=True, key="karen-try"):
+        st.session_state["karen"] = True
+        st.switch_page("views/assistant.py")
 
 # ---- 2. How it works -------------------------------------------------------------
 section("How it works")
@@ -103,23 +135,6 @@ with st.container(key="tiles"):
     for title, example in TOPICS:
         if st.button(title, key=f"tile-{title.replace(' ', '-')}"):
             start_chat(example)
-
-# ---- 5. Karen Mode -----------------------------------------------------------------
-st.write("")
-st.write("")
-with st.container(key="karen-box"):
-    text, action = st.columns([2.2, 1], vertical_alignment="center", gap="large")
-    with text:
-        st.markdown(
-            '<div class="eyebrow">Karen Mode</div>'
-            '<h2 class="section-title" style="font-size:1.7rem !important">Wrong order? Double charge?</h2>'
-            '<p class="muted" style="margin:0">Get the policy, the law, and what to say to get your money back.</p>',
-            unsafe_allow_html=True,
-        )
-    with action:
-        if st.button("Try Karen Mode", type="primary", use_container_width=True, key="karen-try"):
-            st.session_state["karen"] = True
-            st.switch_page("views/assistant.py")
 
 # ---- 6. Why trust it (real numbers only) -------------------------------------------
 section("Why you can trust it")

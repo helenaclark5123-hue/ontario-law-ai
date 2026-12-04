@@ -644,3 +644,22 @@ attachments, the lawyer PDF and flags work as before.
 - **Photos:** topic tiles and the chat banner are shown in muted monochrome;
   tiles come into colour on hover. Tile titles are in the display serif.
 - **Logo:** a fine line bridge mark with the wordmark in ink.
+
+## 20. Karen Mode gets its own loud look (Dec 4)
+
+- **Chat page in Karen Mode:** the whole page switches to a neon, TikTok-style
+  look while the switch is on: near-black background with pink and cyan glows,
+  a big glitch-animated "KAREN MODE" title (Anton font), "Get your money back.
+  Keep your dignity.", pink/cyan/yellow stickers for the three steps, sticker
+  example buttons, neon message bubbles and a cyan-outlined ready-to-copy
+  message. Switching it off brings back the calm ivory design (`KAREN_STYLE`
+  in `ui.py`). Motion is turned off for people who ask for reduced motion.
+- **Home page:** Karen Mode is now a big dark section right after the hero, in
+  the same neon style, with the three steps, a real ready-to-send message from
+  the Dec 2 test run (labelled as such), and a "Turn on Karen Mode" button
+  (`KAREN_BAND_STYLE`).
+- Ready-to-copy messages now wrap instead of running off the side.
+- All neon text passes WCAG AA on the dark background (lowest 5.2:1); buttons on
+  pink use near-black text, since white on pink is only 3.5:1.
+- Tone kept on purpose: the look is about standing up for yourself politely,
+  not the "Karen" stereotype; scripts stay polite and firm.

@@ -456,6 +456,9 @@ header[data-testid="stHeader"] { background: rgba(251,250,247,.9); backdrop-filt
 .chat-head h2 { font-size: 2.3rem !important; margin: 0 0 .5rem; padding: 0; }
 .chat-head p { color: var(--muted); font-size: .95rem; margin: 0; }
 
+/* Ready-to-copy messages wrap instead of running off the side */
+[data-testid="stCode"] pre, [data-testid="stCode"] code { white-space: pre-wrap !important; word-break: break-word; }
+
 /* Footer */
 .footer { margin-top: 3.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line);
           color: var(--muted); font-size: .8rem; line-height: 1.65; }
@@ -635,6 +638,137 @@ def is_admin():
         st.session_state["admin_ok"] = True
         return True
     return False
+
+
+
+# Karen Mode: the chat page switches to a loud, neon look while Karen Mode is on.
+# Colours checked for contrast on the near-black background (all 5.2:1 or better).
+KAREN_STYLE = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+:root { --k-bg: #0B0A10; --k-card: #16141F; --k-line: #2A2638; --k-pink: #FF2E7E; --k-cyan: #2EF2E6;
+        --k-yellow: #FFE14D; --k-text: #C9C6D6; --k-muted: #A29EB3; }
+[data-testid="stApp"] { background:
+    radial-gradient(circle at 12% 0%, rgba(255,46,126,.24), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(46,242,230,.18), transparent 40%), var(--k-bg) !important; }
+header[data-testid="stHeader"] { background: rgba(11,10,16,.85) !important; border-bottom: 1px solid var(--k-line) !important; }
+header[data-testid="stHeader"] a, header[data-testid="stHeader"] span, header[data-testid="stHeader"] p { color: #FFFFFF !important; }
+[data-testid="stLogo"], [data-testid*="Logo"] img, header img { filter: invert(1) hue-rotate(180deg) brightness(1.3); }
+[data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: transparent !important; }
+p, li, [data-testid="stChatMessageContent"] p, [data-testid="stChatMessageContent"] li { color: var(--k-text) !important; }
+h1, h2, h3, h4, b, strong, label, [data-testid="stWidgetLabel"] p { color: #FFFFFF !important; }
+a { color: var(--k-cyan) !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p, .footer, .searched { color: var(--k-muted) !important; }
+.footer { border-top-color: var(--k-line) !important; } .footer b { color: #FFFFFF !important; }
+/* Buttons: stickers */
+.stButton button, .stFormSubmitButton button, [data-testid="stPopover"] button, .stDownloadButton button {
+    background: var(--k-card) !important; color: #FFFFFF !important; border: 1px solid var(--k-line) !important; }
+.stButton button:hover, [data-testid="stPopover"] button:hover { border-color: var(--k-pink) !important;
+    box-shadow: 0 0 0 1px var(--k-pink), 0 0 18px rgba(255,46,126,.35) !important; }
+.stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"], .stDownloadButton button[kind="primary"] {
+    background: linear-gradient(90deg, var(--k-pink), var(--k-yellow)) !important; color: #0B0A10 !important;
+    border: 0 !important; font-weight: 700 !important; }
+[class*="st-key-pills"] .stButton button { background: var(--k-card) !important; color: #FFFFFF !important;
+    border: 2px solid var(--k-pink) !important; box-shadow: 4px 4px 0 var(--k-cyan) !important; font-weight: 600;
+    border-radius: 12px !important; transform: rotate(-1.2deg); transition: transform .12s; }
+[class*="st-key-pills"] .stButton:nth-child(even) button { border-color: var(--k-cyan) !important;
+    box-shadow: 4px 4px 0 var(--k-pink) !important; transform: rotate(1.2deg); }
+[class*="st-key-pills"] .stButton button:hover { transform: rotate(0) scale(1.04); }
+/* Chat */
+[data-testid="stChatMessage"]:has(.user-msg) { background: var(--k-card) !important; border: 1px solid var(--k-pink) !important;
+    box-shadow: 0 0 22px rgba(255,46,126,.25); }
+[data-testid="stChatMessage"]:has(.user-msg) p { color: #FFFFFF !important; }
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div { background: var(--k-card) !important;
+    border: 1px solid var(--k-pink) !important; box-shadow: 0 0 24px rgba(255,46,126,.25); }
+[data-testid="stChatInput"] textarea { color: #FFFFFF !important; }
+[data-testid="stChatInput"] textarea::placeholder { color: var(--k-muted) !important; }
+[data-testid="stExpander"] details { background: var(--k-card) !important; border-color: var(--k-line) !important; }
+[data-testid="stExpander"] summary p, [data-testid="stExpander"] summary span { color: #FFFFFF !important; }
+[data-testid="stCode"] pre, pre { background: #0F0E16 !important; border: 1px solid var(--k-cyan) !important;
+    box-shadow: 0 0 18px rgba(46,242,230,.18); border-radius: 12px !important; }
+[data-testid="stCode"] code, pre code { color: #FFFFFF !important; }
+[class*="st-key-pro-"], [class*="st-key-danger-"], .st-key-lawyer-box, [data-testid="stPopoverBody"] {
+    background: var(--k-card) !important; border-color: var(--k-line) !important; }
+.mode-tag { background: var(--k-pink) !important; color: #0B0A10 !important; border: 0 !important; font-weight: 800; }
+.thinking .dot { background: var(--k-pink) !important; box-shadow: 0 0 12px var(--k-pink); }
+.thinking { color: var(--k-text) !important; }
+/* The Karen Mode title */
+.k-head { text-align: center; padding: 2rem 0 .4rem; }
+.k-title { font-family: 'Anton', 'Impact', sans-serif; text-transform: uppercase; color: #FFFFFF; font-size: 5.4rem;
+    line-height: .95; letter-spacing: .02em; text-shadow: -3px 0 var(--k-pink), 3px 0 var(--k-cyan);
+    animation: k-glitch 3.2s infinite; }
+.k-sub { color: #FFFFFF; font-size: 1.15rem; font-weight: 600; margin: .9rem 0 1.1rem; }
+.k-sub span { color: var(--k-yellow); }
+.k-stickers { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.k-sticker { font-weight: 800; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: #0B0A10;
+    padding: .38rem .8rem; border-radius: 8px; transform: rotate(-2deg); }
+.k-sticker:nth-child(1) { background: var(--k-pink); } .k-sticker:nth-child(2) { background: var(--k-cyan); transform: rotate(1.5deg); }
+.k-sticker:nth-child(3) { background: var(--k-yellow); transform: rotate(-1deg); }
+@keyframes k-glitch {
+  0%, 88%, 100% { transform: none; text-shadow: -3px 0 var(--k-pink), 3px 0 var(--k-cyan); }
+  90% { transform: translate(-2px, 1px) skewX(-4deg); text-shadow: -6px 0 var(--k-pink), 5px 0 var(--k-cyan); }
+  93% { transform: translate(2px, -1px); text-shadow: 5px 0 var(--k-pink), -6px 0 var(--k-cyan); }
+  96% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .k-title { animation: none; } }
+@media (max-width: 640px) { .k-title { font-size: 3.6rem; } }
+</style>
+"""
+
+
+
+# The big Karen Mode section on the home page: the same neon look, kept inside its own box.
+KAREN_BAND_STYLE = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+.st-key-karen-hero { background:
+    radial-gradient(circle at 10% 0%, rgba(255,46,126,.32), transparent 45%),
+    radial-gradient(circle at 95% 100%, rgba(46,242,230,.24), transparent 45%), #0B0A10;
+    border-radius: 16px; padding: 3rem 2.4rem 2.4rem !important; margin-top: 3.4rem; box-shadow: 0 24px 60px rgba(11,10,16,.28);
+    overflow: hidden; }
+.st-key-karen-hero p, .st-key-karen-hero li { color: #C9C6D6; }
+.kb-tag { display: inline-block; background: #FFE14D; color: #0B0A10; font-weight: 800; font-size: .72rem;
+    letter-spacing: .12em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 6px; transform: rotate(-2deg); }
+.kb-title { font-family: 'Anton', 'Impact', sans-serif; text-transform: uppercase; color: #FFFFFF; font-size: 6rem;
+    line-height: .92; letter-spacing: .02em; margin: .9rem 0 .7rem;
+    text-shadow: -4px 0 #FF2E7E, 4px 0 #2EF2E6; animation: kb-glitch 3.4s infinite; }
+.kb-sub { color: #FFFFFF; font-size: 1.3rem; font-weight: 700; margin: 0 0 1.6rem; }
+.kb-sub span { color: #FFE14D; }
+.kb-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.4rem; align-items: start; }
+.kb-steps { display: flex; flex-direction: column; gap: .7rem; }
+.kb-step { display: flex; gap: .9rem; align-items: center; background: #16141F; border: 1px solid #2A2638;
+    border-radius: 12px; padding: .85rem 1rem; }
+.kb-step b { color: #FFFFFF; display: block; font-size: 1rem; }
+.kb-step span { color: #A29EB3; font-size: .86rem; }
+.kb-num { font-family: 'Anton', sans-serif; font-size: 1.7rem; line-height: 1; width: 2.6rem; height: 2.6rem; flex: none;
+    display: flex; align-items: center; justify-content: center; border-radius: 10px; color: #0B0A10; }
+.kb-step:nth-child(1) .kb-num { background: #FF2E7E; } .kb-step:nth-child(2) .kb-num { background: #2EF2E6; }
+.kb-step:nth-child(3) .kb-num { background: #FFE14D; }
+.kb-msg { background: #16141F; border: 1px solid #2EF2E6; border-radius: 14px; padding: 1.1rem 1.2rem;
+    box-shadow: 0 0 28px rgba(46,242,230,.18); }
+.kb-msg .kb-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #2EF2E6;
+    margin-bottom: .6rem; }
+.kb-msg p { color: #FFFFFF !important; font-size: .98rem; line-height: 1.6; margin: 0; }
+.kb-msg .kb-note { color: #A29EB3 !important; font-size: .76rem; margin-top: .8rem; }
+.st-key-karen-hero .stButton button { background: linear-gradient(90deg, #FF2E7E, #FFE14D) !important; color: #0B0A10 !important;
+    border: 0 !important; font-weight: 800 !important; font-size: 1.05rem !important; min-height: 3.2rem;
+    box-shadow: 5px 5px 0 #2EF2E6; transition: transform .12s, box-shadow .12s; }
+.st-key-karen-hero .stButton button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #2EF2E6; }
+.st-key-karen-hero .stButton button p { color: #0B0A10 !important; }
+@keyframes kb-glitch {
+  0%, 88%, 100% { transform: none; text-shadow: -4px 0 #FF2E7E, 4px 0 #2EF2E6; }
+  90% { transform: translate(-3px, 1px) skewX(-5deg); text-shadow: -8px 0 #FF2E7E, 6px 0 #2EF2E6; }
+  93% { transform: translate(3px, -1px); text-shadow: 6px 0 #FF2E7E, -8px 0 #2EF2E6; }
+  96% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kb-title { animation: none; } }
+@media (max-width: 760px) {
+  .st-key-karen-hero { padding: 2.2rem 1.2rem 1.6rem !important; }
+  .kb-title { font-size: 3.9rem; } .kb-sub { font-size: 1.1rem; }
+  .kb-grid { grid-template-columns: 1fr; }
+}
+</style>
+"""
 
 
 def apply_style():
