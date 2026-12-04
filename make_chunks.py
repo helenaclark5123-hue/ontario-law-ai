@@ -130,6 +130,7 @@ def chunk_law(law):
             chunks.append({
                 "id": f"{law['citation']} s{number} p{i}",
                 "law": law["name"],
+                "province": law.get("province", "ON"),
                 "citation": law["citation"],
                 "section": number,
                 "heading": heading,

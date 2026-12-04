@@ -18,6 +18,7 @@ If the AI's reply can't be read, the pool's best-scoring sections are used.
 
 import re
 
+from get_laws import PROVINCES
 from search import expand, search
 
 MODEL = "claude-haiku-5-5"
@@ -31,7 +32,7 @@ You get the question and numbered candidate sections, each with a short preview.
 Each candidate has a label like C1, C2, C3. Reply with the labels of up to {k} candidates, most important first, separated by commas, for example: C4, C1, C12. Use the C labels, not the law's section numbers. Reply with the labels only."""
 
 
-def candidates(queries, per_query=PER_QUERY):
+def candidates(queries, per_query=PER_QUERY, province="ON"):
     """A pool of distinct sections from all queries, best-scoring first.
 
     Returns (pool, matched): pool is a list of the best-matching chunk for
@@ -41,7 +42,7 @@ def candidates(queries, per_query=PER_QUERY):
     best, matched = {}, {}
     for query in queries:
         taken = []
-        for hit in search(query, per_query * 4):
+        for hit in search(query, per_query * 4, province):
             key = (hit["law"], hit["section"])
             parts = matched.setdefault(key, {})
             parts[hit["part"]] = max(parts.get(hit["part"], 0), hit["score"])
@@ -55,9 +56,9 @@ def candidates(queries, per_query=PER_QUERY):
     return pool, matched
 
 
-def rerank_retrieve(client, question, queries, k=8):
+def rerank_retrieve(client, question, queries, k=8, province="ON"):
     """Return the k sections the AI judges most useful for the question."""
-    pool, matched = candidates(queries)
+    pool, matched = candidates(queries, province=province)
     listing = "\n\n".join(
         f"C{i}: {hit['text'][:PREVIEW_CHARS]}" for i, hit in enumerate(pool, 1)
     )
@@ -65,7 +66,8 @@ def rerank_retrieve(client, question, queries, k=8):
         model=MODEL,
         max_tokens=2000,
         output_config={"effort": "low"},
-        system=RERANK_PROMPT.format(k=k),
+        system=RERANK_PROMPT.format(k=k) if province == "ON" else
+        RERANK_PROMPT.format(k=k).replace("an Ontario law assistant", "a law assistant for " + PROVINCES[province]),
         messages=[{"role": "user", "content": f"QUESTION: {question}\n\nCANDIDATE SECTIONS:\n\n{listing}"}],
     )
     reply = "".join(b.text for b in response.content if b.type == "text")

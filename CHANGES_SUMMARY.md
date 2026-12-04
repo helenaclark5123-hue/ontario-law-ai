@@ -663,3 +663,59 @@ attachments, the lawyer PDF and flags work as before.
   pink use near-black text, since white on pink is only 3.5:1.
 - Tone kept on purpose: the look is about standing up for yourself politely,
   not the "Karen" stereotype; scripts stay polite and firm.
+
+## 21. British Columbia and Alberta (Dec 4)
+
+- **New laws** (from the same A2AJ dataset, each linked to the official BC Laws
+  or Alberta King's Printer page), for the four topics people ask about most:
+  - B.C.: Residential Tenancy Act, Employment Standards Act, Business Practices
+    and Consumer Protection Act, Human Rights Code, plus B.C. Reg. 477/2003
+    (Residential Tenancy Regulation), 396/95 (Employment Standards Regulation)
+    and 272/2004 (Consumer Contracts Regulation).
+  - Alberta: Residential Tenancies Act, Employment Standards Code, Consumer
+    Protection Act, Alberta Human Rights Act, plus Alta. Reg. 211/2004, 14/97,
+    81/2001 and 191/99.
+  - Names start with the province ("B.C. Human Rights Code") so they never
+    clash with Ontario's laws. Every chunk carries its province, and search
+    only looks at the province the person lives in.
+- **The province is asked in every conversation:** after the first message,
+  The Bridge asks "Which province or territory do you live in?" (Ontario,
+  British Columbia, Alberta, Somewhere else) and holds the message (and any
+  files) until it's answered. The chat shows "Answers use: Alberta" with a
+  Change link; New conversation asks again.
+- **Answers by province:** the search rewrite, the section picker and the
+  answer instructions name the person's province; for B.C. and Alberta the AI
+  is told never to apply Ontario law. Ontario's instructions are unchanged.
+  "Somewhere else" answers only from the federal rules and company policies,
+  and says The Bridge covers Ontario, B.C. and Alberta for now.
+- **Help links by province** (`help.py`, checked on the official sites Dec 4):
+  B.C.: Residential Tenancy Branch, Employment Standards Branch complaints,
+  Consumer Protection BC, Civil Resolution Tribunal, BC Human Rights Tribunal,
+  BC Human Rights Clinic; free help: Legal Aid BC (1-866-577-2525), Clicklaw,
+  Access Pro Bono, TRAC, the Law Students' Legal Advice Program. Alberta:
+  Residential Tenancy Dispute Resolution Service, employment standards
+  complaints, consumer complaints, Alberta Court of Justice civil claims (up to
+  $100,000), Alberta Human Rights Commission; free help: Legal Aid Alberta
+  (1-866-845-3425), CPLEA, Pro Bono Law Alberta, Student Legal Services of
+  Edmonton, Calgary Legal Guidance, the Law Society of Alberta. The "talk to a
+  professional" box and the store/delivery next steps use the person's
+  province.
+- **Site wording:** "Ontario · B.C. · Alberta" on the home page, the numbers
+  count all 35 Acts, How it works has a free-help tab per province and a
+  "B.C. and Alberta laws covered" section, and the limitations say which
+  provinces are covered.
+- **Tests:** 6 new questions (3 B.C., 3 Alberta) with a new `province` column
+  in `test_set.csv`; `evaluate.py --app` answers each in its own province.
+- Answers in English no longer add a French copy of the disclaimer (the
+  language rule now says translations are only for other languages).
+- **Law data refreshed** while downloading: the A2AJ dataset was updated on Nov 28,
+  2026. The only Ontario text change is three new sections in the Workplace
+  Safety and Insurance Act (s. 162.1 to 162.3); nothing else changed.
+- **Full test, Dec 4, 2026** (`results/eval_2026-12-04_151038_three-provinces`,
+  50 questions through the website pipeline): **47/50 correct, 1 graded as
+  made up, 5/5 out-of-scope questions declined. All 6 B.C. and Alberta
+  questions were correct.** Misses: the mould complaint (RTA s. 83(3)(b) not
+  found by search), public holiday pay (led with the wrong default), and the
+  mechanic estimate, graded made up because the answer added an exception
+  ("the 10% limit doesn't apply if you agreed beforehand") that none of its
+  sections support. The site shows these numbers, read from the results file.

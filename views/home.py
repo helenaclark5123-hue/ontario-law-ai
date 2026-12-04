@@ -6,6 +6,7 @@ Karen Mode, why trust it, and a final call to action.
 
 import streamlit as st
 
+from get_laws import PROVINCE_LAWS
 from ui import KAREN_BAND_STYLE, LAWS, STATIC, TOPIC_PHOTOS, footer, law_dates, section_counts, start_chat
 from results_summary import latest_result
 
@@ -24,10 +25,10 @@ st.markdown(
     f"""
     <div class="hero-banner" style="background-image: url('{STATIC}/bridge-lineart.svg')">
       <div class="hero-words">
-        <div class="hero-kicker">Ontario · Your rights, in plain words</div>
+        <div class="hero-kicker">Ontario · B.C. · Alberta · Your rights, in plain words</div>
         <div class="hero-name">The Bridge</div>
         <h1>You deserve justice. <em>We help you get there.</em></h1>
-        <p class="lead">Ask about your rights in Ontario. Get a plain answer from the real law.</p>
+        <p class="lead">Ask about your rights in Ontario, B.C. or Alberta. Get a plain answer from the real law.</p>
       </div>
     </div>
     """,
@@ -143,7 +144,7 @@ test_tile = (f'<div><b>{result["correct"]} / {result["total"]}</b><span>test que
 st.markdown(
     f"""
     <div class="trust-tiles">
-      <div><b>{len(LAWS)}</b><span>Ontario laws, law text from {collected}</span></div>
+      <div><b>{len(LAWS) + len(PROVINCE_LAWS)}</b><span>laws in Ontario, B.C. and Alberta, law text from {collected}</span></div>
       <div><b>{sections:,}</b><span>sections of law searched</span></div>
       {test_tile}
       <div><b class="mi" style="color:var(--red-soft)">fact_check</b><span>Checks its own answers.</span><br>

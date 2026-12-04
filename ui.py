@@ -866,7 +866,7 @@ def footer(compact=False):
             """
             <div class="footer compact"><b>Legal information, not legal advice.</b>
               Talk to a lawyer, paralegal or legal clinic about your situation.
-              <details><summary>Sources</summary>Ontario law from the A2AJ Canadian Legal Data project (unofficial
+              <details><summary>Sources</summary>Ontario, B.C. and Alberta law from the A2AJ Canadian Legal Data project (unofficial
               copy; check <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules
               from Justice Laws, and dated copies of company policy pages. Answers are written by Claude, an AI.
               </details></div>
@@ -884,7 +884,7 @@ def footer(compact=False):
             <a href="/how-it-works" target="_self">How it works</a>
             <a href="/how-it-works#free-legal-help" target="_self">Free legal help</a>
           </div>
-          Sources: Ontario law from the A2AJ Canadian Legal Data project (unofficial copy; check
+          Sources: Ontario, B.C. and Alberta law from the A2AJ Canadian Legal Data project (unofficial copy; check
           <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules from Justice Laws,
           and dated copies of company policy pages. Answers are written by Claude, an AI. Photos from
           Wikimedia Commons; credits on the How it works page.

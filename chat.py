@@ -26,6 +26,7 @@ from dotenv import load_dotenv
 
 from answer import MODEL, NOT_FOUND, DISCLAIMER, SYSTEM_PROMPT, MissingKeyError, format_sections, rewrite_question
 from evidence import format_documents, read_files
+from get_laws import PROVINCES
 from policies import format_policies, retrieve_policies
 from rerank import rerank_retrieve
 
@@ -74,6 +75,22 @@ Scripts must be polite, calm and firm, and stick to facts. They may mention a po
 Keep the whole reply short and easy to skim. The golden rule still applies to everything outside the scripts: never "you should". End with the disclaimer as usual.
 
 If the person describes something serious rather than a small dispute (an eviction, losing a job, discrimination, injury, danger, a court case), don't use this structure: answer normally, and say in one sentence that Karen Mode is for small disputes."""
+
+def province_prompt(province):
+    """The answer instructions for one province. Ontario's are unchanged."""
+    if province == "ON":
+        return CHAT_PROMPT
+    if province in PROVINCES:
+        name = PROVINCES[province]
+        return CHAT_PROMPT.replace("people in Ontario", f"people in {name}") + f"""
+
+## Province
+The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({"B.C. Residential Tenancy Act" if province == "BC" else "Alberta Residential Tenancies Act"}, s. 1)."""
+    return CHAT_PROMPT.replace("people in Ontario", "people in Canada") + f"""
+
+## Province
+The person lives outside Ontario, British Columbia and Alberta. The Bridge has no provincial law for where they live yet, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers Ontario, British Columbia and Alberta for now and that a local legal clinic can help."""
+
 
 STANDALONE_PROMPT = """You help a legal search system understand a conversation about Ontario law.
 
@@ -135,7 +152,7 @@ def standalone_question(client, history, message, new_documents=None):
     return text or message
 
 
-def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(), karen=False):
+def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(), karen=False, province="ON"):
     """Everything before the answer is written: reading any new files, the
     standalone question, the safety flags, and the law sections.
     documents are notes on files shared earlier; new_files is a list of
@@ -159,10 +176,11 @@ def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(
     progress("Turning your words into legal terms")
     with ThreadPoolExecutor(max_workers=2) as pool:  # both at once, so it isn't slower
         flags = pool.submit(check_flags, client, question)
-        rewrite = rewrite_question(client, question)
+        rewrite = rewrite_question(client, question, province)
         flags = flags.result()
     progress("Searching the laws and picking the sections that apply")
-    sections = rerank_retrieve(client, question, [question, rewrite] if rewrite else [question], k)
+    sections = (rerank_retrieve(client, question, [question, rewrite] if rewrite else [question], k, province)
+                if province in PROVINCES else [])  # no provincial law for other provinces yet
     policies = retrieve_policies([question, message, rewrite] if rewrite else [question, message])
 
     messages = [{"role": m["role"], "content": m["content"]} for m in history[-HISTORY_MESSAGES:]]
@@ -173,7 +191,8 @@ def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(
                    + (f"<documents>\n{format_documents(documents)}\n</documents>\n\n" if documents else "")
                    + message,
     })
-    return {"client": client, "system": CHAT_PROMPT + (KAREN_PROMPT if karen else ""),
+    return {"client": client, "system": province_prompt(province) + (KAREN_PROMPT if karen else ""),
+            "province": province,
             "question": question, "rewrite": rewrite, "sections": sections,
             "flags": flags, "messages": messages, "new_documents": new_documents, "policies": policies}
 

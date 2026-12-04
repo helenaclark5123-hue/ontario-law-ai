@@ -66,7 +66,7 @@ def get_collection():
 def metadata_for(chunk):
     """The extra details stored next to each chunk's numbers."""
     keys = ["law", "citation", "section", "heading", "law_part", "part", "total_parts", "url", "hash"]
-    return {k: chunk[k] for k in keys}
+    return {**{k: chunk[k] for k in keys}, "province": chunk.get("province", "ON")}
 
 
 def build():
@@ -91,11 +91,13 @@ def build():
     print(f"\nDone: {collection.count()} chunks stored in {DB_DIR.name}/")
 
 
-def search(question, k=5):
-    """Return the k chunks whose meaning is closest to the question."""
+def search(question, k=5, province="ON"):
+    """Return the k chunks whose meaning is closest to the question, from one
+    province's laws (Ontario unless another province is given)."""
     results = get_collection().query(
         query_embeddings=embed([QUERY_PREFIX + question]),
         n_results=k,
+        where={"province": province},
     )
     return [
         {**meta, "text": doc, "score": round(1 - dist, 3)}
@@ -171,7 +173,7 @@ def expand(hit, matched_parts):
     return {**hit, "text": text, "part": 1, "total_parts": 1}
 
 
-def retrieve(queries, k=8):
+def retrieve(queries, k=8, province="ON"):
     """Return the k best *sections* for one or more search queries.
 
     Searches each query for many chunks, keeps each section's best score
@@ -180,7 +182,7 @@ def retrieve(queries, k=8):
     """
     best, matched = {}, {}
     for query in queries:
-        for hit in search(query, k * 4):
+        for hit in search(query, k * 4, province):
             key = (hit["law"], hit["section"])
             parts = matched.setdefault(key, {})
             parts[hit["part"]] = max(parts.get(hit["part"], 0), hit["score"])

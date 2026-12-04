@@ -83,6 +83,14 @@ LAW_NAMES = {
     "CYFSA": "Child, Youth and Family Services Act, 2017",
     "FLTCA": "Fixing Long-Term Care Act, 2021",
     "FOOD": "O. Reg. 493/17",
+    "BCRTA": "B.C. Residential Tenancy Act",
+    "BCESA": "B.C. Employment Standards Act",
+    "BCBPCPA": "B.C. Business Practices and Consumer Protection Act",
+    "BCHRC": "B.C. Human Rights Code",
+    "ABRTA": "Alberta Residential Tenancies Act",
+    "ABESC": "Alberta Employment Standards Code",
+    "ABCPA": "Alberta Consumer Protection Act",
+    "ABHRA": "Alberta Human Rights Act",
     "REG17": "O. Reg. 17/05",
 }
 # Sources in the policy library (policies.py), for answer keys like "APPR 19" or "BESTBUY".
@@ -182,12 +190,12 @@ def source_found(expected, retrieved):
     return "yes" if found == set(expected) else "partial" if found else "NO"
 
 
-def app_answer(question, karen=False):
+def app_answer(question, karen=False, province="ON"):
     """Answer a question the way the website does (chat.py): laws plus the policy
     library, with Karen Mode on when asked. Policy passages are added to the
     sources the judge sees."""
     from chat import prepare_turn, stream_reply
-    turn = prepare_turn([], question, karen=karen)
+    turn = prepare_turn([], question, karen=karen, province=province)
     for _ in stream_reply(turn):
         pass
     policies = [{"law": p["name"], "section": p["heading"], "text": p["text"]} for p in turn["policies"]]
@@ -198,7 +206,8 @@ def run_question(client, row, result=None, citations=False, entropy=False, app=F
     """Run one test question through the assistant (unless a saved result is
     given, when re-grading), the judge, and any checks that are switched on."""
     if result is None:
-        result = app_answer(row["question"], karen=row["type"] == "karen") if app else answer(row["question"])
+        result = (app_answer(row["question"], karen=row["type"] == "karen", province=row.get("province") or "ON")
+                  if app else answer(row["question"]))
     retrieved = [short(s["law"], s["section"]) for s in result["sections"]]
     expected = [short(law, n) for law, n in parse_sections(row["source_section"])]
     grade, reason = judge(client, row, result["answer"], result["sections"])

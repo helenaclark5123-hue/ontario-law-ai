@@ -15,8 +15,8 @@ from entropy import quick_confidence
 from flags import form_url, send_to_form
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
                       FileProblem, to_block)
-from get_laws import REGULATIONS
-from help import ESCALATION, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS
+from get_laws import PROVINCE_REGULATIONS, PROVINCES, REGULATIONS
+from help import ESCALATION_BY_PROVINCE, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS_BY_PROVINCE
 from search import retrieve
 from summary import build_summary, make_pdf
 from ui import CHAT_PHOTO, KAREN_STYLE, STATIC, TROUBLE, log_error, GROUPS, LAWS, current_lookup, footer, law_dates, safe
@@ -35,7 +35,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-PARENT = {r["name"]: r["parent"] for r in REGULATIONS}  # regulation -> its Act
+PARENT = {r["name"]: r["parent"] for r in REGULATIONS + PROVINCE_REGULATIONS}  # regulation -> its Act
+# Where people can say they live. "OTHER" means a province or territory The Bridge doesn't cover yet.
+PROVINCE_CHOICES = [("ON", "Ontario"), ("BC", "British Columbia"), ("AB", "Alberta"), ("OTHER", "Somewhere else")]
 
 # Topic groups for the welcome message, e.g. "housing", "work", "money".
 TOPICS = [group.lower() for group in GROUPS]
@@ -135,6 +137,8 @@ def next_steps(i, message):
     """The pro box (when needed), then options people typically have."""
     acts = cited_acts(message)
     flags = message.get("flags", {})
+    province = message.get("province", "ON")
+    escalation = ESCALATION_BY_PROVINCE.get(province, ESCALATION_BY_PROVINCE["ON"])
     reasons = [key for key in ("criminal", "court_date", "immigration") if flags.get(key)]
     if FAMILY_ACTS & set(acts):
         reasons.append("family")
@@ -143,12 +147,16 @@ def next_steps(i, message):
     if reasons:
         with st.container(border=True, key=f"pro-{i}"):
             st.markdown("**This one is worth talking to a professional about.** " +
-                        " ".join(ESCALATION[r][0] for r in reasons) +
+                        " ".join(escalation[r][0] for r in reasons) +
                         " A lawyer or legal clinic can look at your exact situation, and there is free help:")
-            items = list(dict.fromkeys(item for r in reasons for item in ESCALATION[r][1]))
-            st.markdown(links(items))
+            if province == "OTHER":
+                st.markdown("Look up legal aid and community legal clinics in your province or territory.")
+            else:
+                items = list(dict.fromkeys(item for r in reasons for item in escalation[r][1]))
+                st.markdown(links(items))
     groups = [ps[0]["group"] for ps in cited_policies(message).values()]
-    bodies = list(dict.fromkeys([b for g in groups for b in POLICY_NEXT_STEPS.get(g, [])]
+    policy_steps = POLICY_NEXT_STEPS_BY_PROVINCE.get(province, POLICY_NEXT_STEPS_BY_PROVINCE["ON"])
+    bodies = list(dict.fromkeys([b for g in groups for b in policy_steps.get(g, [])]
                                 + [b for act in acts for b in NEXT_STEPS.get(act, [])]))[:3]
     if bodies:
         with st.expander("Options people in your situation typically have", icon=":material/signpost:"):
@@ -233,8 +241,9 @@ def reply_to(message, new_files=()):
     progress("Reading your message")
     try:
         karen = st.session_state.get("karen", False)
+        province = st.session_state.get("province") or "ON"
         turn = prepare_turn(history, message, progress=progress, documents=all_documents(),
-                            new_files=new_files, karen=karen)
+                            new_files=new_files, karen=karen, province=province)
         status.empty()
         if turn["new_documents"]:
             show_documents(turn["new_documents"])
@@ -250,7 +259,8 @@ def reply_to(message, new_files=()):
         box.markdown(safe(turn["reply"]))
         return {"role": "assistant", "content": turn["reply"], "sections": turn["sections"],
                 "searched": turn["question"] if history or new_files else "", "flags": turn["flags"],
-                "documents": turn["new_documents"], "policies": turn["policies"], "karen": karen}
+                "documents": turn["new_documents"], "policies": turn["policies"], "karen": karen,
+                "province": province}
     except MissingKeyError as e:
         log_error("answer", f"{e} No ANTHROPIC_API_KEY in Secrets or .env.")
         error = TROUBLE
@@ -310,6 +320,18 @@ def suggest(text):
 
 def new_conversation():
     st.session_state["messages"] = []
+    st.session_state["province"] = None
+    st.session_state.pop("waiting", None)
+
+
+def choose_province(code):
+    """Save where the person lives, then answer the message that was waiting."""
+    st.session_state["province"] = code
+    st.session_state["resume"] = st.session_state.pop("waiting", None)
+
+
+def change_province():
+    st.session_state["province"] = None
 
 
 messages = st.session_state.setdefault("messages", [])
@@ -340,9 +362,13 @@ elif not messages:
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
 else:
-    mode, _, action = st.columns([1.6, 2.4, 1.3], vertical_alignment="center")
+    mode, where, action = st.columns([1.6, 2.4, 1.3], vertical_alignment="center")
     with mode:
         karen_toggle()
+    if st.session_state.get("province"):
+        with where, st.container(horizontal=True, vertical_alignment="center", key="province-row"):
+            st.caption(f"Answers use: **{dict(PROVINCE_CHOICES)[st.session_state['province']]}**")
+            st.button("Change", type="tertiary", on_click=change_province, key="province-change")
     action.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True)
 
 # ---- Conversation -----------------------------------------------------------
@@ -358,7 +384,7 @@ if uploads and not new:
 # The welcome lives in a placeholder that is always created, so when a message is
 # sent it is cleared at once instead of lingering under the new message.
 welcome = st.empty()
-if not messages and not new:
+if not messages and not new and not st.session_state.get("waiting"):
     with welcome.container():
         with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
             for i, text in enumerate(KAREN_SUGGESTIONS if karen_on else SUGGESTIONS):
@@ -396,8 +422,8 @@ for i, message in enumerate(messages):
                     flag_button(i, question, message)
 
 # ---- A new message: show it and type out the answer live --------------------
-if new:
-    # Turn attached files into something the AI can read, and skip any that can't be used.
+def prepare_files(uploads):
+    """Turn attached files into something the AI can read, and skip any that can't be used."""
     files, problems = [], []
     room = MAX_FILES_TOTAL - len(all_documents())
     for upload in uploads:
@@ -409,6 +435,34 @@ if new:
             files.append((upload.name, to_block(upload.name, upload.getvalue())))
         except FileProblem as e:
             problems.append(str(e))
+    return files, problems
+
+
+resume = st.session_state.pop("resume", None)
+if new and not st.session_state.get("province"):
+    # First, ask where the person lives (once per conversation); the message waits.
+    files, problems = prepare_files(uploads)
+    st.session_state["waiting"] = {"text": new, "files": files, "problems": problems}
+    st.rerun()
+if resume:
+    new, files, problems = resume["text"], resume["files"], resume["problems"]
+elif new:
+    files, problems = prepare_files(uploads)
+
+waiting = st.session_state.get("waiting")
+if waiting and not new:
+    with st.chat_message("user", avatar=":material/person:"):
+        st.markdown(safe(waiting["text"]))
+        if waiting["files"]:
+            file_chips([{"name": name} for name, _ in waiting["files"]])
+        st.markdown('<span class="user-msg"></span>', unsafe_allow_html=True)
+    with st.chat_message("assistant", avatar=":material/gavel:"):
+        st.markdown("**First, which province or territory do you live in?** The law is different in each one.")
+        with st.container(key="pills-province", horizontal=True):
+            for code, label in PROVINCE_CHOICES:
+                st.button(label, key=f"province-{code}", on_click=choose_province, args=(code,))
+
+if new:
     with st.chat_message("user", avatar=":material/person:"):
         st.markdown(safe(new))
         if files:

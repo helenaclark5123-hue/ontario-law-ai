@@ -41,7 +41,7 @@ Tone:
 - Use plain language and short sentences. If you must use a legal term, explain it in a few words.
 - Keep answers short: the direct answer first, then the key conditions or exceptions.
 
-Language: reply in the language the person writes in. If it is not English, translate your explanation, keep the law names and citations in English, and add one line saying that the law text and citations are in English and your translation is unofficial. Keep the "{NOT_FOUND}" sentence and the final note in English, followed by a translation."""
+Language: reply in the language the person writes in. If it is not English, translate your explanation, keep the law names and citations in English, and add one line saying that the law text and citations are in English and your translation is unofficial. Keep the "{NOT_FOUND}" sentence and the final note in English, followed by a translation. If the person writes in English, reply only in English and add no translations."""
 
 # Instructions for rewriting a question before searching. The rewrite is only
 # used to search; the answer still comes only from the retrieved sections.
@@ -70,13 +70,26 @@ def format_sections(chunks):
     return "<sections>\n" + "\n\n".join(blocks) + "\n</sections>"
 
 
-def rewrite_question(client, question):
+def rewrite_prompt(province="ON"):
+    """The rewrite instructions for one province. Ontario's are unchanged; for
+    another province the first paragraph names that province's laws instead."""
+    if province not in ("BC", "AB"):
+        return REWRITE_PROMPT
+    from get_laws import PROVINCES, laws_in
+    names = laws_in(province)
+    first = (f"You turn everyday questions about {PROVINCES[province]} law into search queries for a database of "
+             f"{PROVINCES[province]} statutes and the main regulations made under them: {', '.join(names[:-1])}, "
+             f"and the {names[-1]}.")
+    return first + REWRITE_PROMPT[REWRITE_PROMPT.index("\n\n"):]
+
+
+def rewrite_question(client, question, province="ON"):
     """Ask Claude to restate the question in the statutes' own legal terms."""
     response = client.messages.create(
         model=MODEL,
         max_tokens=1000,
         output_config={"effort": "low"},
-        system=REWRITE_PROMPT,
+        system=rewrite_prompt(province),
         messages=[{"role": "user", "content": question}],
     )
     text = "".join(b.text for b in response.content if b.type == "text").strip()

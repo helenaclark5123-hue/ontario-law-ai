@@ -128,3 +128,79 @@ ESCALATION = {
     "uncertain": ("The Bridge gave different answers when it asked itself this question several times, so it may be "
                   "unsure.", [CLINICS, LSRS]),
 }
+
+
+# ---- British Columbia and Alberta (links checked on the official sites, Dec 4, 2026) ----
+BC_RTB = ("Residential Tenancy Branch (B.C.)", "Information and dispute resolution for landlords and tenants.",
+          "https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies")
+BC_ESB = ("Employment standards complaint (B.C.)", "Workers can file a complaint with the Employment Standards Branch.",
+          "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/complaint-process")
+BC_CPBC = ("Consumer Protection BC", "Information and complaints about businesses it regulates.",
+           "https://www.consumerprotectionbc.ca/")
+BC_CRT = ("Civil Resolution Tribunal (B.C.)", "Resolves many small claims disputes online.", "https://civilresolutionbc.ca/")
+BC_HRT = ("BC Human Rights Tribunal", "Hears complaints under the B.C. Human Rights Code.", "https://www.bchrt.bc.ca/")
+BC_HRC = ("BC Human Rights Clinic", "Free help with human rights complaints in B.C.", "https://bchrc.net/")
+AB_RTDRS = ("Residential Tenancy Dispute Resolution Service (Alberta)", "Resolves disputes between landlords and tenants.",
+            "https://www.alberta.ca/residential-tenancy-dispute-resolution-service")
+AB_ES = ("Employment standards complaint (Alberta)", "Workers can file a complaint about employment standards.",
+         "https://www.alberta.ca/file-employment-standards-complaint")
+AB_CONSUMER = ("Consumer complaint (Alberta)", "People can file a consumer complaint against a business.",
+               "https://www.alberta.ca/file-consumer-complaint")
+AB_COURT = ("Alberta Court of Justice: civil claims", "People can sue for up to $100,000 in the Civil division.",
+            "https://albertacourts.ca/cj/areas-of-law/civil")
+AB_AHRC = ("Alberta Human Rights Commission", "Takes complaints under the Alberta Human Rights Act.",
+           "https://albertahumanrights.ab.ca/")
+
+NEXT_STEPS.update({
+    "B.C. Residential Tenancy Act": [BC_RTB],
+    "B.C. Employment Standards Act": [BC_ESB, BC_CRT],
+    "B.C. Business Practices and Consumer Protection Act": [BC_CPBC, BC_CRT],
+    "B.C. Human Rights Code": [BC_HRT, BC_HRC],
+    "Alberta Residential Tenancies Act": [AB_RTDRS],
+    "Alberta Employment Standards Code": [AB_ES, AB_COURT],
+    "Alberta Consumer Protection Act": [AB_CONSUMER, AB_COURT],
+    "Alberta Human Rights Act": [AB_AHRC],
+})
+
+# Next steps for the policy library, by province (federal bodies are the same everywhere).
+POLICY_NEXT_STEPS_BY_PROVINCE = {
+    "ON": POLICY_NEXT_STEPS,
+    "BC": {**POLICY_NEXT_STEPS, "Stores and returns": [BC_CPBC, BC_CRT], "Food and delivery": [BC_CPBC, BC_CRT]},
+    "AB": {**POLICY_NEXT_STEPS, "Stores and returns": [AB_CONSUMER, AB_COURT], "Food and delivery": [AB_CONSUMER, AB_COURT]},
+    "OTHER": {k: v for k, v in POLICY_NEXT_STEPS.items() if k in ("Air travel", "Phone and internet")},
+}
+
+FREE_HELP_BY_PROVINCE = {
+    "ON": FREE_HELP,
+    "BC": [
+        ("Legal Aid BC", "Free legal help for people who qualify, and free legal information.", "https://legalaid.bc.ca/",
+         "1-866-577-2525"),
+        ("Clicklaw", "Plain-language legal information and help for people in B.C.", "https://www.clicklaw.bc.ca/", ""),
+        ("Access Pro Bono", "Free legal services from volunteer lawyers in B.C.", "https://accessprobono.ca/", ""),
+        ("Tenant Resource & Advisory Centre (TRAC)", "Free information for tenants in B.C.", "https://tenants.bc.ca/", ""),
+        ("Law Students' Legal Advice Program", "Free help from supervised UBC law students.", "https://lslap.bc.ca/", ""),
+        ("BC Human Rights Clinic", "Free help with human rights complaints.", "https://bchrc.net/", ""),
+    ],
+    "AB": [
+        ("Legal Aid Alberta", "Legal help for people who qualify. Apply by phone Monday to Friday.",
+         "https://www.legalaid.ab.ca/", "1-866-845-3425"),
+        ("CPLEA", "Plain-language legal information for Albertans.", "https://www.cplea.ca/", ""),
+        ("Pro Bono Law Alberta", "Free legal help from volunteer lawyers.", "https://www.pbla.ca/", ""),
+        ("Student Legal Services of Edmonton", "Free help from supervised law students.", "https://www.slsedmonton.com/", ""),
+        ("Calgary Legal Guidance", "Free legal help in Calgary.", "https://clg.ab.ca/", ""),
+        ("Law Society of Alberta: find a lawyer", "Help finding a lawyer in Alberta.",
+         "https://www.lawsociety.ab.ca/public/lawyer-referral/", ""),
+    ],
+}
+
+# The "talk to a professional" links, by province.
+_BC_AID = ("Legal Aid BC", "https://legalaid.bc.ca/")
+_BC_APB = ("Access Pro Bono", "https://accessprobono.ca/")
+_AB_AID = ("Legal Aid Alberta", "https://www.legalaid.ab.ca/")
+_AB_LSA = ("Law Society of Alberta: find a lawyer", "https://www.lawsociety.ab.ca/public/lawyer-referral/")
+ESCALATION_BY_PROVINCE = {
+    "ON": ESCALATION,
+    "BC": {key: (sentence, [_BC_AID, _BC_APB]) for key, (sentence, _) in ESCALATION.items()},
+    "AB": {key: (sentence, [_AB_AID, _AB_LSA]) for key, (sentence, _) in ESCALATION.items()},
+}
+ESCALATION_BY_PROVINCE["OTHER"] = ESCALATION_BY_PROVINCE["ON"]  # replaced in the app by a general note

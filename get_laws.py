@@ -92,20 +92,80 @@ def short_name(citation):
 for regulation in REGULATIONS:
     regulation["name"] = short_name(regulation["citation"])
 
+# ---- Other provinces (core laws: renting, work, buying things, human rights) ----
+PROVINCES = {"ON": "Ontario", "BC": "British Columbia", "AB": "Alberta"}
+SHORT = {"ON": "Ontario", "BC": "B.C.", "AB": "Alberta"}
+
+# "dataset" is the exact name in the A2AJ dataset; "name" is how answers cite it.
+# Names start with the province so they never clash with Ontario's (both have a
+# "Human Rights Code").
+PROVINCE_LAWS = [
+    {"province": "BC", "dataset": "Residential Tenancy Act", "name": "B.C. Residential Tenancy Act", "topic": "Renting"},
+    {"province": "BC", "dataset": "Employment Standards Act", "name": "B.C. Employment Standards Act", "topic": "Work"},
+    {"province": "BC", "dataset": "Business Practices and Consumer Protection Act",
+     "name": "B.C. Business Practices and Consumer Protection Act", "topic": "Buying things"},
+    {"province": "BC", "dataset": "Human Rights Code", "name": "B.C. Human Rights Code", "topic": "Human rights"},
+    {"province": "AB", "dataset": "Residential Tenancies Act", "name": "Alberta Residential Tenancies Act", "topic": "Renting"},
+    {"province": "AB", "dataset": "Employment Standards Code", "name": "Alberta Employment Standards Code", "topic": "Work"},
+    {"province": "AB", "dataset": "Consumer Protection Act", "name": "Alberta Consumer Protection Act", "topic": "Buying things"},
+    {"province": "AB", "dataset": "Alberta Human Rights Act", "name": "Alberta Human Rights Act", "topic": "Human rights"},
+]
+PROVINCE_REGULATIONS = [
+    {"province": "BC", "citation": "BC Reg 477/2003", "name": "B.C. Reg. 477/2003", "title": "Residential Tenancy Regulation",
+     "parent": "B.C. Residential Tenancy Act"},
+    {"province": "BC", "citation": "BC Reg 396/95", "name": "B.C. Reg. 396/95", "title": "Employment Standards Regulation",
+     "parent": "B.C. Employment Standards Act"},
+    {"province": "BC", "citation": "BC Reg 272/2004", "name": "B.C. Reg. 272/2004", "title": "Consumer Contracts Regulation",
+     "parent": "B.C. Business Practices and Consumer Protection Act"},
+    {"province": "AB", "citation": "Alta Reg 211/2004", "name": "Alta. Reg. 211/2004",
+     "title": "Residential Tenancies Ministerial Regulation", "parent": "Alberta Residential Tenancies Act"},
+    {"province": "AB", "citation": "Alta Reg 14/97", "name": "Alta. Reg. 14/97", "title": "Employment Standards Regulation",
+     "parent": "Alberta Employment Standards Code"},
+    {"province": "AB", "citation": "Alta Reg 81/2001", "name": "Alta. Reg. 81/2001", "title": "Internet Sales Contract Regulation",
+     "parent": "Alberta Consumer Protection Act"},
+    {"province": "AB", "citation": "Alta Reg 191/99", "name": "Alta. Reg. 191/99",
+     "title": "Direct Sales Cancellation and Exemption Regulation", "parent": "Alberta Consumer Protection Act"},
+]
+
+
+def laws_in(province):
+    """The Act names covered in one province."""
+    if province == "ON":
+        return list(LAWS)
+    return [law["name"] for law in PROVINCE_LAWS if law["province"] == province]
+
+
+def regulations_in(province):
+    if province == "ON":
+        return list(REGULATIONS)
+    return [r for r in PROVINCE_REGULATIONS if r["province"] == province]
+
+
 # Every document in the database: the Acts, then the regulations.
-ALL_NAMES = LAWS + [r["name"] for r in REGULATIONS]
+ALL_NAMES = (LAWS + [r["name"] for r in REGULATIONS]
+             + [law["name"] for law in PROVINCE_LAWS] + [r["name"] for r in PROVINCE_REGULATIONS])
 
 
-def download_ontario(kind="LEGISLATION"):
-    """Download the Ontario LEGISLATION (Acts) or REGULATIONS file as a table."""
+def download_ontario(kind="LEGISLATION", province="ON"):
+    """Download one province's LEGISLATION (Acts) or REGULATIONS file as a table."""
     path = hf_hub_download(
         "a2aj/canadian-laws",
-        f"{kind}-ON/train.parquet",
+        f"{kind}-{province}/train.parquet",
         repo_type="dataset",
         force_download=True,  # always fetch the latest version
     )
     df = pd.read_parquet(path)
-    return df[df["dataset"] == f"{kind}-ON"]
+    return df[df["dataset"] == f"{kind}-{province}"]
+
+
+def official_url(api_url, province):
+    """The public page for a law: ontario.ca/laws for Ontario, BC Laws without the
+    '/xml' ending for B.C., and the Alberta King's Printer page as given."""
+    if province == "ON":
+        return public_url(api_url)
+    if province == "BC":
+        return api_url.removesuffix("/xml")
+    return api_url
 
 
 def public_url(api_url):
@@ -125,12 +185,13 @@ def file_name(law_name):
     return re.sub(r"[^a-z0-9]+", "_", law_name.lower()).strip("_") + ".json"
 
 
-def law_record(row, name):
+def law_record(row, name, province="ON"):
     """One law or regulation from the dataset, as a dict."""
     return {
         "name": name,
+        "province": province,
         "citation": row["citation_en"],
-        "url": public_url(row["source_url_en"]),
+        "url": official_url(row["source_url_en"], province),
         "source_api_url": row["source_url_en"],
         "scraped_timestamp": row["scraped_timestamp_en"].isoformat(),
         "num_sections": int(row["num_sections_en"]),
@@ -166,6 +227,28 @@ def fetch_laws():
         if reg.get("skip_schedules"):
             law["sections"] = {k: v for k, v in law["sections"].items() if not k.startswith("Schedule")}
         laws.append(law)
+
+    for province in ("BC", "AB"):
+        acts = download_ontario("LEGISLATION", province)
+        for item in [x for x in PROVINCE_LAWS if x["province"] == province]:
+            rows = acts[acts["name_en"] == item["dataset"]]
+            if rows.empty:
+                print(f"!! Could not find '{item['dataset']}' ({province}) in the dataset")
+                continue
+            law = law_record(rows.iloc[0], item["name"], province)
+            law["display"] = f"{item['name']} ({PROVINCES[province]})"
+            laws.append(law)
+        regulations = download_ontario("REGULATIONS", province)
+        for reg in [r for r in PROVINCE_REGULATIONS if r["province"] == province]:
+            rows = regulations[regulations["citation_en"] == reg["citation"]]
+            if rows.empty:
+                print(f"!! Could not find '{reg['citation']}' in the dataset")
+                continue
+            law = law_record(rows.iloc[0], reg["name"], province)
+            law["kind"] = "regulation"
+            law["title"], law["parent"] = reg["title"], reg["parent"]
+            law["display"] = f"{reg['name']} ({reg['title']}), a regulation under the {reg['parent']}"
+            laws.append(law)
     return laws
 
 
