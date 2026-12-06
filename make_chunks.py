@@ -12,7 +12,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from get_laws import CIVIL_CODE, cite  # noqa: F401
+from get_laws import BY_ARTICLE, CIVIL_CODE, cite  # noqa: F401
 
 DATA_DIR = Path(__file__).parent / "data"
 CHUNKS_FILE = DATA_DIR / "chunks.json"
@@ -123,7 +123,7 @@ def chunk_law(law):
             # Regulations are labelled with their title and parent Act, e.g.
             # "O. Reg. 455/07 (Races, Contests and Stunts), a regulation under
             # the Highway Traffic Act, s. 3", so search knows what they're about.
-            label = f"{law.get('display', law['name'])}, {'art.' if law['name'] == CIVIL_CODE else 's.'} {number}"
+            label = f"{law.get('display', law['name'])}, {'art.' if law['name'] in BY_ARTICLE else 's.'} {number}"
             if heading:
                 label += f" – {heading}"
             if len(pieces) > 1:

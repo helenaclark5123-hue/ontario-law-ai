@@ -1,0 +1,20 @@
+{
+  "name": "B.C. Reg. 232/2018",
+  "province": "BC",
+  "citation": "BC Reg 232/2018",
+  "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/232_2018",
+  "source_api_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/232_2018/xml",
+  "scraped_timestamp": "2026-11-28T11:10:06.661000+00:00",
+  "num_sections": 4,
+  "full_text": "# Tribunal Small Claims Regulation\n\nBC Reg 232/2018\n\n### Definition\n\n1 In this regulation, *Act* means the Civil Resolution Tribunal Act.\n\n### Application\n\n2 This regulation applies to tribunal small claims under Division 3 of Part 10 of the Act.\n\n### Maximum tribunal small claim amount\n\n3 For the purposes of section 118 (1) of the Act, the maximum tribunal small claim amount prescribed is $5 000, exclusive of interest and any expenses referred to under section 49 of the Act.\n\n### Repealed\n\n4 Repealed. [B.C. Reg. 147/2022, s. (a).]\n\n[Provisions relevant to the enactment of this regulation: Civil Resolution Tribunal Act, S.B.C. 2012, c. 25, s. 93.]",
+  "sections": {
+    "1": "In this regulation, *Act* means the Civil Resolution Tribunal Act.",
+    "2": "This regulation applies to tribunal small claims under Division 3 of Part 10 of the Act.",
+    "3": "For the purposes of section 118 (1) of the Act, the maximum tribunal small claim amount prescribed is $5 000, exclusive of interest and any expenses referred to under section 49 of the Act.",
+    "4": "Repealed. [B.C. Reg. 147/2022, s. (a).]"
+  },
+  "kind": "regulation",
+  "title": "Tribunal Small Claims Regulation",
+  "parent": "B.C. Civil Resolution Tribunal Act",
+  "display": "B.C. Reg. 232/2018 (Tribunal Small Claims Regulation), a regulation under the B.C. Civil Resolution Tribunal Act"
+}

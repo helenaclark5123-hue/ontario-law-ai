@@ -20,7 +20,7 @@ How it works page and in `get_laws.py`.
 
 ## How it works
 
-1. **Get the laws** (`get_laws.py`; Ontario plus the core laws of every other province, Yukon and the Northwest Territories): downloads the Acts and regulations from the
+1. **Get the laws** (`get_laws.py`; Ontario, most of the same areas for B.C., Alberta and Quebec, and the core laws of every other province, Yukon and the Northwest Territories): downloads the Acts and regulations from the
    [A2AJ Canadian Legal Data](https://huggingface.co/datasets/a2aj/canadian-laws)
    dataset (an unofficial copy of Ontario e-Laws).
 2. **Chunk** (`make_chunks.py`): one chunk per section, keeping the section
@@ -93,8 +93,13 @@ To try it on your computer without Google, run the app with
 
 ## Limitations
 
-- Ontario (27 Acts and 23 regulations), plus every other province, Yukon and the Northwest Territories for renting, work, buying things and
-  human rights (44 Acts and 28 regulations; for Quebec, only the Civil Code's articles on leases). Nunavut isn't
+- Ontario (27 Acts and 23 regulations). British Columbia (23 Acts, 11 regulations), Alberta (24 Acts,
+  12 regulations) and Quebec (19 Acts, 5 regulations) cover most of the same areas, wherever the province has a
+  matching law in the A2AJ data. Not available as their own law: B.C. dog owners' liability (city bylaws), Alberta
+  general health care consent, Quebec payday loans, trespass and long-term care. For Quebec, only the Civil Code's
+  articles on consent to care, the family, condominiums and leases, and the Code of Civil Procedure's articles on
+  small claims, are used. Every other province, Yukon and the Northwest Territories cover renting, work, buying
+  things and human rights. In all, 98 Acts and 47 regulations outside Ontario. Nunavut isn't
   covered: the A2AJ dataset has no Nunavut laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.
 - Search can miss the right section when people describe problems in everyday words.

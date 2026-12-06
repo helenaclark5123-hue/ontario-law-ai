@@ -92,7 +92,8 @@ def short_name(citation):
 for regulation in REGULATIONS:
     regulation["name"] = short_name(regulation["citation"])
 
-# ---- Other provinces (core laws: renting, work, buying things, human rights) ----
+# ---- Other provinces (core laws: renting, work, buying things, human rights; Alberta, B.C. and
+# Quebec also cover the other areas Ontario does) ----
 PROVINCES = {"ON": "Ontario", "BC": "British Columbia", "AB": "Alberta", "SK": "Saskatchewan", "MB": "Manitoba",
              "NS": "Nova Scotia", "NB": "New Brunswick", "NL": "Newfoundland and Labrador", "PE": "Prince Edward Island",
              "QC": "Quebec", "YT": "Yukon", "NT": "Northwest Territories"}
@@ -103,15 +104,105 @@ SHORT = {"ON": "Ontario", "BC": "B.C.", "AB": "Alberta", "SK": "Sask.", "MB": "M
 # Names start with the province so they never clash with Ontario's (both have a
 # "Human Rights Code").
 PROVINCE_LAWS = [
-    {"province": "BC", "dataset": "Residential Tenancy Act", "name": "B.C. Residential Tenancy Act", "topic": "Renting"},
-    {"province": "BC", "dataset": "Employment Standards Act", "name": "B.C. Employment Standards Act", "topic": "Work"},
+    # British Columbia: the four core laws, then the other areas Ontario covers ("group" matches the
+    # Ontario groups on the How it works page). B.C. has no dog owners' liability Act (dogs are city
+    # bylaws), and its payday loan and debt collection rules are regulations under its consumer law.
+    {"province": "BC", "dataset": "Residential Tenancy Act", "name": "B.C. Residential Tenancy Act", "topic": "Renting",
+     "group": "Housing"},
+    {"province": "BC", "dataset": "Employment Standards Act", "name": "B.C. Employment Standards Act", "topic": "Work",
+     "group": "Work"},
     {"province": "BC", "dataset": "Business Practices and Consumer Protection Act",
-     "name": "B.C. Business Practices and Consumer Protection Act", "topic": "Buying things"},
-    {"province": "BC", "dataset": "Human Rights Code", "name": "B.C. Human Rights Code", "topic": "Human rights"},
-    {"province": "AB", "dataset": "Residential Tenancies Act", "name": "Alberta Residential Tenancies Act", "topic": "Renting"},
-    {"province": "AB", "dataset": "Employment Standards Code", "name": "Alberta Employment Standards Code", "topic": "Work"},
-    {"province": "AB", "dataset": "Consumer Protection Act", "name": "Alberta Consumer Protection Act", "topic": "Buying things"},
-    {"province": "AB", "dataset": "Alberta Human Rights Act", "name": "Alberta Human Rights Act", "topic": "Human rights"},
+     "name": "B.C. Business Practices and Consumer Protection Act", "topic": "Buying things, payday loans and debt collectors",
+     "group": "Money"},
+    {"province": "BC", "dataset": "Human Rights Code", "name": "B.C. Human Rights Code", "topic": "Human rights",
+     "group": "Rights and school"},
+    {"province": "BC", "citation": "SBC 1998, c 43", "name": "B.C. Strata Property Act", "topic": "Condos (strata)",
+     "group": "Housing"},
+    {"province": "BC", "citation": "RSBC 2018, c 3", "name": "B.C. Trespass Act", "topic": "Trespassing", "group": "Housing"},
+    {"province": "BC", "citation": "RSBC 2019, c 1", "name": "B.C. Workers Compensation Act",
+     "topic": "Workplace safety and injuries", "group": "Work"},
+    {"province": "BC", "citation": "SBC 2011, c 25", "name": "B.C. Family Law Act",
+     "topic": "Family law, parenting and support", "group": "Family"},
+    {"province": "BC", "citation": "RSBC 1996, c 46", "name": "B.C. Child, Family and Community Service Act",
+     "topic": "Child protection", "group": "Family"},
+    {"province": "BC", "citation": "RSBC 1996, c 181", "name": "B.C. Health Care (Consent) and Care Facility (Admission) Act",
+     "topic": "Consent to treatment", "group": "Health"},
+    {"province": "BC", "citation": "RSBC 1996, c 288", "name": "B.C. Mental Health Act", "topic": "Mental health",
+     "group": "Health"},
+    {"province": "BC", "citation": "SBC 2003, c 63", "name": "B.C. Personal Information Protection Act",
+     "topic": "Personal information, including at private clinics", "group": "Health"},
+    {"province": "BC", "citation": "SBC 2002, c 75", "name": "B.C. Community Care and Assisted Living Act",
+     "topic": "Long-term care and assisted living", "group": "Health"},
+    {"province": "BC", "citation": "SBC 2002, c 40", "name": "B.C. Employment and Assistance Act",
+     "topic": "Income assistance", "group": "Benefits"},
+    {"province": "BC", "citation": "SBC 2002, c 41", "name": "B.C. Employment and Assistance for Persons with Disabilities Act",
+     "topic": "Disability assistance", "group": "Benefits"},
+    {"province": "BC", "citation": "RSBC 1996, c 412", "name": "B.C. School Act", "topic": "School",
+     "group": "Rights and school"},
+    {"province": "BC", "citation": "RSBC 1996, c 318", "name": "B.C. Motor Vehicle Act", "topic": "Driving",
+     "group": "Driving and court"},
+    {"province": "BC", "citation": "RSBC 1996, c 338", "name": "B.C. Offence Act", "topic": "Tickets and fines",
+     "group": "Driving and court"},
+    {"province": "BC", "citation": "RSBC 1996, c 430", "name": "B.C. Small Claims Act", "topic": "Small claims court",
+     "group": "Driving and court"},
+    {"province": "BC", "citation": "SBC 2012, c 25", "name": "B.C. Civil Resolution Tribunal Act",
+     "topic": "Small claims and strata disputes online", "group": "Driving and court"},
+    {"province": "BC", "citation": "SBC 2015, c 19", "name": "B.C. Liquor Control and Licensing Act", "topic": "Alcohol",
+     "group": "Everyday rules"},
+    {"province": "BC", "citation": "SBC 2018, c 29", "name": "B.C. Cannabis Control and Licensing Act", "topic": "Cannabis",
+     "group": "Everyday rules"},
+    {"province": "BC", "citation": "RSBC 1996, c 451", "name": "B.C. Tobacco and Vapour Products Control Act",
+     "topic": "Smoking and vaping", "group": "Everyday rules"},
+    # Alberta. It has no general health care consent Act like Ontario's; payday loans, high-cost
+    # credit and debt collection are regulations under its Consumer Protection Act.
+    {"province": "AB", "dataset": "Residential Tenancies Act", "name": "Alberta Residential Tenancies Act", "topic": "Renting",
+     "group": "Housing"},
+    {"province": "AB", "dataset": "Employment Standards Code", "name": "Alberta Employment Standards Code", "topic": "Work",
+     "group": "Work"},
+    {"province": "AB", "dataset": "Consumer Protection Act", "name": "Alberta Consumer Protection Act",
+     "topic": "Buying things, payday loans and debt collectors", "group": "Money"},
+    {"province": "AB", "dataset": "Alberta Human Rights Act", "name": "Alberta Human Rights Act", "topic": "Human rights",
+     "group": "Rights and school"},
+    {"province": "AB", "citation": "RSA 2000, c C-22", "name": "Alberta Condominium Property Act", "topic": "Condos",
+     "group": "Housing"},
+    {"province": "AB", "citation": "RSA 2000, c T-7", "name": "Alberta Trespass to Premises Act", "topic": "Trespassing",
+     "group": "Housing"},
+    {"province": "AB", "citation": "RSA 2000, c P-11", "name": "Alberta Petty Trespass Act", "topic": "Trespassing",
+     "group": "Housing"},
+    {"province": "AB", "citation": "SA 2020, c O-2.2", "name": "Alberta Occupational Health and Safety Act",
+     "topic": "Workplace safety", "group": "Work"},
+    {"province": "AB", "citation": "RSA 2000, c W-15", "name": "Alberta Workers' Compensation Act",
+     "topic": "Workplace injuries", "group": "Work"},
+    {"province": "AB", "citation": "SA 2003, c F-4.5", "name": "Alberta Family Law Act",
+     "topic": "Family law, parenting and support", "group": "Family"},
+    {"province": "AB", "citation": "RSA 2000, c F-4.7", "name": "Alberta Family Property Act",
+     "topic": "Dividing property when a couple splits", "group": "Family"},
+    {"province": "AB", "citation": "RSA 2000, c C-12", "name": "Alberta Child, Youth and Family Enhancement Act",
+     "topic": "Child protection", "group": "Family"},
+    {"province": "AB", "citation": "RSA 2000, c M-13", "name": "Alberta Mental Health Act", "topic": "Mental health",
+     "group": "Health"},
+    {"province": "AB", "citation": "RSA 2000, c H-5", "name": "Alberta Health Information Act", "topic": "Health records",
+     "group": "Health"},
+    {"province": "AB", "citation": "SA 2022, c C-26.7", "name": "Alberta Continuing Care Act", "topic": "Long-term care",
+     "group": "Health"},
+    {"province": "AB", "citation": "SA 2003, c I-0.5", "name": "Alberta Income and Employment Supports Act",
+     "topic": "Income support", "group": "Benefits"},
+    {"province": "AB", "citation": "SA 2006, c A-45.1", "name": "Alberta Assured Income for the Severely Handicapped Act",
+     "topic": "Disability support (AISH)", "group": "Benefits"},
+    {"province": "AB", "citation": "SA 2012, c E-0.3", "name": "Alberta Education Act", "topic": "School",
+     "group": "Rights and school"},
+    {"province": "AB", "citation": "RSA 2000, c T-6", "name": "Alberta Traffic Safety Act", "topic": "Driving",
+     "group": "Driving and court"},
+    {"province": "AB", "citation": "RSA 2000, c P-34", "name": "Alberta Provincial Offences Procedure Act",
+     "topic": "Tickets and fines", "group": "Driving and court"},
+    {"province": "AB", "citation": "RSA 2000, c C-30.5", "name": "Alberta Court of Justice Act", "topic": "Small claims court",
+     "group": "Driving and court"},
+    {"province": "AB", "citation": "RSA 2000, c G-1", "name": "Alberta Gaming, Liquor and Cannabis Act",
+     "topic": "Alcohol and cannabis", "group": "Everyday rules"},
+    {"province": "AB", "citation": "SA 2005, c T-3.8", "name": "Alberta Tobacco, Smoking and Vaping Reduction Act",
+     "topic": "Smoking and vaping", "group": "Everyday rules"},
+    {"province": "AB", "citation": "RSA 2000, c D-3", "name": "Alberta Dangerous Dogs Act", "topic": "Dangerous dogs",
+     "group": "Everyday rules"},
     # Saskatchewan
     {"province": "SK", "citation": "SS 2006, c R-22.0001", "name": "Sask. Residential Tenancies Act, 2006", "topic": "Renting"},
     {"province": "SK", "citation": "SS 2013, c S-15.1", "name": "Sask. Saskatchewan Employment Act", "topic": "Work"},
@@ -146,12 +237,53 @@ PROVINCE_LAWS = [
     {"province": "PE", "citation": "RSPEI 1988, c E-6.3", "name": "P.E.I. Employment Standards Act", "topic": "Work"},
     {"province": "PE", "citation": "RSPEI 1988, c C-19", "name": "P.E.I. Consumer Protection Act", "topic": "Buying things"},
     {"province": "PE", "citation": "RSPEI 1988, c H-12", "name": "P.E.I. Human Rights Act", "topic": "Human rights"},
-    # Quebec. Renting is in the Civil Code: only the articles on leases (1851 to 2000) are used.
-    {"province": "QC", "citation": "CQLR c CCQ-1991", "name": "Civil Code of Québec", "topic": "Renting",
-     "articles": (1851, 2000)},
-    {"province": "QC", "citation": "CQLR c N-1.1", "name": "Que. Act respecting labour standards", "topic": "Work"},
-    {"province": "QC", "citation": "CQLR c P-40.1", "name": "Que. Consumer Protection Act", "topic": "Buying things"},
-    {"province": "QC", "citation": "CQLR c C-12", "name": "Que. Charter of human rights and freedoms", "topic": "Human rights"},
+    # Quebec. Several areas are in the Civil Code, so only its articles on those areas are used:
+    # consent to care (10-31), the family (365-612), condominiums, called divided co-ownership
+    # (1038-1109), and leases (1851-2000). Small claims are the Code of Civil Procedure's articles
+    # 536-570. Quebec has no payday loan Act (its Consumer Protection Act sets the credit rules), no
+    # trespass Act, and no separate long-term care Act in the data.
+    {"province": "QC", "citation": "CQLR c CCQ-1991", "name": "Civil Code of Québec",
+     "topic": "Renting, condos, family, parenting and consent to care", "group": "Housing",
+     "articles": [(10, 31), (365, 612), (1038, 1109), (1851, 2000)],
+     "about": "articles on consent to care, the family, condominiums (divided co-ownership) and leases"},
+    {"province": "QC", "citation": "CQLR c N-1.1", "name": "Que. Act respecting labour standards", "topic": "Work",
+     "group": "Work"},
+    {"province": "QC", "citation": "CQLR c P-40.1", "name": "Que. Consumer Protection Act", "topic": "Buying things and credit",
+     "group": "Money"},
+    {"province": "QC", "citation": "CQLR c C-12", "name": "Que. Charter of human rights and freedoms", "topic": "Human rights",
+     "group": "Rights and school"},
+    {"province": "QC", "citation": "CQLR c S-2.1", "name": "Que. Act respecting occupational health and safety",
+     "topic": "Workplace safety", "group": "Work"},
+    {"province": "QC", "citation": "CQLR c A-3.001", "name": "Que. Act respecting industrial accidents and occupational diseases",
+     "topic": "Workplace injuries", "group": "Work"},
+    {"province": "QC", "citation": "CQLR c R-2.2", "name": "Que. Act respecting the collection of certain debts",
+     "topic": "Debt collectors", "group": "Money"},
+    {"province": "QC", "citation": "CQLR c P-34.1", "name": "Que. Youth Protection Act", "topic": "Child protection",
+     "group": "Family"},
+    {"province": "QC", "citation": "CQLR c P-38.001",
+     "name": "Que. Act respecting the protection of persons whose mental state presents a danger to themselves or to others",
+     "topic": "Mental health", "group": "Health"},
+    {"province": "QC", "citation": "CQLR c R-22.1", "name": "Que. Act respecting health and social services information",
+     "topic": "Health records", "group": "Health"},
+    {"province": "QC", "citation": "CQLR c A-13.1.1", "name": "Que. Individual and Family Assistance Act",
+     "topic": "Social assistance and solidarity (disability) programs", "group": "Benefits"},
+    {"province": "QC", "citation": "CQLR c I-13.3", "name": "Que. Education Act", "topic": "School",
+     "group": "Rights and school"},
+    {"province": "QC", "citation": "CQLR c C-24.2", "name": "Que. Highway Safety Code", "topic": "Driving",
+     "group": "Driving and court"},
+    {"province": "QC", "citation": "CQLR c C-25.1", "name": "Que. Code of Penal Procedure", "topic": "Tickets and fines",
+     "group": "Driving and court"},
+    {"province": "QC", "citation": "CQLR c C-25.01", "name": "Que. Code of Civil Procedure", "topic": "Small claims court",
+     "group": "Driving and court", "articles": [(536, 570)], "about": "articles on small claims"},
+    {"province": "QC", "citation": "CQLR c P-9.1", "name": "Que. Act respecting liquor permits", "topic": "Alcohol",
+     "group": "Everyday rules"},
+    {"province": "QC", "citation": "CQLR c C-5.3", "name": "Que. Cannabis Regulation Act", "topic": "Cannabis",
+     "group": "Everyday rules"},
+    {"province": "QC", "citation": "CQLR c L-6.2", "name": "Que. Tobacco Control Act", "topic": "Smoking and vaping",
+     "group": "Everyday rules"},
+    {"province": "QC", "citation": "CQLR c P-38.002",
+     "name": "Que. Act to promote the protection of persons by establishing a framework with regard to dogs",
+     "topic": "Dangerous dogs", "group": "Everyday rules"},
     # Yukon (the Residential Tenancies Act, 2025 replaced the Residential Landlord and Tenant Act on Sept 1, 2025)
     {"province": "YT", "citation": "SY 2025, c 7", "name": "Yukon Residential Tenancies Act", "topic": "Renting"},
     {"province": "YT", "citation": "RSY 2002, c 72", "name": "Yukon Employment Standards Act", "topic": "Work"},
@@ -178,6 +310,39 @@ PROVINCE_REGULATIONS = [
      "parent": "Alberta Consumer Protection Act"},
     {"province": "AB", "citation": "Alta Reg 191/99", "name": "Alta. Reg. 191/99",
      "title": "Direct Sales Cancellation and Exemption Regulation", "parent": "Alberta Consumer Protection Act"},
+    {"province": "BC", "citation": "BC Reg 43/2000", "name": "B.C. Reg. 43/2000", "title": "Strata Property Regulation",
+     "parent": "B.C. Strata Property Act"},
+    {"province": "BC", "citation": "BC Reg 57/2009", "name": "B.C. Reg. 57/2009", "title": "Payday Loans Regulation",
+     "parent": "B.C. Business Practices and Consumer Protection Act"},
+    {"province": "BC", "citation": "BC Reg 290/2021", "name": "B.C. Reg. 290/2021", "title": "High-Cost Credit Products Regulation",
+     "parent": "B.C. Business Practices and Consumer Protection Act"},
+    {"province": "BC", "citation": "BC Reg 295/2004", "name": "B.C. Reg. 295/2004", "title": "Debt Collection and Repayment Regulation",
+     "parent": "B.C. Business Practices and Consumer Protection Act"},
+    {"province": "BC", "citation": "BC Reg 263/2002", "name": "B.C. Reg. 263/2002", "title": "Employment and Assistance Regulation",
+     "parent": "B.C. Employment and Assistance Act"},
+    {"province": "BC", "citation": "BC Reg 265/2002", "name": "B.C. Reg. 265/2002",
+     "title": "Employment and Assistance for Persons with Disabilities Regulation",
+     "parent": "B.C. Employment and Assistance for Persons with Disabilities Act"},
+    {"province": "BC", "citation": "BC Reg 179/2005", "name": "B.C. Reg. 179/2005", "title": "Small Claims Court Monetary Limit Regulation",
+     "parent": "B.C. Small Claims Act"},
+    {"province": "BC", "citation": "BC Reg 232/2018", "name": "B.C. Reg. 232/2018", "title": "Tribunal Small Claims Regulation",
+     "parent": "B.C. Civil Resolution Tribunal Act"},
+    {"province": "AB", "citation": "Alta Reg 168/2000", "name": "Alta. Reg. 168/2000", "title": "Condominium Property Regulation",
+     "parent": "Alberta Condominium Property Act"},
+    {"province": "AB", "citation": "Alta Reg 157/2009", "name": "Alta. Reg. 157/2009", "title": "Payday Loans Regulation",
+     "parent": "Alberta Consumer Protection Act"},
+    {"province": "AB", "citation": "Alta Reg 132/2018", "name": "Alta. Reg. 132/2018", "title": "High-cost Credit Regulation",
+     "parent": "Alberta Consumer Protection Act"},
+    {"province": "AB", "citation": "Alta Reg 194/99", "name": "Alta. Reg. 194/99",
+     "title": "Collection and Debt Repayment Practices Regulation", "parent": "Alberta Consumer Protection Act"},
+    {"province": "AB", "citation": "Alta Reg 304/2002", "name": "Alta. Reg. 304/2002",
+     "title": "Use of Highway and Rules of the Road Regulation", "parent": "Alberta Traffic Safety Act"},
+    {"province": "AB", "citation": "Alta Reg 320/2002", "name": "Alta. Reg. 320/2002",
+     "title": "Operator Licensing and Vehicle Control Regulation", "parent": "Alberta Traffic Safety Act"},
+    {"province": "AB", "citation": "Alta Reg 331/2002", "name": "Alta. Reg. 331/2002",
+     "title": "Demerit Point Program and Service of Documents Regulation", "parent": "Alberta Traffic Safety Act"},
+    {"province": "AB", "citation": "Alta Reg 122/2011", "name": "Alta. Reg. 122/2011",
+     "title": "Income Support, Training and Health Benefits Regulation", "parent": "Alberta Income and Employment Supports Act"},
     {"province": "SK", "citation": "RRS c R-22.0001 Reg 1", "name": "Sask. Residential Tenancies Regulations, 2007",
      "title": "Residential Tenancies Regulations", "parent": "Sask. Residential Tenancies Act, 2006"},
     {"province": "SK", "citation": "RRS c S-15.1 Reg 15", "name": "Sask. Employment Standards Regulations, 2025",
@@ -215,6 +380,13 @@ PROVINCE_REGULATIONS = [
      "parent": "Que. Act respecting labour standards"},
     {"province": "QC", "citation": "CQLR c P-40.1, r 3", "name": "CQLR c P-40.1, r. 3",
      "title": "Regulation respecting the application of the Consumer Protection Act", "parent": "Que. Consumer Protection Act"},
+    {"province": "QC", "citation": "CQLR c C-24.2, r 37", "name": "CQLR c C-24.2, r. 37", "title": "Regulation respecting demerit points",
+     "parent": "Que. Highway Safety Code"},
+    {"province": "QC", "citation": "CQLR c A-13.1.1, r 1", "name": "CQLR c A-13.1.1, r. 1",
+     "title": "Individual and Family Assistance Regulation", "parent": "Que. Individual and Family Assistance Act"},
+    {"province": "QC", "citation": "CQLR c P-38.002, r 1", "name": "CQLR c P-38.002, r. 1",
+     "title": "Regulation respecting the application of the Act to promote the protection of persons by establishing a framework with regard to dogs",
+     "parent": "Que. Act to promote the protection of persons by establishing a framework with regard to dogs"},
     {"province": "YT", "citation": "YOIC 2025/160", "name": "Y.O.I.C. 2025/160", "title": "Residential Tenancies Regulation",
      "parent": "Yukon Residential Tenancies Act"},
     {"province": "NT", "citation": "NWT Reg 020-2008", "name": "N.W.T. Reg. 020-2008", "title": "Employment Standards Regulations",
@@ -224,12 +396,14 @@ PROVINCE_REGULATIONS = [
 ]
 
 CIVIL_CODE = "Civil Code of Québec"
+# Quebec's codes are numbered by article, not section.
+BY_ARTICLE = {CIVIL_CODE, "Que. Code of Civil Procedure", "Que. Code of Penal Procedure"}
 
 
 def cite(law, number):
-    """How a section is cited: 'Residential Tenancies Act, 2006, s. 116', but the
-    Civil Code is numbered by article: 'Civil Code of Québec, art. 1896'."""
-    return f"{law}, {'art.' if law == CIVIL_CODE else 's.'} {number}"
+    """How a section is cited: 'Residential Tenancies Act, 2006, s. 116', but
+    Quebec's codes are numbered by article: 'Civil Code of Québec, art. 1896'."""
+    return f"{law}, {'art.' if law in BY_ARTICLE else 's.'} {number}"
 
 
 def in_range(number, first, last):
@@ -237,6 +411,11 @@ def in_range(number, first, last):
     import re as _re
     match = _re.match(r"\d+", str(number))
     return bool(match) and first <= int(match.group()) <= last
+
+
+def in_ranges(number, ranges):
+    """Whether a section/article number is inside any of (first, last) ranges."""
+    return any(in_range(number, first, last) for first, last in ranges)
 
 
 def laws_in(province):
@@ -350,9 +529,9 @@ def fetch_laws():
             law = law_record(rows.iloc[0], item["name"], province)
             law["display"] = f"{item['name']} ({PROVINCES[province]})"
             if "articles" in item:
-                law["sections"] = {k: v for k, v in law["sections"].items() if in_range(k, *item["articles"])}
+                law["sections"] = {k: v for k, v in law["sections"].items() if in_ranges(k, item["articles"])}
                 law["num_sections"] = len(law["sections"])
-                law["display"] = f"{item['name']}, articles on leases ({PROVINCES[province]})"
+                law["display"] = f"{item['name']}, {item['about']} ({PROVINCES[province]})"
             laws.append(law)
         regulations = download_ontario("REGULATIONS", province)
         for reg in [r for r in PROVINCE_REGULATIONS if r["province"] == province]:

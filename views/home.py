@@ -10,7 +10,7 @@ from urllib.parse import quote_plus
 
 import streamlit as st
 
-from get_laws import PROVINCE_LAWS
+from get_laws import PROVINCE_LAWS, PROVINCES, SHORT
 from results_summary import latest_result
 from ui import GROUPS, LAWS, STATIC, footer, section_counts, start_chat
 
@@ -224,10 +224,28 @@ ontario = "".join(
     card(LAWS[law]["topic"], LAWS[law]["about"], law, LAWS[law]["examples"][0], tag=group)
     for group, laws in GROUPS.items() for law in laws if law in LAWS
 )
+# B.C., Alberta and Quebec: most of Ontario's areas, each with its own laws (counts read from get_laws.py).
+FULL = [c for c in PROVINCES if c != "ON" and any("group" in x for x in PROVINCE_LAWS if x["province"] == c)]
+full_count = sum(x["province"] in FULL for x in PROVINCE_LAWS)
+EXAMPLE = {"BC": "I live in Vancouver and hurt my back at work. Can I get workers' compensation?",
+           "AB": "My condo board in Calgary wants to charge a special levy. Can they do that?",
+           "QC": "I got a speeding ticket in Montreal. How many demerit points will I get?"}
+full = "".join(
+    card(PROVINCES[c], ", ".join(g for g in GROUPS if any(x.get("group") == g and x["province"] == c
+                                                          for x in PROVINCE_LAWS)).capitalize() + ".",
+         f"{sum(x['province'] == c for x in PROVINCE_LAWS)} of its own laws", EXAMPLE.get(c, ""))
+    for c in FULL
+)
+rest = [c for c in PROVINCES if c != "ON" and c not in FULL]
+
+
+def listing(names):
+    """'A, B and C'"""
+    return ", ".join(names[:-1]) + " and " + names[-1]
 # Everywhere else: renting, work, buying things and human rights in each province and territory.
 elsewhere = "".join(card(*c) for c in [
     ("Renting", "Deposits, rent increases, repairs, notice and evictions.", "Each one's own renting law",
-     "My landlord in Calgary wants a security deposit of two months' rent. Is that allowed?"),
+     "My landlord in Saskatoon wants a security deposit of two months' rent. Is that allowed?"),
     ("Work", "Pay, overtime, vacation, notice and getting fired.", "Each one's own employment law",
      "I work in Winnipeg. What does my employer have to pay me for overtime?"),
     ("Buying things", "Refunds, cancelling contracts, door-to-door sales and repairs.", "Each one's own consumer law",
@@ -247,13 +265,16 @@ st.markdown(
     <section class="home-sec coverage full" id="coverage">
       <div class="sec-head"><span class="kicker">Coverage</span>
         <h2>Built around the law people actually run into</h2>
-        <p class="sec-sub">{law_count} laws: {len(LAWS)} in Ontario, {len(PROVINCE_LAWS)} across the other provinces and
-          territories, plus federal travel and phone rules. Choose one to start with an example question.</p></div>
+        <p class="sec-sub">{law_count} laws: {len(LAWS)} in Ontario, {full_count} in {listing([SHORT[c] for c in FULL])},
+          {len(PROVINCE_LAWS) - full_count} across the other provinces and territories, plus federal travel and phone
+          rules. Choose one to start with an example question.</p></div>
       <div class="cover-group"><div class="group-title">Ontario <span>{len(LAWS)} laws</span></div>
         <div class="cards area-grid">{ontario}</div></div>
-      <div class="cover-group"><div class="group-title">Every other province and territory <span>{len(PROVINCE_LAWS)} laws</span></div>
-        <p class="cover-note">B.C., Alberta, Saskatchewan, Manitoba, Quebec, New Brunswick, Nova Scotia, P.E.I.,
-          Newfoundland and Labrador, Yukon and the N.W.T.</p>
+      <div class="cover-group"><div class="group-title">{listing([PROVINCES[c] for c in FULL])} <span>{full_count} laws</span></div>
+        <p class="cover-note">Most of the same areas as Ontario, wherever the province has a matching law.</p>
+        <div class="cards area-grid">{full}</div></div>
+      <div class="cover-group"><div class="group-title">Every other province and territory <span>{len(PROVINCE_LAWS) - full_count} laws</span></div>
+        <p class="cover-note">{listing([SHORT[c] for c in rest]).rstrip(".")}.</p>
         <div class="cards area-grid">{elsewhere}</div></div>
       <div class="cover-group"><div class="group-title">Across Canada</div>
         <div class="cards area-grid">{national}</div></div>

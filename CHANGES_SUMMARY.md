@@ -1026,3 +1026,54 @@ Until then the live site looks and works exactly as before.
   script on the chat page now stops that automatic scrolling once the latest
   question reaches the top of the screen, so the answer is read from its
   start. Scrolling down by hand still works normally.
+
+## 34. B.C., Alberta and Quebec now cover most of what Ontario does (Dec 6)
+
+- **Many more laws for three provinces.** Before, B.C., Alberta and Quebec only
+  had their renting, work, consumer and human rights laws. Now each has its own
+  version of most of Ontario's laws, in the same groups: Housing (condos or
+  strata, trespassing), Work (workplace safety, workers' compensation), Money
+  (payday loans, high-cost credit, debt collectors), Family (family law,
+  parenting, child protection), Health (consent, mental health, health
+  records, long-term care), Benefits (income and disability assistance),
+  school, Driving and court (traffic, tickets, small claims) and Everyday rules
+  (alcohol, cannabis, smoking and vaping, dogs). B.C. has 23 Acts and 11
+  regulations, Alberta 24 Acts and 12 regulations, Quebec 19 Acts and 5
+  regulations, all from the A2AJ Canadian Legal Data project.
+- **Quebec's codes.** Quebec keeps many of these rules in its Civil Code. The
+  Bridge now uses its articles on consent to care, the family, condominiums
+  (divided co-ownership) and leases, plus the Code of Civil Procedure's
+  articles on small claims. Both codes, and the Code of Penal Procedure, are
+  cited by article ("art. 536"), not section.
+- **What isn't there, because the province has no matching law in the data:**
+  B.C. has no dog owners' law (dogs are city bylaws); Alberta has no general
+  health care consent law like Ontario's; Quebec has no payday loan law (its
+  Consumer Protection Act sets the credit rules), no trespass law and no
+  separate long-term care law. B.C. has no health records law like Ontario's,
+  so its Personal Information Protection Act (which covers private clinics) is
+  used instead. Alberta's Dangerous Dogs Act and Quebec's dog law are about
+  dangerous dogs, not owners paying for bites.
+- **Answers still only use the person's own province.** Search already keeps
+  to the province chosen at the start of the chat; the new laws are simply
+  added to each province's search.
+- **Home and How it works pages.** The home page has a new "British Columbia,
+  Alberta and Quebec" group with a card for each, and How it works lists their
+  laws in the same groups as Ontario's. All counts are read from the law list,
+  never typed in.
+- **Tested on Dec 6 in the browser** with one question per province. Alberta
+  condo special levy: cited the Alberta Condominium Property Act, s. 39.1.
+  B.C. deadline to apply for workers' compensation: cited the B.C. Workers
+  Compensation Act, s. 151 (one year, up to three with special
+  circumstances). Quebec demerit points for speeding: cited the demerit points
+  regulation (CQLR c C-24.2, r. 37, s. 5 and its schedule) and the Highway
+  Safety Code, ss. 114, 116 and 185. Each citation was checked against the
+  saved law text and matched.
+- **Note for the online site:** the first start after this update has to work
+  out search numbers only if `vectors/` is missing them; they are saved in
+  `vectors/laws-AB.npz`, `laws-BC.npz` and `laws-QC.npz`, so the online
+  rebuild takes seconds. `data/chunks.json` grew from about 24 MB to 40 MB.
+- **Changed files:** `get_laws.py` (the new laws and regulations; Quebec's
+  article ranges), `make_chunks.py` (article numbering for Quebec's codes),
+  `chat.py` (the Quebec note), `views/home.py` (coverage section only),
+  `views/how_it_works.py`, the new files in `data/`, `data/chunks.json` and
+  `vectors/`.

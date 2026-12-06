@@ -105,7 +105,7 @@ The person lives in Nunavut or outside Canada. The Bridge has no territorial or 
 
 
 QUEBEC_NOTE = """
-Quebec is a civil law province. Renting rules are in the Civil Code of Québec, which is numbered by article: cite it as (Civil Code of Québec, art. 1896), not "s.". The other Quebec laws are cited by section as usual. The laws are given in English; in Quebec the French version of a law prevails if the two differ, so for an important decision the person should check the French text or ask a lawyer."""
+Quebec is a civil law province. The rules on renting, condominiums (called divided co-ownership), the family, parenting and consent to care are in the Civil Code of Québec, which is numbered by article: cite it as (Civil Code of Québec, art. 1896), not "s.". The Code of Civil Procedure (small claims) and the Code of Penal Procedure (tickets) are also numbered by article: cite them as (Que. Code of Civil Procedure, art. 536). The other Quebec laws are cited by section as usual. The laws are given in English; in Quebec the French version of a law prevails if the two differ, so for an important decision the person should check the French text or ask a lawyer."""
 
 
 STANDALONE_PROMPT = """You help a legal search system understand a conversation about Ontario law.
