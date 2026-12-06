@@ -844,3 +844,43 @@ guide): fewer effects, one look throughout.
 - **Checked** on the home, chat (normal and Karen Mode) and How it works
   pages at desktop (1440 px) and phone (390 px) widths: nothing scrolls
   sideways, and "legal information, not legal advice" is still on every page.
+
+## 27. New landing page and a burgundy look (Dec 6)
+
+Built from a landing-page spec (classified as a software product page), with
+three changes Helena chose where the spec didn't match the site: it says
+"Canadian law" (not Ontario only), it drops case law (The Bridge searches
+statutes and regulations, not court decisions), and every number is real.
+
+- **Look, sitewide:** paper white (#FAF7F1), ink (#1C1917), deep burgundy
+  (#6E1F2A, darker #4E141C on hover) and a little gold (#B08D3E) for
+  checkmarks and dividers. Fraunces for headings and Inter Tight for text
+  (also set as the Streamlit theme fonts). Corners 8-14 px. Shadows appear
+  only on hover. New logo: a burgundy square with the bridge in it.
+- **Top bar:** see-through and sticky, with page links that underline on hover
+  and an "Ask a question" button on the right (hidden on phones, where the
+  page menu needs the room and the same button is right below in the hero).
+- **Home page, top to bottom:**
+  - Hero: "An AI research assistant for Canadian law", two buttons, and two
+    fact lines. On the right, three law excerpts stacked like documents, read
+    from the law data: Ontario's Residential Tenancies Act s. 14 in front,
+    B.C.'s Residential Tenancy Act s. 19 and Quebec's Civil Code art. 1904
+    behind. They fan out on hover.
+  - A strip of real numbers: laws indexed, sections searched, 12 provinces
+    and territories, and the latest test score.
+  - How it works: three numbered cards.
+  - Coverage: six cards for areas the data really covers (renting, work,
+    buying things and human rights everywhere; flights and phone plans from
+    federal rules; Karen Mode for refunds). Each opens the chat with an
+    example question.
+  - Accuracy and sources: how answers are checked (citation checker, "How
+    sure is this?") with three checkmarks.
+  - A burgundy closing band and a new footer with Product and Legal links,
+    including "Not legal advice". The legal-information line stays on every
+    page.
+- **Removed:** the old hero with the bridge drawing, the ask box and the
+  photo tiles on the home page, and their styles. The photo files stay in
+  static/; the How it works credits now list only the chat banner photo.
+- **Checked** at 1440 px and 390 px: no sideways scrolling, the card links
+  open the chat with their question, the footer links reach the right
+  sections, and the chat and How it works pages pick up the new look.

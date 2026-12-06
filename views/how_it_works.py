@@ -11,7 +11,7 @@ from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS
 from help import FREE_HELP_BY_PROVINCE
 from policies import NOT_INCLUDED, load_policies
 from results_summary import latest_result
-from ui import (CHAT_PHOTO, GROUPS, LAWS, TOPIC_PHOTOS, footer, is_admin, law_dates, nice_date, nice_time, number_word,
+from ui import (CHAT_PHOTO, GROUPS, LAWS, footer, is_admin, law_dates, nice_date, nice_time, number_word,
                 read_status, section_counts)
 from update_laws import update
 
@@ -230,12 +230,11 @@ with st.expander("Limitations"):
 # Photo credits (required by the photos' Creative Commons licences)
 with st.expander("Photo credits"):
     credits = json.loads((Path(__file__).parent.parent / "static" / "photo_credits.json").read_text())
-    for file in list(TOPIC_PHOTOS.values()) + [CHAT_PHOTO]:
+    for file in [CHAT_PHOTO]:  # the chat page banner
         c = credits.get(file)
         if c:
             st.caption(f"**{c['title'].rsplit('.', 1)[0]}** by {c['artist'] or 'unknown'}, "
                        f"[{c['license']}]({c['license_url'] or c['page']}), via [Wikimedia Commons]({c['page']}). Resized.")
-    st.caption("The bridge illustration on the home page was drawn for The Bridge.")
 
 # ---- Keeping it current (date for everyone; the update button only for the admin) --
 st.caption(f"Law text last updated: {collected}.")

@@ -132,4 +132,7 @@ pages = st.navigation(
     ],
     position="top",
 )
+# The "Ask a question" button on the right of the top bar (not needed on the chat page itself).
+if pages.url_path != "assistant":
+    st.markdown('<a class="nav-cta" href="/assistant" target="_self">Ask a question</a>', unsafe_allow_html=True)
 pages.run()

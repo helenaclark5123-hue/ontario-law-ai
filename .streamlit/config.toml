@@ -5,11 +5,12 @@ gatherUsageStats = false
 [server]
 enableStaticServing = true
 
-# Ivory, navy ink, and a deep Canadian red used only as an accent.
+# Paper white, ink, and a deep burgundy accent (gold only for small details).
 [theme]
 base = "light"
-primaryColor = "#0F1724"
-backgroundColor = "#FBFAF7"
-secondaryBackgroundColor = "#F3F1EC"
-textColor = "#1C2430"
-font = "'Instrument Sans', sans-serif"
+primaryColor = "#6E1F2A"
+backgroundColor = "#FAF7F1"
+secondaryBackgroundColor = "#F3EEE5"
+textColor = "#1C1917"
+font = "'Inter Tight', sans-serif"
+headingFont = "Fraunces, Georgia, serif"
