@@ -34,14 +34,21 @@ def load_api_key():
 
 @st.cache_resource(show_spinner=False)
 def ensure_database():
-    """Build the search database from data/chunks.json if it's missing.
+    """Build the search database when it's missing or out of date.
 
-    The prebuilt db/ folder is uploaded with the app, because building it
-    takes several minutes. This is only a backup in case db/ is missing.
+    The database (db/) isn't uploaded to GitHub, because it's too big. It's
+    rebuilt here from the law chunks (data/chunks.json) and the saved search
+    numbers (vectors/), which takes seconds.
     """
-    if get_collection().count() == 0:
-        with st.spinner("Building the law search database (this can take several minutes)..."):
+    import json
+    import policies
+    from search import CHUNKS_FILE
+    if get_collection().count() != len(json.loads(CHUNKS_FILE.read_text())):
+        with st.spinner("Getting the law search ready..."):
             build()
+    if policies.get_collection().count() == 0:
+        with st.spinner("Getting the policy search ready..."):
+            policies.build_index()
 
 
 load_api_key()

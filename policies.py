@@ -332,9 +332,11 @@ def build_index():
             docs.append(f"{policy['name']}. {heading}\n{text}")
             metas.append({"name": policy["name"], "group": policy["group"], "kind": policy["kind"],
                           "url": policy["url"], "checked": policy["checked"], "heading": heading})
-    for start in range(0, len(ids), 64):
-        collection.add(ids=ids[start:start + 64], documents=docs[start:start + 64],
-                       embeddings=embed(docs[start:start + 64]), metadatas=metas[start:start + 64])
+    from vectors import vectors_for
+    numbers = vectors_for("policies", list(zip(ids, docs)), prune=True)
+    for start in range(0, len(ids), 256):
+        collection.add(ids=ids[start:start + 256], documents=docs[start:start + 256],
+                       embeddings=numbers[start:start + 256], metadatas=metas[start:start + 256])
     print(f"Indexed {len(ids)} policy sections from {len(load_policies())} sources.")
 
 

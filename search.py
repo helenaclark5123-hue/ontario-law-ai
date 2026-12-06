@@ -70,7 +70,7 @@ def metadata_for(chunk):
 
 
 def build():
-    """Embed every chunk and store it in a fresh database."""
+    """Store every chunk in a fresh database, using the saved numbers in vectors/."""
     chunks = json.loads(CHUNKS_FILE.read_text())
 
     client = chromadb.PersistentClient(path=str(DB_DIR))
@@ -78,16 +78,21 @@ def build():
         client.delete_collection(COLLECTION)
     collection = get_collection()
 
-    batch = 64
-    for start in range(0, len(chunks), batch):
-        group = chunks[start:start + batch]
-        collection.add(
-            ids=[c["id"] for c in group],
-            documents=[c["text"] for c in group],
-            embeddings=embed([c["text"] for c in group]),
-            metadatas=[metadata_for(c) for c in group],
-        )
-        print(f"  embedded {min(start + batch, len(chunks))}/{len(chunks)} chunks", end="\r")
+    # The numbers come from the saved files in vectors/ (see vectors.py); only
+    # new or changed chunks are worked out again, so this takes seconds.
+    from vectors import vectors_for
+    batch = 256
+    for province in sorted({c.get("province", "ON") for c in chunks}):
+        mine = [c for c in chunks if c.get("province", "ON") == province]
+        numbers = vectors_for(f"laws-{province}", [(c["id"], c["text"]) for c in mine], prune=True)
+        for start in range(0, len(mine), batch):
+            collection.add(
+                ids=[c["id"] for c in mine[start:start + batch]],
+                documents=[c["text"] for c in mine[start:start + batch]],
+                embeddings=numbers[start:start + batch],
+                metadatas=[metadata_for(c) for c in mine[start:start + batch]],
+            )
+        print(f"  {province}: {len(mine)} chunks")
     print(f"\nDone: {collection.count()} chunks stored in {DB_DIR.name}/")
 
 

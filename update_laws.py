@@ -52,16 +52,20 @@ def sync(laws):
     changed = [i for i in new if i in old and old[i]["text"] != new[i]["text"]]
     removed = [i for i in old if i not in new]
 
-    # Re-embed only the chunks that are new or different.
+    # Re-embed only the chunks that are new or different (vectors.py saves the
+    # numbers too, so the next rebuild doesn't have to work them out again).
+    from vectors import vectors_for
     to_embed = [new[i] for i in added + changed]
-    for start in range(0, len(to_embed), 64):
-        group = to_embed[start:start + 64]
-        collection.upsert(
-            ids=[c["id"] for c in group],
-            documents=[c["text"] for c in group],
-            embeddings=embed([c["text"] for c in group]),
-            metadatas=[metadata_for(c) for c in group],
-        )
+    for province in sorted({c.get("province", "ON") for c in to_embed}):
+        mine = [c for c in to_embed if c.get("province", "ON") == province]
+        numbers = vectors_for(f"laws-{province}", [(c["id"], c["text"]) for c in mine])
+        for start in range(0, len(mine), 64):
+            collection.upsert(
+                ids=[c["id"] for c in mine[start:start + 64]],
+                documents=[c["text"] for c in mine[start:start + 64]],
+                embeddings=numbers[start:start + 64],
+                metadatas=[metadata_for(c) for c in mine[start:start + 64]],
+            )
     if removed:
         collection.delete(ids=removed)
 
