@@ -909,3 +909,20 @@ The site now follows the landing page Helena designed on the Design canvas.
 - **Buttons** say "Open the assistant", as in the design.
 - **Checked** at 1440 px and 390 px: home, chat and How it works; no
   sideways scrolling.
+
+## 29. Coverage shows every law (Dec 6)
+
+The Coverage section on the home page showed only six areas. It now shows
+all 71 laws, read from the same lists the search uses:
+
+- **Ontario, 27 laws:** one card each (topic, what it covers, the Act's name),
+  tagged with its group (Housing, Work, Money, Family, Health, Benefits,
+  Rights and school, Driving and court, Everyday rules).
+- **Every other province and territory, 44 laws:** renting, work, buying
+  things and human rights, with an example question from a city outside
+  Ontario.
+- **Across Canada:** flights and phone plans (federal rules) and Karen Mode.
+
+Every card opens the chat with its example question. On phones the cards
+become a compact two-column list (group and topic only), so the section
+stays short.

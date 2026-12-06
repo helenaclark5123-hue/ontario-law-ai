@@ -6,12 +6,13 @@ action. Every number on this page is read from the data or the latest test run.
 """
 
 import html
+from urllib.parse import quote_plus
 
 import streamlit as st
 
 from get_laws import PROVINCE_LAWS
 from results_summary import latest_result
-from ui import LAWS, STATIC, footer, section_counts, start_chat
+from ui import GROUPS, LAWS, STATIC, footer, section_counts, start_chat
 
 sections = sum(section_counts().values())
 law_count = len(LAWS) + len(PROVINCE_LAWS)
@@ -94,7 +95,16 @@ a.area-card h3 { font-size: 17px !important; font-weight: 600 !important; margin
 a.area-card p { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; }
 a.area-card .where { font-size: 12px; color: rgba(237,241,250,.6); margin-top: 10px; }
 a.area-card .try { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 600; color: var(--gold); }
-.cover-note { margin: 32px 0 0; font-size: 15px; color: var(--muted); max-width: 760px; }
+.sec-sub { font-size: 16px; line-height: 1.6; color: var(--muted); margin: 18px 0 0; }
+.cover-group { margin-top: 56px; }
+.cover-group:first-of-type { margin-top: 0; }
+.group-title { font-family: var(--display) !important; font-size: 22px !important; font-weight: 500 !important;
+                  color: var(--ink); margin: 0 0 20px; padding: 0; }
+.group-title span { font-family: var(--sans); font-size: 13px; color: var(--gold); margin-left: 10px; font-weight: 600; }
+.cover-note { margin: -8px 0 20px; font-size: 14px; color: var(--muted); }
+.coverage .area-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+a.area-card .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600;
+                   margin-bottom: 10px; }
 
 /* Accuracy and sources */
 .trust { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
@@ -114,7 +124,7 @@ a.area-card .try { margin-top: auto; padding-top: 14px; font-size: 14px; font-we
 .closer .btn { padding: 18px 36px; }
 
 @media (max-width: 960px) {
-    .cards { grid-template-columns: 1fr 1fr; }
+    .cards, .coverage .area-grid { grid-template-columns: 1fr 1fr; }
     .hero-in h1 { font-size: 72px !important; }
 }
 @media (max-width: 640px) {
@@ -129,6 +139,12 @@ a.area-card .try { margin-top: auto; padding-top: 14px; font-size: 14px; font-we
     .sec-head { margin-bottom: 40px; }
     .home-sec h2, .closer h2 { font-size: 30px !important; }
     .cards { grid-template-columns: 1fr; }
+    /* Phones: coverage cards become a compact two-column list (group and topic only) */
+    .coverage .area-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .coverage a.area-card { padding: 14px; border-radius: 10px; }
+    .coverage a.area-card p, .coverage a.area-card .where, .coverage a.area-card .try { display: none; }
+    .coverage a.area-card h3 { font-size: 15px !important; margin: 0; }
+    .coverage a.area-card .tag { font-size: 10px; margin-bottom: 6px; }
     .closer { padding-top: 72px; padding-bottom: 72px; }
 }
 </style>
@@ -192,34 +208,54 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---- Coverage (only areas the data really covers) ---------------------------------
-COVERAGE = [
-    ("Renting", "Deposits, rent increases, repairs, notice and evictions.",
-     "Every province and territory", "My landlord is trying to kick me out. What are my rights?", False),
-    ("Work", "Pay, overtime, vacation, notice and getting fired.",
-     "Every province and territory", "I got fired without warning. Do they owe me anything?", False),
-    ("Buying things", "Refunds, cancelling contracts, door-to-door sales and repairs.",
-     "Every province and territory", "Someone sold me something at my door yesterday and I want to cancel.", False),
-    ("Human rights", "Discrimination at work, in housing and in services.",
-     "Every province and territory", "My landlord won't rent to me because I have kids. Is that legal?", False),
-    ("Flights and phone plans", "Delays, cancellations, lost bags, and cancelling a phone contract.",
-     "Federal rules, all of Canada", "The airline lost my checked suitcase for more than 21 days. What does it have to pay me?", False),
-    ("Refunds, the firm way", "Karen Mode: a wrong order or a refused return, with the business's own policy and what to say.",
-     "Company policies plus the law", "My DoorDash order arrived missing two items. What can I get?", True),
-]
-cards = "".join(
-    f'<a class="area-card" href="./?ask={html.escape(q.replace(" ", "+"))}{"&karen=1" if karen else ""}" target="_self">'
-    f'<h3>{title}</h3><p>{what}</p><span class="where">{where}</span><span class="try">Ask an example</span></a>'
-    for title, what, where, q, karen in COVERAGE
+# ---- Coverage: every law the data really has ----------------------------------------
+def card(title, about, where, question, karen=False, tag=""):
+    """One clickable coverage card; clicking opens the chat with its example question."""
+    href = "./?ask=" + quote_plus(question) + ("&karen=1" if karen else "")
+    return (f'<a class="area-card" href="{html.escape(href)}" target="_self">'
+            + (f'<span class="tag">{tag}</span>' if tag else "")
+            + f'<h3>{title}</h3><p>{about}</p><span class="where">{html.escape(where)}</span>'
+            f'<span class="try">Ask an example</span></a>')
+
+
+# Ontario: all its laws, in the same groups as the How it works page.
+ontario = "".join(
+    card(LAWS[law]["topic"], LAWS[law]["about"], law, LAWS[law]["examples"][0], tag=group)
+    for group, laws in GROUPS.items() for law in laws if law in LAWS
 )
+# Everywhere else: renting, work, buying things and human rights in each province and territory.
+elsewhere = "".join(card(*c) for c in [
+    ("Renting", "Deposits, rent increases, repairs, notice and evictions.", "Each one's own renting law",
+     "My landlord in Calgary wants a security deposit of two months' rent. Is that allowed?"),
+    ("Work", "Pay, overtime, vacation, notice and getting fired.", "Each one's own employment law",
+     "I work in Winnipeg. What does my employer have to pay me for overtime?"),
+    ("Buying things", "Refunds, cancelling contracts, door-to-door sales and repairs.", "Each one's own consumer law",
+     "I live in Halifax. Can I cancel a contract I signed at my door?"),
+    ("Human rights", "Discrimination at work, in housing and in services.", "Each one's own human rights law",
+     "Can a landlord in Regina refuse to rent to me because I'm on social assistance?"),
+])
+national = "".join([
+    card("Flights and phone plans", "Delays, cancellations, lost bags, and cancelling a phone contract.",
+         "Air Passenger Protection Regulations, CRTC codes",
+         "The airline lost my checked suitcase for more than 21 days. What does it have to pay me?"),
+    card("Refunds, the firm way", "Karen Mode: a wrong order or a refused return, with the business's own policy and what to say.",
+         "Company policies plus the law", "My DoorDash order arrived missing two items. What can I get?", karen=True),
+])
 st.markdown(
     f"""
     <section class="home-sec coverage full" id="coverage">
       <div class="sec-head"><span class="kicker">Coverage</span>
-        <h2>Built around the law people actually run into</h2></div>
-      <div class="cards area-grid">{cards}</div>
-      <p class="cover-note">Ontario has more: family law, benefits, health records, driving and other everyday laws
-        ({len(LAWS)} Ontario laws in all). The full list is on the <a href="how-it-works" target="_self">How it works</a> page.</p>
+        <h2>Built around the law people actually run into</h2>
+        <p class="sec-sub">{law_count} laws: {len(LAWS)} in Ontario, {len(PROVINCE_LAWS)} across the other provinces and
+          territories, plus federal travel and phone rules. Choose one to start with an example question.</p></div>
+      <div class="cover-group"><div class="group-title">Ontario <span>{len(LAWS)} laws</span></div>
+        <div class="cards area-grid">{ontario}</div></div>
+      <div class="cover-group"><div class="group-title">Every other province and territory <span>{len(PROVINCE_LAWS)} laws</span></div>
+        <p class="cover-note">B.C., Alberta, Saskatchewan, Manitoba, Quebec, New Brunswick, Nova Scotia, P.E.I.,
+          Newfoundland and Labrador, Yukon and the N.W.T.</p>
+        <div class="cards area-grid">{elsewhere}</div></div>
+      <div class="cover-group"><div class="group-title">Across Canada</div>
+        <div class="cards area-grid">{national}</div></div>
     </section>
     """,
     unsafe_allow_html=True,
