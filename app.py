@@ -41,9 +41,21 @@ def ensure_database():
     numbers (vectors/), which takes seconds.
     """
     import json
+    import shutil
     import policies
-    from search import CHUNKS_FILE
-    if get_collection().count() != len(json.loads(CHUNKS_FILE.read_text())):
+    from chromadb.api.client import SharedSystemClient
+    from search import CHUNKS_FILE, DB_DIR
+    try:
+        count = get_collection().count()
+        policies.get_collection().count()
+    except Exception:
+        # The database files are damaged or were removed while the app was
+        # running (for example when an update deletes the old db/). Start over:
+        # it's rebuilt from vectors/ below.
+        SharedSystemClient.clear_system_cache()
+        shutil.rmtree(DB_DIR, ignore_errors=True)
+        count = -1
+    if count != len(json.loads(CHUNKS_FILE.read_text())):
         with st.spinner("Getting the law search ready..."):
             build()
     if policies.get_collection().count() == 0:
