@@ -808,3 +808,39 @@ attachments, the lawyer PDF and flags work as before.
   collector calling at work (missed s. 22(4)), and Best Buy headphones (missed
   the 30-day defective-item policy). The site shows these numbers, read from
   the results file.
+
+## 25. Two fixes for the live site (Dec 6)
+
+- **Old and new code mixed after an update.** Streamlit keeps files it has
+  already loaded, so after the Quebec update the live site mixed old and new
+  code and showed an error. The app now notes when each project file last
+  changed and loads any changed file fresh.
+- **New laws weren't searchable.** The live site checked its search database
+  only once, so after an update it kept the old one (questions about the
+  N.W.T. found no sections). The check now reruns whenever the law data
+  changes, and rebuilds the database when it does.
+
+## 26. A calmer, cleaner design (Dec 6)
+
+The site was restyled to follow a set of design rules (the "Taste Skill"
+guide): fewer effects, one look throughout.
+
+- **Flat and quiet:** no shadows, gradients or blur. Cards are one shade off
+  the page. One set of corner roundings (8, 12 and 20 px).
+- **Two fonts:** Instrument Serif for headings, Instrument Sans for everything
+  else (set as the Streamlit theme font, so buttons and forms use it too),
+  in two weights only.
+- **Buttons and links:** buttons are at least 44 px tall, lift slightly on
+  hover and press in when clicked. Links get an underline that draws in on
+  hover. Keyboard users see a clear red outline on whatever is selected.
+- **Home page:** the headline now says what the site is ("Free legal answers
+  for people across Canada"), with real numbers above it (laws, sections,
+  12 provinces and territories). Headings are statements, not questions, and
+  in sentence case. The Karen Mode section is a full-width dark band placed
+  after the topics. The hero fades in once when the page loads (skipped if
+  the device asks for reduced motion); nothing loops.
+- **Karen Mode:** still loud, but with neutral blacks and a single pink
+  accent: no gradients, glows, tilted text or glitch effects.
+- **Checked** on the home, chat (normal and Karen Mode) and How it works
+  pages at desktop (1440 px) and phone (390 px) widths: nothing scrolls
+  sideways, and "legal information, not legal advice" is still on every page.

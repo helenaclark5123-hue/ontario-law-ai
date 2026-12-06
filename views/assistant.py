@@ -344,10 +344,10 @@ collected, _ = law_dates()
 # ---- Header -----------------------------------------------------------------
 karen_on = st.session_state.get("karen", False)
 if karen_on:
-    st.markdown(KAREN_STYLE, unsafe_allow_html=True)  # the whole page switches to the neon Karen Mode look
+    st.markdown(KAREN_STYLE, unsafe_allow_html=True)  # the whole page switches to the dark Karen Mode look
 if not messages and karen_on:
     st.markdown(
-        '<div class="k-head"><div class="k-title">Karen Mode</div>'
+        '<div class="k-head"><div class="k-title">Karen <span>Mode</span></div>'
         '<div class="k-sub">Get your money back. <span>Keep your dignity.</span></div>'
         '<div class="k-stickers"><span class="k-sticker">Where you stand</span>'
         '<span class="k-sticker">What to ask for</span><span class="k-sticker">What to say</span></div></div>',
@@ -356,9 +356,8 @@ if not messages and karen_on:
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
 elif not messages:
-    head = "<h2>What's going on?</h2><p>Tell me in your own words. I'll find the law that applies.</p>"
-    st.markdown(f'<div class="chat-banner" style="background-image: linear-gradient(180deg, rgba(255,255,255,0) 40%, '
-                f'rgba(255,255,255,.35) 100%), url(\'{STATIC}/{CHAT_PHOTO}\')"></div>'
+    head = "<h2>Your question, answered from the law</h2><p>Tell me what happened in your own words. I'll find the law that applies.</p>"
+    st.markdown(f'<div class="chat-banner" style="background-image: url(\'{STATIC}/{CHAT_PHOTO}\')"></div>'
                 f'<div class="chat-head">{head}</div>', unsafe_allow_html=True)
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
