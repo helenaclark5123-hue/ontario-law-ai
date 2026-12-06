@@ -63,6 +63,13 @@ How it works page and in `get_laws.py`.
 8. **Self-updating** (`update_laws.py`): re-downloads the laws, compares every
    section, and re-embeds only the ones that changed (`logs/update_log.md`).
 9. **App** (`app.py`, `views/`, `ui.py`): a Streamlit website.
+10. **Consumer Resolution Bot** (formerly Karen Mode; `chat.py`, `views/resolution.py`):
+    for small disputes with a business, with the business's own policy, what to
+    ask for and what to say. Its chat page is light gold with navy accents.
+11. **Community** (`community.py`, `views/community.py`): people share their
+    experiences anonymously and read others' by area of law and province. An AI
+    removes names, businesses, addresses and numbers before a story is posted.
+    Stories are kept in Supabase (`community_posts` in `supabase/schema.sql`).
 
 Test results are saved in `results/` (`python evaluate.py --app` runs the 44 test questions through the website's own pipeline; latest full run, Dec 2, 2026: 40/44 correct, 0 made up). The website reads its numbers from the newest full run (`results_summary.py`). The full history is in `CHANGES_SUMMARY.md`.
 

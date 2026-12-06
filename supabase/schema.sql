@@ -34,3 +34,23 @@ alter table conversations enable row level security;
 insert into storage.buckets (id, name, public)
 values ('uploads', 'uploads', false)
 on conflict (id) do nothing;
+
+-- Community stories: shared anonymously. No user id, name, email or IP is
+-- stored. Stories are checked (and made anonymous) by the app before they're
+-- added; three reports set hidden = true.
+create table if not exists community_posts (
+  id uuid primary key,
+  created_at timestamptz not null default now(),
+  area text not null,
+  province text,
+  title text not null,
+  story text not null,
+  outcome text,
+  helpful integer not null default 0,
+  reports integer not null default 0,
+  hidden boolean not null default false
+);
+
+create index if not exists community_posts_recent on community_posts (hidden, created_at desc);
+
+alter table community_posts enable row level security;

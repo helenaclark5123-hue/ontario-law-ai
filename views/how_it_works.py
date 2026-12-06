@@ -94,7 +94,7 @@ with st.expander("Learn more about the checks"):
 
 # ---- 4. Results (numbers read from the newest full test run in results/) -----------
 section("Test results", (f"Latest full run: {result['date']}"
-                         + (", through the website itself, including company policies and Karen Mode."
+                         + (", through the website itself, including company policies and the Consumer Resolution Bot."
                             if "app-pipeline" in result["file"] else ".")) if result else "")
 if result:
     st.markdown(

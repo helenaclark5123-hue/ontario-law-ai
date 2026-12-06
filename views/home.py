@@ -24,6 +24,11 @@ if "ask" in st.query_params:
     karen = st.query_params.get("karen") == "1"
     st.query_params.clear()
     start_chat(question, karen=karen)
+# "Start a resolution": open the chat with the Consumer Resolution Bot on.
+if st.query_params.get("resolve") == "1":
+    st.query_params.clear()
+    st.session_state["karen"] = True
+    st.switch_page("views/assistant.py")
 
 HOME_STYLE = """
 <style>
@@ -124,6 +129,26 @@ a.area-card .tag { font-size: 11px; letter-spacing: .08em; text-transform: upper
 .closer p { font-size: 16px; color: var(--muted); max-width: 460px; margin: 0 auto 32px; }
 .closer .btn { padding: 18px 36px; }
 
+/* Consumer Resolution Bot band: the site's colours inverted, gold with navy */
+.crb { background: #E8CF7A; color: #0F1830; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+       gap: 64px; align-items: center; }
+.crb .kicker { color: #0F1830; opacity: .75; }
+.crb h2 { font-size: 64px !important; line-height: 1 !important; font-weight: 600 !important; color: #0F1830 !important; margin: 16px 0 0; }
+.crb h2 em { font-style: italic; }
+.crb p.lead { font-size: 19px; line-height: 1.55; color: #0F1830; margin: 22px 0 0; max-width: 540px; }
+.crb .btn-navy { background-color: #0F1830; color: #F2D675 !important; margin-top: 30px; }
+.crb .btn-navy:hover { background-color: #1B2A52; transform: translateY(-1px); }
+.crb-steps { display: flex; flex-direction: column; gap: 14px; }
+.crb-step { background: rgba(255,255,255,.28); border: 1px solid rgba(15,24,48,.22); border-radius: 12px; padding: 20px 24px; }
+.crb-step b { display: block; font-size: 16px; color: #0F1830; margin-bottom: 4px; }
+.crb-step span { font-size: 14px; line-height: 1.5; color: #1E2A4C; }
+.crb-try { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+a.crb-pill { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: #0F1830;
+             color: #F2D675 !important; background-image: none !important; }
+a.crb-pill:hover { background: #1B2A52; }
+@media (max-width: 960px) { .crb { grid-template-columns: 1fr; gap: 40px; } .crb h2 { font-size: 48px !important; } }
+@media (max-width: 640px) { .crb h2 { font-size: 38px !important; } .crb p.lead { font-size: 17px; } }
+
 @media (max-width: 960px) {
     .cards, .coverage .area-grid { grid-template-columns: 1fr 1fr; }
     .hero-in h1 { font-size: 72px !important; }
@@ -184,6 +209,40 @@ st.markdown(
       <div><b>12</b><span>Provinces and territories</span></div>
       <div><b>Cited</b><span>Every answer, every time</span></div>
       {score}
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ---- The Consumer Resolution Bot: a big gold band ---------------------------------
+def try_pill(text, question):
+    return (f'<a class="crb-pill" href="{html.escape("./?ask=" + quote_plus(question) + "&karen=1")}" '
+            f'target="_self">{html.escape(text)}</a>')
+
+
+pills = "".join(try_pill(*p) for p in [
+    ("Wrong order", "The restaurant got my order wrong and won't fix it. What can I ask for?"),
+    ("Missing delivery items", "My delivery order arrived missing two items. What can I get?"),
+    ("Charged twice", "I was charged twice for the same purchase. How do I get the money back?"),
+    ("Refused return", "The store won't take back an item that broke after a week. What are my rights?"),
+])
+st.markdown(
+    f"""
+    <section class="home-sec crb full" id="consumer-resolution">
+      <div>
+        <span class="kicker">For everyday disputes with a business</span>
+        <h2>The Consumer <em>Resolution</em> Bot</h2>
+        <p class="lead">A wrong order, a double charge, a refused return. Find out where you stand under the
+          business's own policy and the law, what to ask for, and exactly what to say, calmly and firmly.</p>
+        <a class="btn btn-navy" href="./?resolve=1" target="_self">Start a resolution</a>
+        <div class="crb-try">{pills}</div>
+      </div>
+      <div class="crb-steps">
+        <div class="crb-step"><b>Where you stand</b><span>What the business's policy and the law say, with the section cited.</span></div>
+        <div class="crb-step"><b>What to ask for</b><span>A refund, a replacement, a credit: only what the sources support.</span></div>
+        <div class="crb-step"><b>What to say</b><span>Short scripts for the counter, the manager, and a written message you can send.</span></div>
+        <div class="crb-step"><b>If that doesn't work</b><span>The formal complaint routes people in your situation can use.</span></div>
+      </div>
     </section>
     """,
     unsafe_allow_html=True,
@@ -257,7 +316,7 @@ national = "".join([
     card("Flights and phone plans", "Delays, cancellations, lost bags, and cancelling a phone contract.",
          "Air Passenger Protection Regulations, CRTC codes",
          "The airline lost my checked suitcase for more than 21 days. What does it have to pay me?"),
-    card("Refunds, the firm way", "Karen Mode: a wrong order or a refused return, with the business's own policy and what to say.",
+    card("Refunds, the firm way", "The Consumer Resolution Bot: a wrong order or a refused return, with the business's own policy and what to say.",
          "Company policies plus the law", "My DoorDash order arrived missing two items. What can I get?", karen=True),
 ])
 st.markdown(

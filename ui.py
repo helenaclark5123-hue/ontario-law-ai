@@ -576,72 +576,79 @@ def is_admin():
 
 
 
-# Karen Mode: the chat page switches to a loud, neon look while Karen Mode is on.
-# Colours checked for contrast on the near-black background (all 5.2:1 or better).
+# The Consumer Resolution Bot (once called Karen Mode; the code still says "karen"):
+# while it's on, the chat page inverts the site's colours: a gold page with navy
+# text and navy accents. Navy #0F1830 on light gold #E8CF7A is about 11:1 contrast.
 KAREN_STYLE = """
 <style>
-/* Karen Mode: a dark page with one loud accent (hot pink). Neutral blacks, no
-   violet; no gradients, glows or animation. The big title uses the text font
-   at its condensed width, so the page still has only two fonts. */
-:root { --k-bg: #0E0F11; --k-card: #17191C; --k-line: #2C2F34; --k-pink: #FF2E7E;
-        --k-text: #D5D8DC; --k-muted: #9BA1A8; }
+:root { --k-bg: #E8CF7A; --k-card: #F3E4B0; --k-line: rgba(15,24,48,.28); --k-navy: #0F1830;
+        --k-text: #0F1830; --k-muted: #2B3658; --k-gold-text: #F2D675; }
 [data-testid="stApp"] { background: var(--k-bg) !important; }
-header[data-testid="stHeader"] { background: var(--k-bg) !important; border-bottom: 1px solid var(--k-line) !important; }
-header[data-testid="stHeader"] a, header[data-testid="stHeader"] span, header[data-testid="stHeader"] p { color: #FFFFFF !important; }
-[data-testid="stLogo"], [data-testid*="Logo"] img, header img { filter: invert(1) hue-rotate(180deg) brightness(1.3); }
+header[data-testid="stHeader"] { background: var(--k-navy) !important; border-bottom: 0 !important; }
 [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: transparent !important; }
 p, li, [data-testid="stChatMessageContent"] p, [data-testid="stChatMessageContent"] li { color: var(--k-text) !important; }
-h1, h2, h3, h4, b, strong, label, [data-testid="stWidgetLabel"] p { color: #FFFFFF !important; }
-a { color: var(--k-pink) !important; }
-:focus-visible { outline-color: var(--k-pink) !important; }
-[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p, .footer, .searched { color: var(--k-muted) !important; }
-.footer b { color: #FFFFFF !important; }
-/* Buttons */
+[data-testid="stMainBlockContainer"] h1, [data-testid="stMainBlockContainer"] h2, [data-testid="stMainBlockContainer"] h3, [data-testid="stMainBlockContainer"] h4,
+[data-testid="stMainBlockContainer"] b, [data-testid="stMainBlockContainer"] strong, [data-testid="stMainBlockContainer"] label,
+[data-testid="stWidgetLabel"] p { color: var(--k-navy) !important; }
+[data-testid="stMainBlockContainer"] a { color: var(--k-navy) !important; text-decoration: underline !important; font-weight: 600; }
+:focus-visible { outline-color: var(--k-navy) !important; }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p, .footer, .footer p, .searched { color: var(--k-muted) !important; }
+.footer b { color: var(--k-navy) !important; }
+[data-testid="stCaptionContainer"] { opacity: 1 !important; }  /* Streamlit fades captions; too faint on gold */
+/* The top bar stays navy, so its links keep light text (the gold one is the page you're on) */
+header[data-testid="stHeader"] p, header[data-testid="stHeader"] span { color: rgba(237, 241, 250, .82) !important; }
+header[data-testid="stHeader"] [aria-current="page"] p, header[data-testid="stHeader"] [aria-current="page"] span { color: var(--k-gold-text) !important; }
+/* The switch: a navy track with a gold knob when on */
+[data-testid="stCheckbox"] label > div:not([data-testid]) { background: rgba(15, 24, 48, .35) !important; }
+[data-testid="stCheckbox"][data-selected="true"] label > div:not([data-testid]) { background: var(--k-navy) !important; }
+[data-testid="stCheckbox"] label > div:not([data-testid]) > div { background: var(--k-gold-text) !important; }
+/* Buttons: navy with gold text */
 .stButton button, .stFormSubmitButton button, [data-testid="stPopover"] button, .stDownloadButton button {
-    background: var(--k-card) !important; color: #FFFFFF !important; border: 1px solid var(--k-line) !important; }
-.stButton button:hover, [data-testid="stPopover"] button:hover { border-color: var(--k-pink) !important; }
+    background: var(--k-card) !important; color: var(--k-navy) !important; border: 1px solid var(--k-line) !important; }
+.stButton button p, [data-testid="stPopover"] button p { color: var(--k-navy) !important; }
+.stButton button:hover, [data-testid="stPopover"] button:hover { border-color: var(--k-navy) !important; }
 .stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"], .stDownloadButton button[kind="primary"] {
-    background: var(--k-pink) !important; color: #0E0F11 !important; border: 0 !important; }
-.stButton button[kind="primary"] p { color: #0E0F11 !important; }
-[class*="st-key-pills"] .stButton button { background: var(--k-card) !important; color: #FFFFFF !important;
-    border: 1px solid var(--k-line) !important; }
-[class*="st-key-pills"] .stButton button:hover { border-color: var(--k-pink) !important; }
+    background: var(--k-navy) !important; color: var(--k-gold-text) !important; border: 0 !important; }
+.stButton button[kind="primary"] p, .stDownloadButton button[kind="primary"] p { color: var(--k-gold-text) !important; }
+[class*="st-key-pills"] .stButton button { background: var(--k-navy) !important; border: 0 !important; }
+[class*="st-key-pills"] .stButton button p { color: var(--k-gold-text) !important; }
+[class*="st-key-pills"] .stButton button:hover { background: #1B2A52 !important; }
 /* Chat */
-[data-testid="stChatMessage"]:has(.user-msg) { background: var(--k-card) !important; border: 1px solid var(--k-pink) !important; }
+[data-testid="stChatMessage"] { background: var(--k-card) !important; border: 1px solid var(--k-line) !important; }
+[data-testid="stChatMessage"]:has(.user-msg) { background: var(--k-navy) !important; border: 0 !important; }
 [data-testid="stChatMessage"]:has(.user-msg) p { color: #FFFFFF !important; }
-[data-testid="stChatInput"], [data-testid="stChatInput"] > div { background: var(--k-card) !important;
-    border: 1px solid var(--k-line) !important; }
-[data-testid="stChatInput"]:focus-within { border-color: var(--k-pink) !important; }
-[data-testid="stChatInput"] textarea { color: #FFFFFF !important; }
+[data-testid="stChatMessageAvatarUser"], [data-testid="stChatMessageAvatarAssistant"] { background: var(--k-navy) !important; color: var(--k-gold-text) !important; }
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div { background: #FFFFFF !important; border: 2px solid var(--k-navy) !important; }
+[data-testid="stChatInput"] textarea { color: var(--k-navy) !important; }
 [data-testid="stChatInput"] textarea::placeholder { color: var(--k-muted) !important; }
 [data-testid="stExpander"] details { background: var(--k-card) !important; border-color: var(--k-line) !important; }
-[data-testid="stExpander"] summary p, [data-testid="stExpander"] summary span { color: #FFFFFF !important; }
-[data-testid="stCode"] pre, pre { background: var(--k-card) !important; border: 1px solid var(--k-pink) !important;
-    border-radius: var(--r-m) !important; }
+[data-testid="stExpander"] summary p, [data-testid="stExpander"] summary span { color: var(--k-navy) !important; }
+[data-testid="stCode"] pre, pre { background: var(--k-navy) !important; border: 0 !important; border-radius: var(--r-m) !important; }
 [data-testid="stCode"] code, pre code { color: #FFFFFF !important; }
-[class*="st-key-pro-"], [class*="st-key-danger-"], .st-key-lawyer-box, [data-testid="stPopoverBody"] {
+[class*="st-key-pro-"], [class*="st-key-danger-"], [class*="st-key-help-"], .st-key-lawyer-box, [data-testid="stPopoverBody"] {
     background: var(--k-card) !important; border-color: var(--k-line) !important; }
-.mode-tag { background: var(--k-pink) !important; color: #0E0F11 !important; border: 0 !important; }
-.thinking .dot { background: var(--k-pink) !important; }
-.thinking { color: var(--k-text) !important; background: var(--k-card) !important; border-color: var(--k-line) !important; }
-.thinking::after { background: linear-gradient(90deg, transparent, var(--k-pink), transparent) !important; }
-/* The Karen Mode title */
-.k-head { text-align: center; padding: 2rem 0 .4rem; }
-.k-title { font-family: var(--sans); font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 500;
-    text-transform: uppercase; color: #FFFFFF; font-size: 6rem; line-height: .9; letter-spacing: -0.02em; }
-.k-title span { color: var(--k-pink); }
-.k-sub { color: #FFFFFF; font-size: 1.2rem; font-weight: 500; margin: 1rem 0 1.2rem; }
-.k-sub span { color: var(--k-pink); }
+[class*="st-key-help-"] { border-left: 3px solid var(--k-navy) !important; }
+.mode-tag { background: var(--k-navy) !important; color: var(--k-gold-text) !important; border: 0 !important; }
+.file-chip { background: var(--k-card) !important; color: var(--k-navy) !important; border-left-color: var(--k-navy) !important; }
+.thinking .dot { background: var(--k-navy) !important; }
+.thinking, .thinking .step { color: var(--k-navy) !important; background: var(--k-card) !important; border-color: var(--k-line) !important; }
+.thinking::after { background: linear-gradient(90deg, transparent, var(--k-navy), transparent) !important; }
+.privacy-note, .privacy-note a { color: var(--k-muted) !important; }
+/* The big title */
+.k-head { text-align: center; padding: 2.4rem 0 .4rem; }
+.k-kicker { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--k-muted); margin-bottom: .8rem; }
+.k-title { font-family: var(--display); font-weight: 600; color: var(--k-navy); font-size: 4.6rem; line-height: .95;
+    letter-spacing: -0.02em; }
+.k-title span { font-style: italic; }
+.k-sub { color: var(--k-navy); font-size: 1.2rem; font-weight: 500; margin: 1.1rem 0 1.2rem; }
 .k-stickers { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
-.k-sticker { font-weight: 500; font-size: .86rem; color: #FFFFFF; padding: .35rem .8rem; border-radius: var(--r-s);
-    border: 1px solid var(--k-line); background: var(--k-card); }
-@media (max-width: 640px) { .k-title { font-size: 3.8rem; } }
+.k-sticker { font-weight: 600; font-size: .86rem; color: var(--k-gold-text); padding: .4rem .9rem; border-radius: 999px;
+    background: var(--k-navy); }
+@media (max-width: 640px) { .k-title { font-size: 2.9rem; } }
 </style>
 """
 
 
-# The big Karen Mode section on the home page: a full-width dark band, the one
-# dark ground on the page, placed after the hero (never right under it).
 def apply_style():
     st.markdown(STYLE, unsafe_allow_html=True)
 
@@ -724,7 +731,7 @@ def grid(items, per_row=3):
 
 
 def start_chat(text, karen=None):
-    """Open the assistant page with this message already sent (and Karen Mode on or off)."""
+    """Open the assistant page with this message already sent (and the Consumer Resolution Bot on or off)."""
     st.session_state["pending"] = text
     if karen is not None:
         st.session_state["karen"] = karen

@@ -128,6 +128,9 @@ pages = st.navigation(
     [
         st.Page("views/home.py", title="Home", icon=":material/home:", default=True),
         st.Page("views/assistant.py", title="Assistant", icon=":material/forum:", url_path="assistant"),
+        st.Page("views/resolution.py", title="Consumer Resolution", icon=":material/handshake:",
+                url_path="consumer-resolution"),
+        st.Page("views/community.py", title="Community", icon=":material/groups:", url_path="community"),
         st.Page("views/how_it_works.py", title="How it works", icon=":material/menu_book:",
                 url_path="how-it-works"),
     ] + ([  # only once accounts are switched on (see docs/ACCOUNTS_SETUP.md)

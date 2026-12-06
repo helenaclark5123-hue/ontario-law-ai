@@ -27,3 +27,4 @@ db/
 
 # The local test store for accounts (my computer only): saved conversations and files
 logs/accounts/
+logs/community.json

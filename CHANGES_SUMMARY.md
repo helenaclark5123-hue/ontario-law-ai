@@ -1077,3 +1077,30 @@ Until then the live site looks and works exactly as before.
   `chat.py` (the Quebec note), `views/home.py` (coverage section only),
   `views/how_it_works.py`, the new files in `data/`, `data/chunks.json` and
   `vectors/`.
+
+## 35. The Consumer Resolution Bot, and a Community page (Dec 6)
+
+- **Karen Mode is now the Consumer Resolution Bot**, and it's easy to find: a
+  big light-gold band on the home page ("Start a resolution", four example
+  questions, and the four steps: where you stand, what to ask for, what to
+  say, if that doesn't work), plus a "Consumer Resolution" link in the top bar.
+- **New colours:** the chat page in this mode inverts the site's look, light
+  gold (#E8CF7A) with navy text, buttons and accents, instead of black and pink.
+  Navy on the gold is about 11:1 contrast. Fixed while testing: the top-bar
+  links were navy on navy, bold text and links stayed light (the rules pointed
+  at a page part this Streamlit version doesn't have), captions were faded, and
+  the switch label was cut off.
+- **Community page** (`views/community.py`, `community.py`): people share an
+  experience anonymously, choosing an area of law, a province and how it turned
+  out. No name, account or email is kept, only the month and year are shown,
+  and before posting an AI removes names of people and businesses, addresses,
+  phone numbers and account numbers, and turns away spam or abuse. Stories can
+  be filtered by area of law and province, sorted by newest or most helpful,
+  marked helpful, or reported (three reports hide a story). Stories are kept in
+  Supabase (`community_posts` table, added to `supabase/schema.sql`); until it's
+  set up, they last only until the app restarts, and the page says so. Tested
+  on Dec 6 with a made-up story: the name, company, address and phone number
+  were all replaced before it was posted.
+- **Answers start at the top:** after a question is sent, the page now brings
+  that question up near the top of the screen so the answer is read from its
+  start (it stops if the person scrolls). Tested on Dec 6 with a long answer.

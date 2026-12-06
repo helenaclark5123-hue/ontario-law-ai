@@ -69,8 +69,8 @@ Some questions are about airlines, phone and internet providers, or stores. Then
 
 KAREN_PROMPT = """
 
-## Karen Mode is on
-The person turned on Karen Mode: help with a small, everyday dispute with a business, like a restaurant or delivery order that came wrong, a double charge, a store refusing a return, or a repair that went badly. The goal is to help them get it fixed calmly and firmly. Use exactly this structure, with these bold headings:
+## The Consumer Resolution Bot is on
+The person turned on the Consumer Resolution Bot: help with a small, everyday dispute with a business, like a restaurant or delivery order that came wrong, a double charge, a store refusing a return, or a repair that went badly. The goal is to help them get it fixed calmly and firmly. Use exactly this structure, with these bold headings:
 
 **Where you stand**: 2 to 4 sentences on what the provided law sections and the business's own policy (if one is provided) say about this, with citations. If no policy for this business was provided, say so in one sentence. If nothing in the sources gives a right to what they want, say plainly that it's a request, not a right.
 
@@ -86,7 +86,7 @@ Scripts must be polite, calm and firm, and stick to facts. They may mention a po
 
 Keep the whole reply short and easy to skim. The golden rule still applies to everything outside the scripts: never "you should". End with the disclaimer as usual.
 
-If the person describes something serious rather than a small dispute (an eviction, losing a job, discrimination, injury, danger, a court case), don't use this structure: answer normally, and say in one sentence that Karen Mode is for small disputes."""
+If the person describes something serious rather than a small dispute (an eviction, losing a job, discrimination, injury, danger, a court case), don't use this structure: answer normally, and say in one sentence that the Consumer Resolution Bot is for small disputes."""
 
 def province_prompt(province):
     """The answer instructions for one province. Ontario's are unchanged."""

@@ -69,7 +69,7 @@ KAREN_HELP = ("For small disputes with a business, like a wrong order, a double 
 
 
 def karen_toggle():
-    st.toggle("Karen Mode", key="karen", help=KAREN_HELP)
+    st.toggle("Consumer Resolution Bot", key="karen", help=KAREN_HELP)
 
 
 def section_title(law, number, info):
@@ -479,7 +479,7 @@ if karen_on:
     st.markdown(KAREN_STYLE, unsafe_allow_html=True)  # the whole page switches to the dark Karen Mode look
 if not messages and karen_on:
     st.markdown(
-        '<div class="k-head"><div class="k-title">Karen <span>Mode</span></div>'
+        '<div class="k-head"><div class="k-kicker">The Bridge</div><div class="k-title">Consumer <span>Resolution</span> Bot</div>'
         '<div class="k-sub">Get your money back. <span>Keep your dignity.</span></div>'
         '<div class="k-stickers"><span class="k-sticker">Where you stand</span>'
         '<span class="k-sticker">What to ask for</span><span class="k-sticker">What to say</span></div></div>',
@@ -494,7 +494,7 @@ elif not messages:
     with st.container(key="karen-row", horizontal=True, horizontal_alignment="center"):
         karen_toggle()
 else:
-    mode, where, action = st.columns([1.6, 2.4, 1.3], vertical_alignment="center")
+    mode, where, action = st.columns([2.1, 2.1, 1.3], vertical_alignment="center")
     with mode:
         karen_toggle()
     if st.session_state.get("province"):
@@ -540,8 +540,27 @@ SCROLL_HOLD = """<script>
       },
     });
   }
+  // When a new question is sent, bring it up near the top of the screen as the
+  // answer grows underneath, so the answer is read from its start. Stops as soon
+  // as the question is there, the person scrolls themselves, or after a minute.
+  let lastKey = null, want = 0;
+  const stop = () => { want = 0; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(e => window.addEventListener(e, stop, {passive: true, capture: true}));
+  function bringUp() {
+    const box = document.querySelector('[data-testid="stAppScrollToBottomContainer"]');
+    if (!box) return;
+    const asks = box.querySelectorAll('[data-testid="stChatMessage"]:has(.user-msg)');
+    const key = asks.length + ":" + (asks.length ? asks[asks.length - 1].textContent.slice(0, 200) : "");
+    if (key !== lastKey) { if (lastKey !== null && asks.length) want = Date.now(); lastKey = key; }
+    if (!want || Date.now() - want > 60000) return;
+    const limit = limitFor(box), most = box.scrollHeight - box.clientHeight;
+    const target = Math.min(limit, most), now = real.get.call(box);
+    if (target > now + 2) real.set.call(box, target);
+    if (now >= limit - 2) want = 0;
+  }
   patch();
   setInterval(patch, 500);
+  setInterval(bringUp, 250);
 })();
 </script>"""
 st.html(SCROLL_HOLD, unsafe_allow_javascript=True)
@@ -572,7 +591,7 @@ if not messages and not new and not st.session_state.get("waiting"):
 for i, message in enumerate(messages):
     with st.chat_message(message["role"], avatar=":material/gavel:" if message["role"] == "assistant" else ":material/person:"):
         if message.get("karen"):
-            st.markdown('<span class="mode-tag">Karen Mode</span>', unsafe_allow_html=True)
+            st.markdown('<span class="mode-tag">Consumer Resolution Bot</span>', unsafe_allow_html=True)
         if message.get("searched"):
             st.markdown(f'<div class="searched">Searched the laws for: {html.escape(message["searched"])}</div>',
                         unsafe_allow_html=True)
