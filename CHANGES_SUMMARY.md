@@ -976,3 +976,34 @@ stays short.
   numbers first; flagging saves the question, answer and comment; the lawyer
   summary isn't kept. The chat page shows a one-line note under the example
   questions and in its footer, and the site footer has a Privacy link.
+
+## 32. Accounts: sign in with Google, saved conversations and projects (Dec 6)
+
+Built, tested on my computer with a test account, and switched off until the
+Google and Supabase settings are added (steps in `docs/ACCOUNTS_SETUP.md`).
+Until then the live site looks and works exactly as before.
+
+- **Sign in with Google** (Streamlit's built-in login). Optional: guests chat
+  as before. The Bridge never sees a password.
+- **Saved automatically.** When signed in, every conversation is saved after
+  each answer (messages, answers, the laws used, the confidence result), and
+  the files people attach are kept too, in a private file bucket. A line under
+  the top row says "Saved to your conversations".
+- **Projects.** A picker on the chat page puts the conversation in a project
+  (like "My apartment"). The new **My conversations** page lists projects and
+  conversations, and lets people open, move, rename and delete them, or
+  delete everything.
+- **Reopened conversations** come back with their province, Karen Mode
+  setting, and links to the original files (links expire after an hour).
+- **Data:** Supabase (Postgres plus storage), Canada region. Tables in
+  `supabase/schema.sql`, with row-level security on and no policies, so only
+  the server's secret key can read them; every query is filtered by the
+  person's Google ID.
+- **Privacy text** updates itself: once sign-in is on, the privacy section,
+  chat note and footer say conversations are saved only for people who sign in.
+- **Testing on my computer:** `BRIDGE_DEV_LOGIN=1` (the `law-app-test-signin`
+  launch entry) gives a local test account saved in `logs/accounts/`, which is
+  never uploaded. It can't switch on when Google sign-in is set up.
+- New: `accounts.py`, `views/account.py`, `supabase/schema.sql`,
+  `docs/ACCOUNTS_SETUP.md`. Added Authlib (needed by Streamlit's login) and
+  requests to requirements.txt.

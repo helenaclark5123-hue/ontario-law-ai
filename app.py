@@ -62,6 +62,7 @@ def reload_changed_files():
 reload_changed_files()
 
 from search import build, get_collection  # noqa: E402
+from accounts import available as accounts_available, signed_in  # noqa: E402
 from ui import apply_style  # noqa: E402
 
 st.set_page_config(page_title="The Bridge: Your rights, in plain words", page_icon=":material/balance:",
@@ -129,7 +130,10 @@ pages = st.navigation(
         st.Page("views/assistant.py", title="Assistant", icon=":material/forum:", url_path="assistant"),
         st.Page("views/how_it_works.py", title="How it works", icon=":material/menu_book:",
                 url_path="how-it-works"),
-    ],
+    ] + ([  # only once accounts are switched on (see docs/ACCOUNTS_SETUP.md)
+        st.Page("views/account.py", title="My conversations" if signed_in() else "Sign in",
+                icon=":material/folder_open:" if signed_in() else ":material/login:", url_path="account"),
+    ] if accounts_available() else []),
     position="top",
 )
 # The "Ask a question" button on the right of the top bar (not needed on the chat page itself).

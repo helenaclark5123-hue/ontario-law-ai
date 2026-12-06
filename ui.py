@@ -419,6 +419,10 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
 .thinking .step { background: linear-gradient(90deg, var(--muted) 0%, var(--text) 50%, var(--muted) 100%);
                   background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
                   color: transparent; animation: shine 2s linear infinite; }
+.save-row { font-size: .85rem; color: var(--muted); margin: -.2rem 0 .4rem; }
+.save-row a, .kept-files a { color: var(--red); }
+.kept-files { font-size: .8rem; color: var(--muted); text-align: right; margin-top: .3rem; }
+.st-key-save-row [data-testid="stCaptionContainer"] a { color: var(--red); }
 .privacy-note { text-align: center; font-size: .82rem; color: var(--muted); margin-top: .6rem; }
 .privacy-note a { color: var(--red); }
 .thinking.small { font-size: .82rem; padding: .35rem .7rem; margin: 0; }
@@ -729,11 +733,13 @@ def start_chat(text, karen=None):
 
 def footer(compact=False):
     if compact:  # the chat page: one short line, sources behind a click
+        from accounts import available
+        saved = "Saved only if you sign in" if available() else "Your files are read, not stored"
         st.markdown(
-            """
+            f"""
             <div class="footer compact"><b>Legal information, not legal advice.</b>
               Talk to a lawyer, paralegal or legal clinic about your situation.
-              Your files are read, not stored (<a href="how-it-works#privacy" target="_self">privacy</a>).
+              {saved} (<a href="how-it-works#privacy" target="_self">privacy</a>).
               <details><summary>Sources</summary>Provincial and territorial law from the A2AJ Canadian Legal Data project (unofficial
               copy; check <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules
               from Justice Laws, and dated copies of company policy pages. Answers are written by Claude, an AI.

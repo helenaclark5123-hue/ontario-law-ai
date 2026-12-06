@@ -10,3 +10,5 @@ pyarrow==26.0.0
 python-dotenv==1.2.4
 streamlit==1.66.1
 fpdf2==2.9.0
+Authlib==1.9.11  # Google sign-in (st.login)
+requests==2.34.2  # saving conversations to Supabase

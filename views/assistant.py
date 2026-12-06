@@ -7,7 +7,10 @@ from datetime import datetime
 from pathlib import Path
 
 import anthropic
+import requests
 import streamlit as st
+
+import accounts
 
 from answer import NOT_FOUND, MissingKeyError
 from chat import prepare_turn, stream_reply
@@ -221,6 +224,7 @@ def how_sure(i, message, question):
         st.session_state["checks"].pop(i)
         try:
             message["confidence"] = job.result()
+            autosave()
         except anthropic.AnthropicError as e:
             log_error("how sure", e)  # fall back to the button below
     if "confidence" in message:
@@ -242,6 +246,21 @@ def how_sure(i, message, question):
                 st.error(TROUBLE)
                 return
         st.rerun()
+
+
+def stored_files(files):
+    """Links to the original files kept with a saved conversation (links last an hour)."""
+    user, links = accounts.current_user()["id"], []
+    for f in files:
+        try:
+            url = accounts.store().file_link(user, f["path"])
+        except (requests.RequestException, OSError, ValueError) as e:
+            log_error("file link", e)
+            url = None
+        if url:
+            links.append(f'<a href="{html.escape(url)}" target="_blank">{html.escape(f["name"])}</a>')
+    if links:
+        st.markdown('<div class="kept-files">Your files: ' + " · ".join(links) + "</div>", unsafe_allow_html=True)
 
 
 def all_documents():
@@ -385,7 +404,53 @@ def suggest(text):
     st.session_state["pending"] = text
 
 
+def autosave(files=()):
+    """Save the conversation for signed-in people. A failed save never breaks the chat."""
+    try:
+        if accounts.save_current(files):
+            st.session_state["save_failed"] = False
+    except (requests.RequestException, OSError, ValueError) as e:
+        log_error("save", e)
+        st.session_state["save_failed"] = True
+
+
+def move_to_project():
+    choice = st.session_state.get("project-pick")
+    st.session_state["project_id"] = None if choice == "none" else choice
+    if st.session_state.get("conversation_id"):
+        autosave()
+
+
+def account_row():
+    """Under the top row: where this conversation is saved, or an offer to sign in."""
+    if not accounts.available():
+        return
+    if not accounts.can_save():
+        st.markdown('<div class="save-row">Want to keep this conversation? '
+                    '<a href="account" target="_self">Sign in with Google</a> to save it and group it into projects.'
+                    '</div>', unsafe_allow_html=True)
+        return
+    try:
+        projects = accounts.store().projects(accounts.current_user()["id"])
+    except (requests.RequestException, OSError, ValueError) as e:
+        log_error("projects", e)
+        projects = []
+    names = {"none": "No project", **{p["id"]: p["name"] for p in projects}}
+    current = st.session_state.get("project_id") or "none"
+    if current not in names:
+        current = "none"
+    with st.container(horizontal=True, vertical_alignment="center", key="save-row"):
+        if st.session_state.get("save_failed"):
+            st.caption(":material/cloud_off: Couldn't save just now. It will try again with your next message.")
+        else:
+            st.markdown('<div class="save-row">Saved to <a href="account" target="_self">your conversations</a>'
+                        '</div>', unsafe_allow_html=True)
+        st.selectbox("Project", list(names), index=list(names).index(current), format_func=names.get,
+                     key="project-pick", on_change=move_to_project, label_visibility="collapsed", width=220)
+
+
 def new_conversation():
+    st.session_state.pop("conversation_id", None)
     st.session_state["messages"] = []
     st.session_state["province"] = None
     st.session_state.pop("waiting", None)
@@ -437,6 +502,7 @@ else:
             st.caption(f"Answers use: **{dict(PROVINCE_CHOICES)[st.session_state['province']]}**")
             st.button("Change", type="tertiary", on_click=change_province, key="province-change")
     action.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True)
+    account_row()
 
 # ---- Conversation -----------------------------------------------------------
 # The chat box is always pinned to the bottom, so reading it here changes nothing
@@ -456,7 +522,8 @@ if not messages and not new and not st.session_state.get("waiting"):
         with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
             for i, text in enumerate(KAREN_SUGGESTIONS if karen_on else SUGGESTIONS):
                 st.button(text, key=f"suggest-{i}", on_click=suggest, args=(text,))
-        st.markdown('<div class="privacy-note">Your messages and files are read to answer you, not stored. '
+        saved = "and saved only if you sign in" if accounts.available() else "not stored"
+        st.markdown(f'<div class="privacy-note">Your messages and files are read to answer you, {saved}. '
                     'Cover your SIN and bank numbers before attaching a letter. '
                     '<a href="how-it-works#privacy" target="_self">Your privacy</a></div>', unsafe_allow_html=True)
 
@@ -480,6 +547,8 @@ for i, message in enumerate(messages):
         if message["role"] == "user":
             if message.get("files"):
                 file_chips(message["files"])
+            if message.get("stored_files") and accounts.can_save():
+                stored_files(message["stored_files"])
             st.markdown('<span class="user-msg"></span>', unsafe_allow_html=True)  # tints the bubble
         if message["role"] == "assistant":
             if not message.get("error") and asks_first(message):
@@ -548,6 +617,7 @@ if new:
     user = {"role": "user", "content": new, "files": reply.get("documents", [])}
     reply.setdefault("question", new)
     messages += [user, reply]
+    autosave(files)
     start_check(len(messages) - 1, reply)
     st.rerun()
 

@@ -24,3 +24,6 @@ logs/flags.jsonl
 # The search database is rebuilt from data/chunks.json and vectors/ when the app
 # starts (see vectors.py), so it is not uploaded (it is over GitHub's file size limit).
 db/
+
+# The local test store for accounts (my computer only): saved conversations and files
+logs/accounts/

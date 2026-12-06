@@ -77,6 +77,18 @@ echo "ANTHROPIC_API_KEY=your-key-here" > .env
 .venv/bin/streamlit run app.py --server.address localhost
 ```
 
+## Accounts (optional)
+
+People can sign in with Google to save their conversations, reopen them, keep
+the files they attached, and group conversations into projects. Signing in is
+optional: guests use the assistant exactly as before. Saved data lives in
+Supabase (Canada region). It's switched off until the Google and Supabase
+settings are added to Streamlit Secrets; the steps are in
+`docs/ACCOUNTS_SETUP.md`, and the database tables are in `supabase/schema.sql`.
+To try it on your computer without Google, run the app with
+`BRIDGE_DEV_LOGIN=1`, which signs in to a local test account saved in
+`logs/accounts/` (never uploaded).
+
 ## Limitations
 
 - Ontario (27 Acts and 23 regulations), plus every other province, Yukon and the Northwest Territories for renting, work, buying things and

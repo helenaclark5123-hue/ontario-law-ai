@@ -4,8 +4,34 @@
     {
       "name": "law-app",
       "runtimeExecutable": ".venv/bin/streamlit",
-      "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8501", "--server.address", "localhost"],
+      "runtimeArgs": [
+        "run",
+        "app.py",
+        "--server.headless",
+        "true",
+        "--server.port",
+        "8501",
+        "--server.address",
+        "localhost"
+      ],
       "port": 8501
+    },
+    {
+      "name": "law-app-test-signin",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "BRIDGE_DEV_LOGIN=1",
+        ".venv/bin/streamlit",
+        "run",
+        "app.py",
+        "--server.headless",
+        "true",
+        "--server.port",
+        "8502",
+        "--server.address",
+        "localhost"
+      ],
+      "port": 8502
     }
   ]
 }

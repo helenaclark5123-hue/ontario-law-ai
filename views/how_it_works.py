@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 
 from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, SHORT, load_saved_laws
+from accounts import available as accounts_available
 from help import FREE_HELP_BY_PROVINCE
 from policies import NOT_INCLUDED, load_policies
 from results_summary import latest_result
@@ -144,18 +145,25 @@ with st.expander("Learn more"):
 st.markdown('<div id="privacy"></div>', unsafe_allow_html=True)
 section("Your privacy", "What happens to what you type and the files you attach.")
 st.markdown(
-    "- **No account, no saved conversations.** Your messages and files are kept only in your open browser tab. "
-    "Close the tab or start a new conversation and they're gone. The Bridge never writes your files to disk.\n"
-    "- **What's sent to an AI.** To answer you, your messages, your files and the matching law sections are sent "
+    "- **Without an account, nothing is saved.** Your messages and files are kept only in your open browser tab. "
+    "Close the tab or start a new conversation and they're gone.\n"
+    + (
+        "- **If you sign in, your conversations are saved for you.** Signing in with Google is optional. When you're "
+        "signed in, your messages, the answers and the files you attach are saved in a private database in Canada "
+        "(Supabase), so you can reopen them and group them into projects. Only you can see them, and you can delete "
+        "one conversation, a project or everything on the [My conversations](account) page. Google only tells The "
+        "Bridge who you are; The Bridge never sees your password.\n"
+    if accounts_available() else "")
+    + "- **What's sent to an AI.** To answer you, your messages, your files and the matching law sections are sent "
     "to Claude, an AI made by Anthropic. Each file is read once, and only the notes on it are used after that. "
     "How Anthropic handles that data is set out in its "
     "[privacy policy](https://www.anthropic.com/legal/privacy).\n"
     "- **Cover private numbers first.** Before you attach a letter or photo, cover things The Bridge doesn't need, "
     "like your SIN, bank or card numbers, or health card number.\n"
     "- **Flagging an answer saves it.** If you press *Flag this answer*, your question, the answer and your comment "
-    "are saved so the answer can be checked. Nothing else you type is saved.\n"
+    "are saved so the answer can be checked.\n"
     "- **The lawyer summary is yours.** *Make my summary* builds the PDF from this conversation for you to "
-    "download. The Bridge doesn't keep a copy."
+    "download. The Bridge doesn't keep a copy of the PDF."
 )
 
 # ---- 6. Free legal help -----------------------------------------------------------------
@@ -239,7 +247,7 @@ with st.expander("Limitations"):
 - **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
 - **Every province, Yukon and the N.W.T.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; everywhere else, only renting, work, buying things and human rights. For Quebec, renting uses only the Civil Code's articles on leases, and the French version of Quebec laws prevails if it differs from the English. Nunavut, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
 - **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
-- **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
+- **Your files are read by an AI.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read. It's kept only while your browser tab is open, unless you're signed in (see Your privacy). Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
 - **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
 - **Search can miss a section**, especially when a problem is described in everyday words. Check the original text, and when it matters, ask a lawyer, paralegal or community legal clinic.
 """
