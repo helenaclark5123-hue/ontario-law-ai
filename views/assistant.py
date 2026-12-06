@@ -36,8 +36,9 @@ st.markdown(
 )
 
 PARENT = {r["name"]: r["parent"] for r in REGULATIONS + PROVINCE_REGULATIONS}  # regulation -> its Act
-# Where people can say they live. "OTHER" means a province or territory The Bridge doesn't cover yet.
-PROVINCE_CHOICES = [("ON", "Ontario"), ("BC", "British Columbia"), ("AB", "Alberta"), ("OTHER", "Somewhere else")]
+# Where people can say they live. "OTHER" means a province or territory The Bridge doesn't cover
+# yet (Quebec and the territories).
+PROVINCE_CHOICES = [*PROVINCES.items(), ("OTHER", "Somewhere else")]
 
 # Topic groups for the welcome message, e.g. "housing", "work", "money".
 TOPICS = [group.lower() for group in GROUPS]

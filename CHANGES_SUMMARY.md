@@ -719,3 +719,50 @@ attachments, the lawyer PDF and flags work as before.
   mechanic estimate, graded made up because the answer added an exception
   ("the 10% limit doesn't apply if you agreed beforehand") that none of its
   sections support. The site shows these numbers, read from the results file.
+
+## 22. The search database is rebuilt instead of uploaded (Dec 6)
+
+- **Why:** the search database (`db/`) had grown to 93 MB, and GitHub warns
+  about files that large. Every new province would have made it bigger.
+- **What changed:** the search numbers for each chunk are saved compactly in
+  `vectors/` (`vectors.py`): one small file per province plus one for the
+  policy library, 16-bit numbers, with a fingerprint of each chunk's text so
+  only new or changed chunks are worked out again. `db/` is no longer in git;
+  the app rebuilds it from `vectors/` when it starts (about 25 seconds the first
+  time). Checked: the rebuilt database gives the same search results as the old one.
+
+## 23. Six more provinces (Dec 6)
+
+- **New:** Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and
+  Labrador and Prince Edward Island, for the same four topics as B.C. and
+  Alberta: renting, work, buying things and human rights. 24 Acts and 16
+  regulations (minimum wage, tenancy and employment rules) from the A2AJ dataset.
+  The Bridge now covers every province except Quebec; Quebec and the three
+  territories are "Somewhere else".
+- **New Brunswick note:** its 2024 Consumer Protection Act only comes into force
+  when the government proclaims it, which couldn't be confirmed, so the
+  Consumer Product Warranty and Liability Act is used for buying things.
+- **Chat:** the province question lists all nine provinces plus "Somewhere else".
+- **Help links** (`help.py`, checked Dec 6): each province's tenancy office,
+  employment standards complaints, consumer complaints, human rights
+  commission, legal aid and public legal information service. The P.E.I.
+  government and P.E.I. Human Rights Commission sites block automated checks,
+  so those four links were confirmed through search results instead. No phone
+  numbers were added for these provinces; the linked pages list them.
+- **Site wording:** "Nine provinces" on the home page, a free-help tab per
+  province, a "Laws covered in the other provinces" section and updated
+  limitations.
+- **Tests:** 6 new questions, one per new province, with answers read from
+  the law text (56 questions in all).
+- **Full test, Dec 6, 2026** (`results/eval_2026-12-06_114642_nine-provinces`,
+  56 questions through the website pipeline): **52/56 correct, 1 graded as
+  made up, 5/5 out-of-scope questions declined. All 12 questions outside
+  Ontario were correct (one per new province, three each for B.C. and
+  Alberta).** All four misses are Ontario questions, and Ontario's
+  instructions didn't change, so these come from answers varying between
+  runs: the mould complaint (RTA s. 83(3)(b) not found by search, as on Dec 4),
+  the mechanic estimate (gave the 10% cap but not the remedy), the gym
+  membership (didn't see that "fitness" is a personal development service),
+  and overtime, graded made up because it said an averaging agreement must be
+  "in writing", which the sections it had don't say. The site shows these numbers,
+  read from the results file.

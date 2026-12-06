@@ -91,6 +91,12 @@ LAW_NAMES = {
     "ABESC": "Alberta Employment Standards Code",
     "ABCPA": "Alberta Consumer Protection Act",
     "ABHRA": "Alberta Human Rights Act",
+    "SKHRC": "Sask. Saskatchewan Human Rights Code, 2018",
+    "MBESC": "Manitoba Employment Standards Code",
+    "NSRTA": "N.S. Residential Tenancies Act",
+    "NBRTA": "N.B. Residential Tenancies Act",
+    "NLRTA": "N.L. Residential Tenancies Act, 2018",
+    "PEESA": "P.E.I. Employment Standards Act",
     "REG17": "O. Reg. 17/05",
 }
 # Sources in the policy library (policies.py), for answer keys like "APPR 19" or "BESTBUY".

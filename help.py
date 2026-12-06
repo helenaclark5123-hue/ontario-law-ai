@@ -204,3 +204,114 @@ ESCALATION_BY_PROVINCE = {
     "AB": {key: (sentence, [_AB_AID, _AB_LSA]) for key, (sentence, _) in ESCALATION.items()},
 }
 ESCALATION_BY_PROVINCE["OTHER"] = ESCALATION_BY_PROVINCE["ON"]  # replaced in the app by a general note
+
+
+# ---- Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, P.E.I. ----
+# Links checked on the official sites, Dec 6, 2026. (The P.E.I. government and P.E.I. Human
+# Rights Commission pages block automated checks, so those were confirmed through search results.)
+# No phone numbers here: link to the official pages, which list the current numbers.
+def _link(name, what, url):
+    return (name, what, url)
+
+
+SK_ORT = _link("Office of Residential Tenancies (Sask.)", "Resolves disputes between landlords and tenants.",
+               "https://www.saskatchewan.ca/government/government-structure/boards-commissions-and-agencies/office-of-residential-tenancies")
+SK_ES = _link("Employment standards complaint (Sask.)", "Workers can file a complaint about employment standards.",
+              "https://www.saskatchewan.ca/business/employment-standards/complaints-investigations-enforcement-and-fines/file-an-employment-standards-complaint")
+SK_FCAA = _link("Consumer complaint (Sask. FCAA)", "People can file a complaint about a business.",
+                "https://fcaa.gov.sk.ca/consumers-investors-pension-plan-members/consumers/purchasing-goods-and-services/complaints")
+SK_HRC = _link("Saskatchewan Human Rights Commission", "Takes complaints under the Saskatchewan Human Rights Code.",
+               "https://saskhrc.ca/")
+MB_RTB = _link("Residential Tenancies Branch (Manitoba)", "Information and dispute resolution for landlords and tenants.",
+               "https://www.gov.mb.ca/cca/rtb/")
+MB_ES = _link("Employment standards claim (Manitoba)", "Workers can file a claim about employment standards.",
+              "https://www.gov.mb.ca/labour/standards/claims.html")
+MB_CPO = _link("Consumer Protection Office (Manitoba)", "People can file a complaint about a business.",
+               "https://www.gov.mb.ca/cp/cpo/complaint.html")
+MB_HRC = _link("Manitoba Human Rights Commission", "Takes complaints under the Manitoba Human Rights Code.",
+               "https://www.manitobahumanrights.ca/")
+NS_RT = _link("Residential Tenancies Program (N.S.)", "Information and dispute resolution for landlords and tenants.",
+              "https://novascotia.ca/residential-tenancies-tenants-and-landlords/")
+NS_LS = _link("Labour standards complaint (N.S.)", "Workers can file a complaint under the Labour Standards Code.",
+              "https://novascotia.ca/lae/employmentrights/process.asp")
+NS_CONSUMER = _link("Complaint about a business (N.S.)", "People can make a complaint about a business.",
+                    "https://www.novascotia.ca/make-complaint-about-business")
+NS_HRC = _link("Nova Scotia Human Rights Commission", "Takes complaints under the Nova Scotia Human Rights Act.",
+               "https://humanrights.novascotia.ca/")
+NB_RENT = _link("Renting in New Brunswick", "Government information for renters and landlords, and the forms.",
+                "https://www.gnb.ca/en/topic/family-home-community/renting.html")
+NB_ES = _link("Employment standards (N.B.)", "Information on employment standards and how to file a complaint.",
+              "https://www.gnb.ca/en/topic/jobs-workplaces/labour-market-workforce/employment-standards.html")
+NB_FCNB = _link("Financial and Consumer Services Commission (N.B.)", "People can submit a consumer complaint.",
+                "https://fcnb.ca/en/online-services/submit-a-complaint")
+NB_HRC = _link("New Brunswick Human Rights Commission", "Takes complaints under the New Brunswick Human Rights Act.",
+               "https://www2.gnb.ca/content/gnb/en/departments/nbhrc.html")
+NL_RT = _link("Residential Tenancies (N.L.)", "Information and dispute resolution for landlords and tenants.",
+              "https://www.gov.nl.ca/dgsnl/landlord/")
+NL_LS = _link("Labour standards (N.L.)", "Information on labour standards and how to file a complaint.",
+              "https://www.gov.nl.ca/gs/labour/nonunion/")
+NL_CONSUMER = _link("Consumer affairs (N.L.)", "Information and complaints about businesses.",
+                    "https://www.gov.nl.ca/dgsnl/consumer/")
+NL_HRC = _link("Human Rights Commission (N.L.)", "Takes complaints under the Newfoundland and Labrador Human Rights Act.",
+               "https://thinkhumanrights.ca/")
+PE_IRAC = _link("Rental Office (P.E.I.)", "Information and dispute resolution for landlords and tenants.",
+                "https://peirentaloffice.ca/")
+PE_ES = _link("Employment standards complaint (P.E.I.)", "Workers can file a formal complaint under the Employment Standards Act.",
+              "https://www.princeedwardisland.ca/en/service/file-a-formal-complaint-under-the-pei-employment-standards-act-non-union-or-the-pei")
+PE_CONSUMER = _link("Consumer complaints (P.E.I.)", "Financial and Consumer Services takes complaints about businesses.",
+                    "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/complaints-financial-and-consumer-services")
+PE_HRC = _link("P.E.I. Human Rights Commission", "Takes complaints under the P.E.I. Human Rights Act.",
+               "https://www.peihumanrights.ca/complaint-process")
+
+NEXT_STEPS.update({
+    "Sask. Residential Tenancies Act, 2006": [SK_ORT],
+    "Sask. Saskatchewan Employment Act": [SK_ES],
+    "Sask. Consumer Protection and Business Practices Act": [SK_FCAA],
+    "Sask. Saskatchewan Human Rights Code, 2018": [SK_HRC],
+    "Manitoba Residential Tenancies Act": [MB_RTB],
+    "Manitoba Employment Standards Code": [MB_ES],
+    "Manitoba Consumer Protection Act": [MB_CPO],
+    "Manitoba Human Rights Code": [MB_HRC],
+    "N.S. Residential Tenancies Act": [NS_RT],
+    "N.S. Labour Standards Code": [NS_LS],
+    "N.S. Consumer Protection Act": [NS_CONSUMER],
+    "N.S. Human Rights Act": [NS_HRC],
+    "N.B. Residential Tenancies Act": [NB_RENT],
+    "N.B. Employment Standards Act": [NB_ES],
+    "N.B. Consumer Product Warranty and Liability Act": [NB_FCNB],
+    "N.B. Human Rights Act": [NB_HRC],
+    "N.L. Residential Tenancies Act, 2018": [NL_RT],
+    "N.L. Labour Standards Act": [NL_LS],
+    "N.L. Consumer Protection and Business Practices Act": [NL_CONSUMER],
+    "N.L. Human Rights Act, 2010": [NL_HRC],
+    "P.E.I. Residential Tenancy Act": [PE_IRAC],
+    "P.E.I. Employment Standards Act": [PE_ES],
+    "P.E.I. Consumer Protection Act": [PE_CONSUMER],
+    "P.E.I. Human Rights Act": [PE_HRC],
+})
+
+for _code, _consumer in (("SK", SK_FCAA), ("MB", MB_CPO), ("NS", NS_CONSUMER), ("NB", NB_FCNB),
+                         ("NL", NL_CONSUMER), ("PE", PE_CONSUMER)):
+    POLICY_NEXT_STEPS_BY_PROVINCE[_code] = {**POLICY_NEXT_STEPS, "Stores and returns": [_consumer],
+                                            "Food and delivery": [_consumer]}
+
+# (name, what it does, link, phone). Phone left blank: the linked pages list current numbers.
+_FREE = {
+    "SK": [("Legal Aid Saskatchewan", "Legal help for people who qualify.", "https://legalaid.sk.ca/"),
+           ("PLEA Saskatchewan", "Plain-language legal information for people in Saskatchewan.", "https://plea.org/")],
+    "MB": [("Legal Aid Manitoba", "Legal help for people who qualify.", "https://www.legalaid.mb.ca/"),
+           ("Community Legal Education Association", "Free legal information for Manitobans.", "https://www.communitylegal.mb.ca/")],
+    "NS": [("Nova Scotia Legal Aid", "Legal help for people who qualify.", "https://www.nslegalaid.ca/"),
+           ("Legal Information Society of Nova Scotia", "Free legal information and referrals.", "https://www.legalinfo.org/")],
+    "NB": [("New Brunswick Legal Aid", "Legal help for people who qualify.", "https://www.legalaid-aidejuridique-nb.ca/home/"),
+           ("Public Legal Education and Information Service of N.B.", "Free plain-language legal information.", "https://legalinfonb.ca")],
+    "NL": [("Legal Aid Newfoundland and Labrador", "Legal help for people who qualify.", "https://www.legalaid.nl.ca/"),
+           ("Public Legal Information Association of N.L.", "Free legal information and referrals.", "https://publiclegalinfo.com/")],
+    "PE": [("Legal Aid (P.E.I.)", "Family, civil and criminal legal aid for people who qualify.",
+            "https://www.princeedwardisland.ca/en/information/justice-and-public-safety/legal-aid"),
+           ("Community Legal Information (P.E.I.)", "Free legal information and referrals.", "https://legalinfopei.ca/")],
+}
+for _code, _items in _FREE.items():
+    FREE_HELP_BY_PROVINCE[_code] = [(name, what, url, "") for name, what, url in _items]
+    _links = [(name, url) for name, _, url in _items]
+    ESCALATION_BY_PROVINCE[_code] = {key: (sentence, _links) for key, (sentence, _) in ESCALATION.items()}

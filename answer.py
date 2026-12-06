@@ -73,9 +73,9 @@ def format_sections(chunks):
 def rewrite_prompt(province="ON"):
     """The rewrite instructions for one province. Ontario's are unchanged; for
     another province the first paragraph names that province's laws instead."""
-    if province not in ("BC", "AB"):
-        return REWRITE_PROMPT
     from get_laws import PROVINCES, laws_in
+    if province == "ON" or province not in PROVINCES:
+        return REWRITE_PROMPT
     names = laws_in(province)
     first = (f"You turn everyday questions about {PROVINCES[province]} law into search queries for a database of "
              f"{PROVINCES[province]} statutes and the main regulations made under them: {', '.join(names[:-1])}, "

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, load_saved_laws
+from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, SHORT, load_saved_laws
 from help import FREE_HELP_BY_PROVINCE
 from policies import NOT_INCLUDED, load_policies
 from results_summary import latest_result
@@ -142,9 +142,9 @@ with st.expander("Learn more"):
 
 # ---- 6. Free legal help -----------------------------------------------------------------
 st.markdown('<div id="free-legal-help"></div>', unsafe_allow_html=True)
-section("Free legal help", "Every link checked on the organization's own website (November 2026). "
+section("Free legal help", "Every link checked on the organization's own website (November and December 2026). "
         "In immediate danger, call 911.")
-for tab, code in zip(st.tabs(["Ontario", "British Columbia", "Alberta"]), ["ON", "BC", "AB"]):
+for tab, code in zip(st.tabs([SHORT[c] for c in PROVINCES]), PROVINCES):
     with tab:
         cards = "".join(
             f'<div><a href="{url}" target="_blank"><b>{html.escape(name)}</b></a><span>{html.escape(what)}</span>'
@@ -157,11 +157,11 @@ for tab, code in zip(st.tabs(["Ontario", "British Columbia", "Alberta"]), ["ON",
 section("The details")
 counts = section_counts()
 saved = {law["name"]: law for law in load_saved_laws()}
-with st.expander(f"B.C. and Alberta laws covered ({len(PROVINCE_LAWS)} Acts and {len(PROVINCE_REGULATIONS)} regulations)"):
-    st.markdown("For people in British Columbia and Alberta, The Bridge covers the four topics people ask about most: "
+with st.expander(f"Laws covered in the other provinces ({len(PROVINCE_LAWS)} Acts and {len(PROVINCE_REGULATIONS)} regulations)"):
+    st.markdown("Outside Ontario, The Bridge covers the four topics people ask about most: "
                 "renting, work, buying things and human rights. It asks which province you live in at the start of "
                 "each conversation and only uses that province's laws.")
-    for code in ("BC", "AB"):
+    for code in [c for c in PROVINCES if c != "ON"]:
         st.markdown(f"**{PROVINCES[code]}**")
         for item in [x for x in PROVINCE_LAWS if x["province"] == code]:
             law = saved.get(item["name"], {})
@@ -219,7 +219,7 @@ with st.expander("Limitations"):
         f"""
 - **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
 - **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
-- **Three provinces so far.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; for British Columbia and Alberta, only renting, work, buying things and human rights. Other provinces and territories, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
+- **Nine provinces so far.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; for the other eight provinces, only renting, work, buying things and human rights. Quebec, the three territories, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
 - **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
 - **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
 - **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.

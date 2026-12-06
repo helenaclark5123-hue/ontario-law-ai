@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 
 from answer import MODEL, NOT_FOUND, DISCLAIMER, SYSTEM_PROMPT, MissingKeyError, format_sections, rewrite_question
 from evidence import format_documents, read_files
-from get_laws import PROVINCES
+from get_laws import PROVINCES, laws_in
 from policies import format_policies, retrieve_policies
 from rerank import rerank_retrieve
 
@@ -85,11 +85,11 @@ def province_prompt(province):
         return CHAT_PROMPT.replace("people in Ontario", f"people in {name}") + f"""
 
 ## Province
-The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({"B.C. Residential Tenancy Act" if province == "BC" else "Alberta Residential Tenancies Act"}, s. 1)."""
+The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({laws_in(province)[0]}, s. 1)."""
     return CHAT_PROMPT.replace("people in Ontario", "people in Canada") + f"""
 
 ## Province
-The person lives outside Ontario, British Columbia and Alberta. The Bridge has no provincial law for where they live yet, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers Ontario, British Columbia and Alberta for now and that a local legal clinic can help."""
+The person lives in Quebec or one of the territories. The Bridge has no provincial law for where they live yet, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers every province except Quebec for now, and not the territories, and that a local legal clinic can help."""
 
 
 STANDALONE_PROMPT = """You help a legal search system understand a conversation about Ontario law.

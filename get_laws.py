@@ -93,8 +93,10 @@ for regulation in REGULATIONS:
     regulation["name"] = short_name(regulation["citation"])
 
 # ---- Other provinces (core laws: renting, work, buying things, human rights) ----
-PROVINCES = {"ON": "Ontario", "BC": "British Columbia", "AB": "Alberta"}
-SHORT = {"ON": "Ontario", "BC": "B.C.", "AB": "Alberta"}
+PROVINCES = {"ON": "Ontario", "BC": "British Columbia", "AB": "Alberta", "SK": "Saskatchewan", "MB": "Manitoba",
+             "NS": "Nova Scotia", "NB": "New Brunswick", "NL": "Newfoundland and Labrador", "PE": "Prince Edward Island"}
+SHORT = {"ON": "Ontario", "BC": "B.C.", "AB": "Alberta", "SK": "Sask.", "MB": "Manitoba", "NS": "N.S.", "NB": "N.B.",
+         "NL": "N.L.", "PE": "P.E.I."}
 
 # "dataset" is the exact name in the A2AJ dataset; "name" is how answers cite it.
 # Names start with the province so they never clash with Ontario's (both have a
@@ -109,6 +111,40 @@ PROVINCE_LAWS = [
     {"province": "AB", "dataset": "Employment Standards Code", "name": "Alberta Employment Standards Code", "topic": "Work"},
     {"province": "AB", "dataset": "Consumer Protection Act", "name": "Alberta Consumer Protection Act", "topic": "Buying things"},
     {"province": "AB", "dataset": "Alberta Human Rights Act", "name": "Alberta Human Rights Act", "topic": "Human rights"},
+    # Saskatchewan
+    {"province": "SK", "citation": "SS 2006, c R-22.0001", "name": "Sask. Residential Tenancies Act, 2006", "topic": "Renting"},
+    {"province": "SK", "citation": "SS 2013, c S-15.1", "name": "Sask. Saskatchewan Employment Act", "topic": "Work"},
+    {"province": "SK", "citation": "SS 2013, c C-30.2", "name": "Sask. Consumer Protection and Business Practices Act",
+     "topic": "Buying things"},
+    {"province": "SK", "citation": "SS 2018, c S-24.2", "name": "Sask. Saskatchewan Human Rights Code, 2018", "topic": "Human rights"},
+    # Manitoba
+    {"province": "MB", "citation": "CCSM c R119", "name": "Manitoba Residential Tenancies Act", "topic": "Renting"},
+    {"province": "MB", "citation": "CCSM c E110", "name": "Manitoba Employment Standards Code", "topic": "Work"},
+    {"province": "MB", "citation": "CCSM c C200", "name": "Manitoba Consumer Protection Act", "topic": "Buying things"},
+    {"province": "MB", "citation": "CCSM c H175", "name": "Manitoba Human Rights Code", "topic": "Human rights"},
+    # Nova Scotia
+    {"province": "NS", "citation": "RSNS 1989, c 401", "name": "N.S. Residential Tenancies Act", "topic": "Renting"},
+    {"province": "NS", "citation": "RSNS 1989, c 246", "name": "N.S. Labour Standards Code", "topic": "Work"},
+    {"province": "NS", "citation": "RSNS 1989, c 92", "name": "N.S. Consumer Protection Act", "topic": "Buying things"},
+    {"province": "NS", "citation": "RSNS 1989, c 214", "name": "N.S. Human Rights Act", "topic": "Human rights"},
+    # New Brunswick (its 2024 Consumer Protection Act comes into force by proclamation, which we can't
+    # confirm from the data, so the long-standing Consumer Product Warranty and Liability Act is used)
+    {"province": "NB", "citation": "SNB 1975, c R-10.2", "name": "N.B. Residential Tenancies Act", "topic": "Renting"},
+    {"province": "NB", "citation": "SNB 1982, c E-7.2", "name": "N.B. Employment Standards Act", "topic": "Work"},
+    {"province": "NB", "citation": "SNB 1978, c C-18.1", "name": "N.B. Consumer Product Warranty and Liability Act",
+     "topic": "Buying things"},
+    {"province": "NB", "citation": "RSNB 2011, c 171", "name": "N.B. Human Rights Act", "topic": "Human rights"},
+    # Newfoundland and Labrador
+    {"province": "NL", "citation": "SNL 2018, c R-14.2", "name": "N.L. Residential Tenancies Act, 2018", "topic": "Renting"},
+    {"province": "NL", "citation": "RSNL 1990, c L-2", "name": "N.L. Labour Standards Act", "topic": "Work"},
+    {"province": "NL", "citation": "SNL 2009, c C-31.1", "name": "N.L. Consumer Protection and Business Practices Act",
+     "topic": "Buying things"},
+    {"province": "NL", "citation": "SNL 2010, c H-13.1", "name": "N.L. Human Rights Act, 2010", "topic": "Human rights"},
+    # Prince Edward Island
+    {"province": "PE", "citation": "RSPEI 1988, c R-13.11", "name": "P.E.I. Residential Tenancy Act", "topic": "Renting"},
+    {"province": "PE", "citation": "RSPEI 1988, c E-6.3", "name": "P.E.I. Employment Standards Act", "topic": "Work"},
+    {"province": "PE", "citation": "RSPEI 1988, c C-19", "name": "P.E.I. Consumer Protection Act", "topic": "Buying things"},
+    {"province": "PE", "citation": "RSPEI 1988, c H-12", "name": "P.E.I. Human Rights Act", "topic": "Human rights"},
 ]
 PROVINCE_REGULATIONS = [
     {"province": "BC", "citation": "BC Reg 477/2003", "name": "B.C. Reg. 477/2003", "title": "Residential Tenancy Regulation",
@@ -125,6 +161,39 @@ PROVINCE_REGULATIONS = [
      "parent": "Alberta Consumer Protection Act"},
     {"province": "AB", "citation": "Alta Reg 191/99", "name": "Alta. Reg. 191/99",
      "title": "Direct Sales Cancellation and Exemption Regulation", "parent": "Alberta Consumer Protection Act"},
+    {"province": "SK", "citation": "RRS c R-22.0001 Reg 1", "name": "Sask. Residential Tenancies Regulations, 2007",
+     "title": "Residential Tenancies Regulations", "parent": "Sask. Residential Tenancies Act, 2006"},
+    {"province": "SK", "citation": "RRS c S-15.1 Reg 15", "name": "Sask. Employment Standards Regulations, 2025",
+     "title": "Employment Standards Regulations", "parent": "Sask. Saskatchewan Employment Act"},
+    {"province": "SK", "citation": "RRS c C-30.2 Reg 1", "name": "Sask. Consumer Protection and Business Practices Regulations",
+     "title": "Consumer Protection and Business Practices Regulations",
+     "parent": "Sask. Consumer Protection and Business Practices Act"},
+    {"province": "MB", "citation": "Man Reg 71/2010", "name": "Man. Reg. 71/2010", "title": "Residential Tenancies Regulation",
+     "parent": "Manitoba Residential Tenancies Act"},
+    {"province": "MB", "citation": "Man Reg 6/2007", "name": "Man. Reg. 6/2007", "title": "Employment Standards Regulation",
+     "parent": "Manitoba Employment Standards Code"},
+    {"province": "MB", "citation": "Man Reg 227/2006", "name": "Man. Reg. 227/2006", "title": "Consumer Protection Regulation",
+     "parent": "Manitoba Consumer Protection Act"},
+    {"province": "NS", "citation": "NS Reg 190/1989", "name": "N.S. Reg. 190/1989", "title": "Residential Tenancies Regulations",
+     "parent": "N.S. Residential Tenancies Act"},
+    {"province": "NS", "citation": "NS Reg 298/1990", "name": "N.S. Reg. 298/1990", "title": "General Labour Standards Code Regulations",
+     "parent": "N.S. Labour Standards Code"},
+    {"province": "NS", "citation": "NS Reg 5/1999", "name": "N.S. Reg. 5/1999", "title": "Minimum Wage Order (General)",
+     "parent": "N.S. Labour Standards Code"},
+    {"province": "NS", "citation": "NS Reg 160/2000", "name": "N.S. Reg. 160/2000", "title": "Consumer Protection Act Regulations",
+     "parent": "N.S. Consumer Protection Act"},
+    {"province": "NB", "citation": "NB Reg 2022-15", "name": "N.B. Reg. 2022-15", "title": "Minimum Wage",
+     "parent": "N.B. Employment Standards Act"},
+    {"province": "NL", "citation": "NLR 121/18", "name": "N.L.R. 121/18", "title": "Residential Tenancies Regulations",
+     "parent": "N.L. Residential Tenancies Act, 2018"},
+    {"province": "NL", "citation": "CNLR 781/96", "name": "C.N.L.R. 781/96", "title": "Labour Standards Regulations",
+     "parent": "N.L. Labour Standards Act"},
+    {"province": "PE", "citation": "PEI Reg EC269/23", "name": "P.E.I. Reg. EC269/23", "title": "Residential Tenancy Regulations",
+     "parent": "P.E.I. Residential Tenancy Act"},
+    {"province": "PE", "citation": "PEI Reg EC653/26", "name": "P.E.I. Reg. EC653/26", "title": "Employment Standards Regulations",
+     "parent": "P.E.I. Employment Standards Act"},
+    {"province": "PE", "citation": "PEI Reg EC379/26", "name": "P.E.I. Reg. EC379/26", "title": "Minimum Wage Order",
+     "parent": "P.E.I. Employment Standards Act"},
 ]
 
 
@@ -228,12 +297,13 @@ def fetch_laws():
             law["sections"] = {k: v for k, v in law["sections"].items() if not k.startswith("Schedule")}
         laws.append(law)
 
-    for province in ("BC", "AB"):
+    for province in [code for code in PROVINCES if code != "ON"]:
         acts = download_ontario("LEGISLATION", province)
         for item in [x for x in PROVINCE_LAWS if x["province"] == province]:
-            rows = acts[acts["name_en"] == item["dataset"]]
+            rows = (acts[acts["citation_en"] == item["citation"]] if "citation" in item
+                    else acts[acts["name_en"] == item["dataset"]])
             if rows.empty:
-                print(f"!! Could not find '{item['dataset']}' ({province}) in the dataset")
+                print(f"!! Could not find '{item.get('citation') or item['dataset']}' ({province}) in the dataset")
                 continue
             law = law_record(rows.iloc[0], item["name"], province)
             law["display"] = f"{item['name']} ({PROVINCES[province]})"

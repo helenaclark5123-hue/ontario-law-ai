@@ -1,0 +1,19 @@
+{
+  "name": "P.E.I. Reg. EC379/26",
+  "province": "PE",
+  "citation": "PEI Reg EC379/26",
+  "url": "https://www.princeedwardisland.ca/sites/default/files/legislation/e06-2-4-minimum_wage_order.pdf",
+  "source_api_url": "https://www.princeedwardisland.ca/sites/default/files/legislation/e06-2-4-minimum_wage_order.pdf",
+  "scraped_timestamp": "2026-11-28T11:14:04.890000+00:00",
+  "num_sections": 3,
+  "full_text": "# Minimum Wage Order\n\nPEI Reg EC379/26\n\n*Made under the Employment Standards Act*\n\nPursuant to section 5 of the Employment Standards Act R.S.P.E.I. 1988, Cap. E-6.2, Council approved\nthe following Minimum Wage Order made by the Employment Standards Board:\n\n### Minimum Wage\n\n1. The minimum wage for all employees to whom section 5 of the Employment Standards Act\nR.S.P.E.I. 1988, Cap. E-6.2, applies shall be\n(a) $17.30 per hour, effective from October 1, 2026; and\n(b) $17.60 per hour, effective on and after April 1, 2027.\n\n### Board and lodging\n\n2.(1) The maximum amount an employer may deduct from the wages of an employee to whom\nsection 5 of the Employment Standards Act applies for furnishing board or lodging to the\nemployee is as follows:\n(a) $61.60 per week, for board and lodging;\n(b) $49.50 per week, for board only;\n(c) $27.50 per week, for lodging only;\n(d) $4.25 per meal, for single meals.\n\n### Meal not received\n\n(2) An employer shall not deduct an amount from the wages of an employee pursuant to clause\n(1)(d) for a meal the employee did not receive.\n\n### Revocation\n\n3. The Employment Standards Act Minimum Wage Order (EC326/25) is revoked.",
+  "sections": {
+    "1": "The minimum wage for all employees to whom section 5 of the Employment Standards Act\nR.S.P.E.I. 1988, Cap. E-6.2, applies shall be\n(a) $17.30 per hour, effective from October 1, 2026; and\n(b) $17.60 per hour, effective on and after April 1, 2027.",
+    "2": "(1) The maximum amount an employer may deduct from the wages of an employee to whom\nsection 5 of the Employment Standards Act applies for furnishing board or lodging to the\nemployee is as follows:\n(a) $61.60 per week, for board and lodging;\n(b) $49.50 per week, for board only;\n(c) $27.50 per week, for lodging only;\n(d) $4.25 per meal, for single meals.\n(2) An employer shall not deduct an amount from the wages of an employee pursuant to clause\n(1)(d) for a meal the employee did not receive.",
+    "3": "The Employment Standards Act Minimum Wage Order (EC326/25) is revoked."
+  },
+  "kind": "regulation",
+  "title": "Minimum Wage Order",
+  "parent": "P.E.I. Employment Standards Act",
+  "display": "P.E.I. Reg. EC379/26 (Minimum Wage Order), a regulation under the P.E.I. Employment Standards Act"
+}
