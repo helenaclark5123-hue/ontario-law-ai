@@ -722,12 +722,12 @@ def footer(compact=False):
               <p>A consumer resolution platform helping people across Canada understand the law that applies to them.</p>
             </div>
             <div class="foot-col"><b>Product</b>
-              <a href="/assistant" target="_top">Ask a question</a>
-              <a href="/how-it-works" target="_top">How it works</a>
-              <a href="/how-it-works#free-legal-help" target="_top">Free legal help</a></div>
+              <a href="assistant" target="_self">Ask a question</a>
+              <a href="how-it-works" target="_self">How it works</a>
+              <a href="how-it-works#free-legal-help" target="_self">Free legal help</a></div>
             <div class="foot-col"><b>Legal</b>
-              <a href="/how-it-works#information-not-advice" target="_top">Not legal advice</a>
-              <a href="/how-it-works" target="_top">Sources and photo credits</a></div>
+              <a href="how-it-works#information-not-advice" target="_self">Not legal advice</a>
+              <a href="how-it-works" target="_self">Sources and photo credits</a></div>
           </div>
           <div class="foot-small">
             <b>This is legal information, not legal advice.</b> For advice about your situation, talk to a lawyer,

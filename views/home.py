@@ -180,7 +180,7 @@ st.markdown(
         <p class="lead">Ask a question in plain language. The Bridge finds the sections of law that apply in your
           province or territory and answers from them, citing every point.</p>
         <div class="ctas">
-          <a class="btn btn-fill" href="/assistant" target="_top">Ask a question</a>
+          <a class="btn btn-fill" href="assistant" target="_self">Ask a question</a>
           <a class="btn btn-line" href="#how-it-works" target="_self">See how it works</a>
         </div>
         <div class="hero-facts">
@@ -253,7 +253,7 @@ COVERAGE = [
      "Company policies plus the law", "My DoorDash order arrived missing two items. What can I get?", True),
 ]
 cards = "".join(
-    f'<a class="cover-card" href="/?ask={html.escape(q.replace(" ", "+"))}{"&karen=1" if karen else ""}" target="_top">'
+    f'<a class="cover-card" href="./?ask={html.escape(q.replace(" ", "+"))}{"&karen=1" if karen else ""}" target="_self">'
     f'<b>{title}</b><span>{what}</span><span class="where">{where}</span><span class="try">Ask an example</span></a>'
     for title, what, where, q, karen in COVERAGE
 )
@@ -265,7 +265,7 @@ st.markdown(
       <p class="sub">Choose an area to start with an example question.</p>
       <div class="cover">{cards}</div>
       <p class="cover-note">Ontario has more: family law, benefits, health records, driving and other everyday laws
-        ({len(LAWS)} Ontario laws in all). The full list is on the <a href="/how-it-works" target="_top">How it works</a> page.</p>
+        ({len(LAWS)} Ontario laws in all). The full list is on the <a href="how-it-works" target="_self">How it works</a> page.</p>
     </div></div>
     """,
     unsafe_allow_html=True,
@@ -286,7 +286,7 @@ st.markdown(
           <p>When it might be guessing, it tells you. Ask <b>How sure is this?</b> under any answer and it answers
             the same question five times and compares the answers. If they disagree, you see a low score and a
             "talk to a professional" box, with free legal help nearby.{score}</p>
-          <p><a href="/how-it-works" target="_top">Read how it's tested</a></p>
+          <p><a href="how-it-works" target="_self">Read how it's tested</a></p>
         </div>
         <div class="checks">
           <div><i>✓</i><div><b>Cited to the source</b><span>Every point links to the section of law it came from.</span></div></div>
@@ -305,7 +305,7 @@ st.markdown(
     <div class="closer">
       <h2>Ask about your situation</h2>
       <p>Free, with no account needed.</p>
-      <a class="btn btn-paper" href="/assistant" target="_top">Ask a question</a>
+      <a class="btn btn-paper" href="assistant" target="_self">Ask a question</a>
     </div>
     """,
     unsafe_allow_html=True,
