@@ -20,7 +20,7 @@ How it works page and in `get_laws.py`.
 
 ## How it works
 
-1. **Get the laws** (`get_laws.py`; Ontario plus the core laws of the eight other provinces outside Quebec): downloads the Acts and regulations from the
+1. **Get the laws** (`get_laws.py`; Ontario plus the core laws of every other province, Yukon and the Northwest Territories): downloads the Acts and regulations from the
    [A2AJ Canadian Legal Data](https://huggingface.co/datasets/a2aj/canadian-laws)
    dataset (an unofficial copy of Ontario e-Laws).
 2. **Chunk** (`make_chunks.py`): one chunk per section, keeping the section
@@ -79,9 +79,9 @@ echo "ANTHROPIC_API_KEY=your-key-here" > .env
 
 ## Limitations
 
-- Ontario (27 Acts and 23 regulations), plus British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia,
-  New Brunswick, Newfoundland and Labrador and P.E.I. for renting, work, buying things and human rights
-  (32 Acts and 23 regulations). Quebec and the territories aren't covered yet, plus the policy library; no city bylaws or court decisions.
+- Ontario (27 Acts and 23 regulations), plus every other province, Yukon and the Northwest Territories for renting, work, buying things and
+  human rights (44 Acts and 28 regulations; for Quebec, only the Civil Code's articles on leases). Nunavut isn't
+  covered: the A2AJ dataset has no Nunavut laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.
 - Search can miss the right section when people describe problems in everyday words.
 - Translations into other languages are unofficial.

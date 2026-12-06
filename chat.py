@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 
 from answer import MODEL, NOT_FOUND, DISCLAIMER, SYSTEM_PROMPT, MissingKeyError, format_sections, rewrite_question
 from evidence import format_documents, read_files
-from get_laws import PROVINCES, laws_in
+from get_laws import PROVINCES, cite, laws_in
 from policies import format_policies, retrieve_policies
 from rerank import rerank_retrieve
 
@@ -85,11 +85,15 @@ def province_prompt(province):
         return CHAT_PROMPT.replace("people in Ontario", f"people in {name}") + f"""
 
 ## Province
-The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({laws_in(province)[0]}, s. 1)."""
+The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({cite(laws_in(province)[0], 1)}).""" + (QUEBEC_NOTE if province == "QC" else "")
     return CHAT_PROMPT.replace("people in Ontario", "people in Canada") + f"""
 
 ## Province
-The person lives in Quebec or one of the territories. The Bridge has no provincial law for where they live yet, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers every province except Quebec for now, and not the territories, and that a local legal clinic can help."""
+The person lives in Nunavut or outside Canada. The Bridge has no territorial or provincial law for where they live, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers every province plus Yukon and the Northwest Territories, but not Nunavut yet, and that a local legal clinic can help."""
+
+
+QUEBEC_NOTE = """
+Quebec is a civil law province. Renting rules are in the Civil Code of Québec, which is numbered by article: cite it as (Civil Code of Québec, art. 1896), not "s.". The other Quebec laws are cited by section as usual. The laws are given in English; in Quebec the French version of a law prevails if the two differ, so for an important decision the person should check the French text or ask a lawyer."""
 
 
 STANDALONE_PROMPT = """You help a legal search system understand a conversation about Ontario law.

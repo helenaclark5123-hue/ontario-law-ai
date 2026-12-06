@@ -766,3 +766,45 @@ attachments, the lawyer PDF and flags work as before.
   and overtime, graded made up because it said an averaging agreement must be
   "in writing", which the sections it had don't say. The site shows these numbers,
   read from the results file.
+
+## 24. Quebec, Yukon and the Northwest Territories (Dec 6)
+
+- **New:** the same four topics (renting, work, buying things, human rights)
+  for Quebec, Yukon and the Northwest Territories: 12 Acts and 5 regulations.
+  The Bridge now covers every province and two of the three territories.
+- **Nunavut isn't covered:** the A2AJ dataset has no Nunavut laws. "Somewhere
+  else" now means Nunavut or outside Canada.
+- **Quebec:** renting is in the Civil Code of Québec, so only its articles on
+  leases (arts. 1851 to 2000) are used, not all 3,526 articles. The Civil Code
+  is cited by article ("art. 1904"), and the citation checker now reads "art."
+  citations. The answer instructions say the French version of a Quebec law
+  prevails if it differs from the English. Work, buying things and human
+  rights use the Act respecting labour standards, the Consumer Protection Act
+  and the Charter of human rights and freedoms.
+- **Yukon:** the Residential Tenancies Act (2025) replaced the Residential
+  Landlord and Tenant Act on Sept 1, 2025. The Yukon government says more
+  changes take effect Dec 1, 2026 (including the end of the rent cap); the law
+  text here was collected Nov 28, 2026, so it may not include them yet.
+- **Help links** (checked Dec 6): Quebec's Tribunal administratif du logement,
+  CNESST complaints, Office de la protection du consommateur, the human rights
+  commission (CDPDJ), Legal Aid Quebec and Éducaloi; Yukon's Residential
+  Tenancies Office, wage complaints, Human Rights Commission and Public Legal
+  Education Association; the N.W.T. Rental Office, employment standards
+  complaints, Consumer Affairs, Human Rights Commission and legal aid. The
+  N.W.T. government sites didn't load from here, so those links were confirmed
+  through search results. No working Yukon legal aid page or general Yukon
+  consumer complaint page could be confirmed, so they were left out.
+- **Tests:** 4 new questions (2 Quebec, 1 Yukon, 1 N.W.T.), 60 in all.
+- **Full test, Dec 6, 2026** (`results/eval_2026-12-06_125721_all-canada`, 60
+  questions through the website pipeline): **54/60 correct, 1 graded as made up,
+  5/5 out-of-scope questions declined. All 16 questions outside Ontario were
+  correct, including both Quebec questions (the answer cited "art. 1904").**
+  All six misses are Ontario or company-policy questions, and Ontario's
+  instructions didn't change, so they come from answers varying between runs
+  (three of them were correct in the earlier run the same day): the mould
+  complaint and the mechanic estimate (as before), overtime (graded made up
+  again for saying an averaging agreement must be "in writing"), the cash
+  register shortage (read the exception in ESA s. 13(5) backwards), the debt
+  collector calling at work (missed s. 22(4)), and Best Buy headphones (missed
+  the 30-day defective-item policy). The site shows these numbers, read from
+  the results file.

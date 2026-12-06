@@ -97,6 +97,10 @@ LAW_NAMES = {
     "NBRTA": "N.B. Residential Tenancies Act",
     "NLRTA": "N.L. Residential Tenancies Act, 2018",
     "PEESA": "P.E.I. Employment Standards Act",
+    "CCQ": "Civil Code of Québec",
+    "QCLSA": "Que. Act respecting labour standards",
+    "YTESA": "Yukon Employment Standards Act",
+    "NTRTA": "N.W.T. Residential Tenancies Act",
     "REG17": "O. Reg. 17/05",
 }
 # Sources in the policy library (policies.py), for answer keys like "APPR 19" or "BESTBUY".

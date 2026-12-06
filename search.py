@@ -21,6 +21,8 @@ import chromadb
 import numpy as np
 from fastembed import TextEmbedding
 
+from get_laws import cite
+
 ROOT = Path(__file__).parent
 CHUNKS_FILE = ROOT / "data" / "chunks.json"
 DB_DIR = ROOT / "db"
@@ -147,7 +149,7 @@ def expand(hit, matched_parts):
     from make_chunks import split_long
 
     full = saved_sections().get((hit["law"], hit["section"]), "").strip()
-    label = f"{hit['law']}, s. {hit['section']}" + (f" – {hit['heading']}" if hit["heading"] else "")
+    label = cite(hit["law"], hit["section"]) + (f" – {hit['heading']}" if hit["heading"] else "")
 
     if len(full) <= MAX_SECTION_CHARS:
         text = f"{label}\n{full}"

@@ -15,6 +15,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+from get_laws import CIVIL_CODE, cite  # noqa: F401
+
 import anthropic
 from fpdf import FPDF
 
@@ -58,7 +60,7 @@ def build_summary(messages, lookup):
         transcript += "\n\nDOCUMENTS THE PERSON SHARED:\n" + "\n\n".join(
             f"{d['name']} ({d['what']}):\n{d['notes']}" for d in documents)
     law_text = "\n\n".join(
-        f'<section ref="{law}, s. {number}">\n{lookup[(law, number)]["text"][:3000]}\n</section>'
+        f'<section ref="{cite(law, number)}">\n{lookup[(law, number)]["text"][:3000]}\n</section>'
         for law, number in sections
     )
     response = anthropic.Anthropic().messages.create(
@@ -75,7 +77,7 @@ def build_summary(messages, lookup):
     notes = {item.get("ref"): item.get("note", "") for item in data.get("laws", []) if isinstance(item, dict)}
     return {
         "situation": data.get("situation", ""),
-        "laws": [(f"{law}, s. {n}", lookup[(law, n)]["heading"], notes.get(f"{law}, s. {n}", ""),
+        "laws": [(cite(law, n), lookup[(law, n)]["heading"], notes.get(cite(law, n), ""),
                   lookup[(law, n)]["url"]) for law, n in sections],
         "options": [str(o) for o in data.get("options", [])],
         "questions": [str(q) for q in data.get("questions", [])],

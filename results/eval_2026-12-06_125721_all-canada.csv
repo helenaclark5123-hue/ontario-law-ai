@@ -1,0 +1,821 @@
+question,type,correct_answer,source_section,assistant_answer,search_rewrite,sections_retrieved,source_section_retrieved,grade,judge_reason
+How much notice does my landlord need to give before raising my rent?,easy,"At least 90 days' written notice, in the form approved by the Landlord and Tenant Board. An increase without proper notice is void.",RTA 116,"The law says a landlord must give you **at least 90 days' written notice** before raising your rent (Residential Tenancies Act, 2006, s. 116(1)). The notice must be in a form approved by the Board, and it must say that the landlord intends to increase the rent and state the new amount (s. 116(3)).
+
+Some other rules apply:
+
+- **Missing notice makes the increase void.** If the landlord doesn't give proper notice, the increase is void. The landlord must give a new notice before taking the increase (s. 116(4)).
+- **12-month wait.** The landlord can increase rent only if at least 12 months have passed since the last increase for you in that unit. If there hasn't been an earlier increase, the 12 months run from the day you first rented the unit (s. 119(1)).
+- **Only as the Act allows.** No landlord may raise rent except in accordance with the rules in that part of the Act (s. 110).
+
+Did your landlord give you anything in writing about the increase, and if so, when did you receive it?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","notice of rent increase, landlord, tenant, lawful rent increase, residential complex, Residential Tenancies Act, 2006",RTA 116; RTA 110; RTA 118; RTA 119; RTA 246; RTA 123; RTA 117; RTA 136.1; CRTC Internet Code F. Equipment issues; CRTC Internet Code I. Disconnection > 2. Notice before disconnection,yes,correct,"The assistant gives the 90-day written notice requirement, the Board-approved form, and the rule that a notice-less increase is void, all matching the answer key and s. 116. The extra points on the 12-month rule and s. 110 are accurately drawn from the provided sections."
+How often can my landlord raise my rent?,easy,"Only once every 12 months: at least 12 months must pass since the last increase, or since the tenant first moved in if there hasn't been one.",RTA 119,"Under the law, a landlord generally has to wait at least 12 months between rent increases. The 12 months run from the day of your last rent increase, or from the day you first rented the unit if there has been no increase yet (Residential Tenancies Act, 2006, s. 119(1)).
+
+Other rules also apply:
+
+- **Notice:** The landlord must give you at least 90 days' written notice, in a form approved by the Board, that states the new rent amount. An increase without this notice is void, and the landlord must give a new notice before taking the increase (Residential Tenancies Act, 2006, s. 116(1), (3), (4)).
+- **Guideline limit:** During your tenancy, the landlord can't raise rent by more than the guideline. The guideline is based on the Consumer Price Index and cannot be more than 2.5 per cent for a calendar year (Residential Tenancies Act, 2006, s. 120(1), (2)). I couldn't find the guideline figure for any specific year in the laws I have.
+- **Exceptions:** The guideline limit does not apply in some cases, such as increases allowed by a Board order for certain costs, or increases agreed to under certain sections (Residential Tenancies Act, 2006, s. 120(1); s. 126). The law also says a landlord can apply to the Board for an above-guideline increase, and the Board decides whether to allow it (Residential Tenancies Act, 2006, s. 126(1), (10)).
+- **2021 freeze:** No landlord could increase rent during the rent freeze period from January 1 to December 31, 2021, with some exceptions (Residential Tenancies Act, 2006, s. 136.1(1), (3)).
+
+Did your landlord give you a written notice about the increase, and when did your rent last go up?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","annual rent increase, maximum amount, residential complex, sitting tenant, Residential Tenancies Act, 2006",RTA 120; RTA 119; RTA 116; RTA 110; O. Reg. 516/06 33; O. Reg. 516/06 32; RTA 136.1; RTA 126,yes,correct,"The answer gives the key's main point, that a landlord must wait at least 12 months from the last increase (or from the first rental), citing s. 119(1). The extra points on notice, the guideline cap, exceptions and the 2021 freeze are all supported by the provided sections and don't contradict the key."
+Can my landlord charge me a damage deposit?,tricky,No. The only security deposit a landlord may collect is a rent deposit (last month's rent) under s. 106. A damage deposit is a security deposit and isn't allowed.,RTA 105,"No. Under the Residential Tenancies Act, 2006, a landlord can't collect a damage deposit. The only security deposit a landlord may collect is a rent deposit (Residential Tenancies Act, 2006, s. 105(1)). A ""security deposit"" is money held as security for a tenant's obligations, so a damage deposit is a security deposit and isn't allowed under this rule (Residential Tenancies Act, 2006, s. 105(2)).
+
+If a landlord does collect a rent deposit, the law sets these limits:
+
+- It must be requested on or before the day the tenancy agreement is signed (Residential Tenancies Act, 2006, s. 106(1)).
+- It can't be more than the lesser of one rent period's rent or one month's rent (Residential Tenancies Act, 2006, s. 106(2)).
+- The landlord must pay the tenant interest on it every year, at the guideline rate set under section 120 (Residential Tenancies Act, 2006, s. 106(6)).
+- The landlord must apply it to the rent for the last rent period before the tenancy ends (Residential Tenancies Act, 2006, s. 106(10)).
+
+A landlord also can't collect any other deposit, such as a key deposit, or any other fee or penalty, unless the law allows it (Residential Tenancies Act, 2006, s. 134(1)(a)). If a landlord collects money the law doesn't allow, a tenant can apply to the Landlord and Tenant Board for an order to get it back. The application must be filed within one year of when the landlord collected or kept the money (Residential Tenancies Act, 2006, s. 135(1), (4)).
+
+Has your landlord asked you for a damage deposit, or already collected one? If so, how much, and when did you pay it?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit, residential tenancy, landlord collecting money from tenant before the tenancy begins, prohibited payments",RTA 105; RTA 106; RTA 135; RTA 134; O. Reg. 290/98 2; O. Reg. 290/98 1; RTA 108; RTA 109; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; Porter: Delayed or damaged baggage ; CRTC Internet Code Definitions,yes,correct,"The assistant answers ""No"" and explains that s. 105(1) limits landlords to a rent deposit under s. 106, so a damage deposit is not allowed, which matches the answer key. Its added details on s. 106, s. 134 and s. 135 are supported by the provided texts."
+"Can my landlord ask for first and last month's rent, and do I get interest on it?",easy,"Yes, a landlord can require a rent deposit if asked for on or before entering the tenancy agreement, but it can't be more than one month's rent (or one rent period, if less). The landlord must pay the tenant interest on it every year, at the rent increase guideline rate.",RTA 106,"The law limits what a landlord can collect as a deposit. A ""last month's rent"" payment is a rent deposit, and the law allows it only in certain amounts:
+
+- A landlord can collect only a rent deposit as a security deposit. No other kind of security deposit is allowed (Residential Tenancies Act, 2006, s. 105(1)).
+- The landlord can ask for it only on or before signing the tenancy agreement (s. 106(1)).
+- The deposit cannot be more than the lesser of one rent period's rent and one month's rent (s. 106(2)).
+- The landlord must apply the deposit to the rent for the last rent period before the tenancy ends (s. 106(10)).
+
+**Interest:** The landlord must pay you interest on the deposit every year. The rate is the guideline set under s. 120 that is in effect when the payment is due (s. 106(6)). If the landlord doesn't pay the interest when it's due, you may deduct the amount from a later rent payment (s. 106(9)).
+
+**First month's rent:** The sections I have only limit deposits. They don't say whether a landlord can require first month's rent as rent, so I couldn't find that part in the laws I have.
+
+Are you being asked for this before you move in, or have you already paid it?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","rent deposit, last month's rent deposit, interest on rent deposit, Residential Tenancies Act, 2006",RTA 105; RTA 106; RTA 108; RTA 109; RTA 111; O. Reg. 516/06 9; RTA 107; O. Reg. 516/06 20; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits,yes,correct,"The assistant correctly states the key rules: a rent deposit (last month's rent) is allowed only if requested on or before signing, capped at the lesser of one rent period or one month, and the landlord must pay annual interest at the guideline rate. Its statement that it couldn't find rules on first month's rent is a weaker hedge, but it invents no law."
+Can my landlord come into my apartment without telling me first?,easy,"Generally no. For things like repairs or inspections, the landlord must give written notice at least 24 hours before entering, stating the reason, the day, and a time between 8 a.m. and 8 p.m. The landlord can enter without notice only in an emergency or if the tenant consents at the time.",RTA 27; RTA 26,"Under the law, a landlord can enter without written notice only in certain cases. The main ones are:
+
+- **Emergency:** A landlord may enter at any time without written notice in cases of emergency (Residential Tenancies Act, 2006, s. 26 (1)(a)).
+- **You agree:** A landlord may enter at any time without written notice if you consent to the entry at the time it happens (Residential Tenancies Act, 2006, s. 26 (1)(b)).
+- **Cleaning:** If your tenancy agreement requires the landlord to clean the unit at regular intervals, the landlord may enter without written notice to clean it, at the times in the agreement or, if none are set, between 8 a.m. and 8 p.m. (Residential Tenancies Act, 2006, s. 26 (2)).
+- **Showing the unit:** If the tenancy has been agreed to end or either side has given notice to end it, the landlord may enter without written notice to show the unit to prospective tenants, between 8 a.m. and 8 p.m., if the landlord tries to tell you first (Residential Tenancies Act, 2006, s. 26 (3)).
+
+For other reasons, the landlord must give written notice at least 24 hours before entering. This covers repairs or work, inspections, showing the unit to a potential mortgagee or insurer, and other reasons written in the tenancy agreement. The notice must state the reason for entry, the day, and a time between 8 a.m. and 8 p.m. (Residential Tenancies Act, 2006, s. 27 (1), (3)). A landlord who wants to show the unit to a potential purchaser can also enter on 24 hours' written notice (Residential Tenancies Act, 2006, s. 27 (2)).
+
+The law says a landlord may enter a rental unit only in accordance with sections 26 or 27 (Residential Tenancies Act, 2006, s. 25).
+
+Also, a landlord must not substantially interfere with your reasonable enjoyment of the unit or building (Residential Tenancies Act, 2006, s. 22). A tenant can apply to the Board for an order if they believe a landlord illegally entered the unit, and such an application must be made within one year of the conduct (Residential Tenancies Act, 2006, s. 29 (1)6, (2)).
+
+Was the landlord planning to do repairs, show the unit, or was there an emergency?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","entry by landlord to rental unit, notice of entry, residential tenancy, reasonable notice, right of privacy of tenant",RTA 27; RTA 26; RTA 25; RTA 22; RTA 36.1; RTA 29; O. Reg. 516/06 8; RTA 191; Air Passenger Protection Regulations s. 7 Notice at airport; Air Passenger Protection Regulations s. 45,yes,correct,"The assistant gives the same core rule as the answer key: no entry without notice except in an emergency or with consent, and otherwise 24 hours' written notice stating the reason, day, and an 8 a.m. to 8 p.m. time. Its extra exceptions for cleaning and showing the unit come from s. 26 of the provided text."
+"My landlord says their son is moving into my unit. Do I have to leave, and do I get anything?",tricky,"A landlord can end the tenancy if they in good faith need the unit for at least one year for themselves, their spouse, or a child or parent. The termination date must be at least 60 days after notice and at the end of a rental period or fixed term. The landlord must also pay the tenant one month's rent as compensation or offer another acceptable unit.",RTA 48; RTA 48.1,"That sounds stressful. Here is what the law says.
+
+**Can the landlord end your tenancy for a family member?** Yes, in some cases. A landlord may give notice to end a tenancy if the landlord in good faith needs the unit to live in for at least one year, and the person moving in can be the landlord's child (Residential Tenancies Act, 2006, s. 48(1)(c)). The notice must give at least 60 days, and the end date must fall at the end of a period of the tenancy or at the end of a fixed term (s. 48(2)). The landlord must also be an individual, and the unit must be owned in whole or in part by an individual (s. 48(5)).
+
+**Do you have to leave?** The sections I have don't say what happens if you stay after a notice. They do say the Board (the tribunal that hears landlord-tenant disputes) cannot order you evicted on this kind of notice unless the landlord files an affidavit (a sworn written statement) from the person who needs the unit. That affidavit must certify that the person in good faith requires the unit for their own personal use for at least one year (s. 72(1)(a)). The Board also can't make an eviction order on this notice in a larger building unless one of the listed family members has previously lived in the unit as a genuine occupant (s. 72(2)).
+
+**Do you get anything?** Usually, yes. A landlord must pay one month's rent or offer another unit that the tenant accepts (s. 48.1(1)). This does not apply if the notice gives at least 120 days and ends at the end of a tenancy period or fixed term, and the notice was given on or after a date set by another law that I don't have (s. 48.1(2)). So whether this exception applies to your notice depends on a date I can't confirm.
+
+**Can you leave earlier?** The law allows you to end the tenancy earlier than the landlord's date by giving the landlord notice. That notice must give at least 10 days, and you can give it at any time before the landlord's date (s. 48(3), s. 48(4)).
+
+**If you stay past the end date:** The law allows a landlord to ask for compensation for use and occupation of the unit after the tenancy ends (s. 86).
+
+Did your landlord give you the notice in writing, and how many days' notice does it give before the move-out date?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","landlord's own use of rental unit, notice of termination, residential complex, compensation for former tenant, Residential Tenancies Act, 2006",RTA 48; RTA 48.1; RTA 72; RTA 86; RTA 87; RTA 79; RTA 50; RTA 58,yes,correct,"The answer covers the key points: a landlord can end the tenancy for a child needing the unit in good faith for at least one year, with at least 60 days' notice ending at a period or term end, and the tenant is generally owed one month's rent or another unit. It adds the s. 48.1(2) 120-day exception, which is supported by the provided text and does not contradict the key."
+My lease says no pets. Can my landlord evict me for having a cat?,tricky,"A lease term banning animals in the residential complex is void, so the 'no pets' clause itself can't be enforced.",RTA 14,"That sounds stressful. Here is what the law says.
+
+The no-pet rule in your lease likely doesn't count. Under the Residential Tenancies Act, 2006, a lease clause that bans animals from the residential complex is void (s. 14). So the lease saying ""no pets"" does not, by itself, make keeping a cat a reason to evict you.
+
+Your landlord also can't evict you on their own. A tenancy can be ended only in accordance with the Act (s. 37(1)). A landlord may not recover possession unless you have left the unit or the Board (the Landlord and Tenant Board) has issued an order evicting you (s. 39).
+
+If a landlord gives a notice of termination based on conduct that substantially interferes with other people's reasonable enjoyment of the building, the notice must give a termination date at least 20 days after it is given, and must ask you to stop the conduct within seven days (s. 64(1), (2)). The notice is void if you stop the conduct or correct the problem within seven days (s. 64(3)).
+
+If the notice is based on an animal, the Board cannot order an eviction unless it is satisfied that you keep an animal and that one of these applies (s. 76(1)):
+- The past behaviour of an animal of that species has substantially interfered with the reasonable enjoyment of the building for the landlord or other tenants.
+- The animal has caused the landlord or another tenant a serious allergic reaction.
+- The animal or breed is inherently dangerous to the safety of the landlord or other tenants.
+
+Even then, the Board cannot evict based on interference if it is satisfied your animal did not cause or contribute to it (s. 76(2)). It also cannot evict based on an allergy if your animal did not cause or contribute to the reaction (s. 76(3)).
+
+Once a landlord has served a notice of termination, they may apply to the Board right away (s. 71). The application generally must be made within 30 days after the termination date in the notice (s. 69(2)). That time limit does not apply to applications based on unpaid rent (s. 69(3)).
+
+Also, the law says a landlord must not substantially interfere with your reasonable enjoyment of your unit before an eviction order is carried out (s. 22).
+
+Did your landlord give you anything in writing about the cat, and if so, what did it say?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","termination of tenancy for breach of tenant's obligation, residential premises, prohibition against keeping animals in rental unit, lease term",RTA 14; RTA 76; RTA 64; RTA 22; RTA 69; RTA 71; RTA 37; RTA 39; CRTC Internet Code Definitions; Air Passenger Protection Regulations s. 10 Obligations — situations outside carrier’s control,yes,correct,"The answer gives the key's main point: the no-pet clause is void under s. 14, so it can't by itself justify eviction. The added detail on notices, s. 76 limits, and Board process is drawn from the provided texts and doesn't contradict them."
+Can my boss take money out of my pay because my cash register was short?,tricky,"Generally no. An employer can only deduct from wages if a statute or court order allows it, or the employee gave written authorization (s. 13(1)-(3)). Written authorization does not count for a cash shortage if anyone other than the employee had access to the cash (s. 13(5)(b)(ii)).",ESA 13,"The law generally doesn't let an employer take money out of your wages without a legal reason. Under the Employment Standards Act, 2000, an employer ""shall not withhold wages payable to an employee, make a deduction from an employee's wages or cause the employee to return his or her wages"" unless the Act allows it (Employment Standards Act, 2000, s. 13(1)).
+
+The Act allows a deduction in a few cases. One is a written authorization from the employee, but that doesn't cover every situation (Employment Standards Act, 2000, s. 13(3)). A cash shortage is one of the situations where the written authorization rule does not apply. That happens when the employer has a cash shortage and a person other than the employee had access to the cash (Employment Standards Act, 2000, s. 13(5)(b)(ii)). So if you were the only person who could access the register, the law does not let a signed authorization be used to take the money. The Act doesn't spell out whether any other route could allow the deduction in that case.
+
+Whatever happens, the employer must give you a written statement on or before pay day. It must show the amount and purpose of each deduction and your net pay (Employment Standards Act, 2000, s. 12(1)(e), (g)).
+
+Did anyone else have access to the cash register besides you?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.",deductions from wages by employer for cash shortage or loss of employer property,ESA 13; ESA 12; ESA 81; ESA 111; ESA 135; ESA 64; ESA 14.3; ESA 14.2; Air Passenger Protection Regulations s. 21 Compensation for inconvenience; Porter: Delayed or damaged baggage ; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Compensation,yes,wrong,"The assistant gets the general rule right but inverts the cash-shortage exception. Under s. 13(5)(b)(ii), the bar on written authorization applies when a person other than the employee had access to the cash, so the assistant's statement that a signed authorization is barred when the employee was the only one with access is backwards. This is a misreading of the law, not an invented rule."
+Can my boss make me work a 13-hour shift?,tricky,"Not without an agreement. The limit is 8 hours a day (or a longer regular work day the employer has set), unless the employee has agreed with the employer to work up to a specified number of extra hours. There are also exceptions for emergencies and exceptional circumstances.",ESA 17; ESA 19,"Generally, no. Under the Employment Standards Act, 2000, an employer cannot require or permit you to work more than 8 hours in a day, unless your employer has set a longer regular work day for you. The limit is 48 hours in a work week (Employment Standards Act, 2000, s. 17 (1)).
+
+There are some exceptions:
+
+- **A written agreement:** You can agree to work up to a set number of extra hours in a day. The agreement is not valid unless your employer gave you a copy of the Director's most recent document before you signed, and the agreement includes your statement that you received it (Employment Standards Act, 2000, s. 17 (2), (5)).
+- **A longer regular work day:** If your employer has set a regular work day of more than 8 hours for you, that number becomes the daily limit (Employment Standards Act, 2000, s. 17 (1) (a)).
+- **Emergencies or urgent situations:** An employer can require longer hours to deal with an emergency, to keep essential public services running after something unforeseen happens, to keep continuous or seasonal operations from being interrupted, or for urgent repairs. This applies only as far as needed to avoid serious interference with operations (Employment Standards Act, 2000, s. 19).
+- **Residential care workers:** Hours of work rules in Part VII do not apply to residential care workers (O. Reg. 285/01, s. 23).
+
+If you have agreed to longer shifts in writing, the law allows you to revoke that agreement by giving your employer written notice. The revocation takes effect two weeks after notice is given (Employment Standards Act, 2000, s. 17 (6)).
+
+I couldn't find in the laws I have whether a 13-hour shift is allowed in your specific situation, because that depends on the facts below.
+
+Do you have a written agreement with your employer about working longer shifts, and do you know if your job falls under an emergency or a residential care setting?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","hours of work and eating periods, maximum daily hours, employer requires employee to work excess hours, Employment Standards Act, 2000",ESA 17; ESA 19; ESA 18; ESA 20; O. Reg. 285/01 32.1; ESA 1; ESA 22; O. Reg. 285/01 23,yes,correct,"The answer gets the key point right: the daily limit is 8 hours or the employer's set regular workday, extra hours require an agreement, and emergency exceptions exist, all supported by ss. 17 and 19. Its description of the agreement as ""written"" goes a bit beyond s. 17(2), but s. 17(5) effectively requires a written acknowledgment, so this is a minor point."
+How long of a break do I get for lunch?,easy,"At least a 30-minute eating period, so you never work more than five hours in a row without one. You and your employer can agree to split it into two breaks that add up to at least 30 minutes in each five-hour period.",ESA 20,"Under the law, you must get an eating period of at least 30 minutes. (Employment Standards Act, 2000, s. 20(1)) Your employer must schedule it so you don't work more than five consecutive hours without one. (Employment Standards Act, 2000, s. 20(1))
+
+There is one exception. You and your employer can agree to two eating periods that together total at least 30 minutes in each consecutive five-hour period. (Employment Standards Act, 2000, s. 20(2))
+
+The law doesn't require your employer to pay you for the eating period, unless your employment contract says it must. (Employment Standards Act, 2000, s. 21)
+
+Some workers are exempt from these rules. The Part VII eating period rules don't apply to residential care workers. (O. Reg. 285/01, s. 23)
+
+What kind of work do you do?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","meal periods, employee entitled to unpaid eating period, hours of work, Employment Standards Act, 2000",ESA 20; ESA 21; ESA 17; ESA 18; O. Reg. 285/01 23; O. Reg. 285/01 1.1; O. Reg. 285/01 25.1; ESA 1,yes,correct,"The assistant gives the 30-minute minimum, the five-consecutive-hour limit, and the split-eating-period exception, matching the answer key. The extra points on unpaid eating periods and the residential care worker exemption are supported by the provided sections."
+When do I get paid overtime?,easy,"For each hour worked over 44 hours in a work week, at least one and a half times the regular rate.",ESA 22,"Overtime pay is owed once an employee works more than the overtime threshold in a work week. The general threshold is 44 hours. The law says an employer must pay at least one and one-half times the regular rate for each hour over 44 in a work week (Employment Standards Act, 2000, s. 22(1)).
+
+A few points from the sections:
+
+- **Regular rate:** For someone paid by the hour, this is the amount earned for an hour of work in the usual work week, not counting overtime hours. For others, it is the amount earned in a week divided by the non-overtime hours actually worked (Employment Standards Act, 2000, s. 1, ""regular rate"").
+- **Two or more regular rates:** If an employee has more than one regular rate with the same employer, overtime is paid for each hour after the total hours reach the threshold, at one and one-half times the rate for that work (Employment Standards Act, 2000, s. 22(1.1)).
+- **Time off instead of pay:** An employee and employer can agree to give one and one-half hours of paid time off for each overtime hour. The time off must be taken within three months of that work week, or within 12 months if the employee agrees (Employment Standards Act, 2000, s. 22(7)).
+- **Averaging:** Hours can be averaged over up to four weeks, or fewer if the agreement says so, but only if the employee has agreed in writing to averaging (Employment Standards Act, 2000, s. 22(2)). An averaging agreement must include a start date and an expiry date (Employment Standards Act, 2000, s. 22(3)).
+- **Public holidays:** Hours worked on a public holiday for which the employee receives premium pay are not counted toward overtime (Employment Standards Act, 2000, s. 31).
+- **Some industries have different thresholds.** For example, the threshold is 60 hours for certain highway transport drivers (O. Reg. 285/01, s. 18), 50 hours for local cartage drivers (O. Reg. 285/01, s. 17), and 55 or 50 hours for some road building work (O. Reg. 285/01, s. 13).
+
+I couldn't find in the laws I have whether an employer can require overtime, or what happens if overtime is not paid. The sections I have only say what overtime pay is owed.
+
+Are you working in one of the industries above, or do you have an averaging or time-off agreement with your employer?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","overtime pay, hours of work in excess of forty-four hours in a week, employee entitled to overtime pay at a rate of one and one-half times the regular rate of wages",ESA 22; ESA 1; ESA 31; ESA 17; O. Reg. 285/01 18; O. Reg. 285/01 17; O. Reg. 285/01 13; O. Reg. 285/01 16; Air Passenger Protection Regulations s. 33 Maximum amount payable,yes,made_up,"The core answer matches the key: overtime at one and one-half times the regular rate for each hour over 44 in a work week. However, the averaging bullet says the employee must have agreed ""in writing"" to averaging, and s. 22(2) only requires an agreement with the employer, so this requirement is not supported by any provided text."
+How much vacation time do I get each year?,easy,"At least two weeks after each completed vacation entitlement year if you've worked there less than five years, and at least three weeks if five years or more.",ESA 33,"Your vacation time depends on how long you have worked for your employer (your ""period of employment""):
+
+- **Less than five years:** your employer must give you at least two weeks of vacation after each vacation entitlement year you complete (Employment Standards Act, 2000, s. 33(1)(a)).
+- **Five years or more:** your employer must give you at least three weeks after each vacation entitlement year you complete (s. 33(1)(b)).
+
+Both active and inactive employment count toward this period (s. 33(2)). If you don't take vacation in full weeks, your days are based on your regular work week. If you don't have a regular work week, they are based on the average number of days you worked per week in the most recently completed vacation entitlement year (s. 33(3)).
+
+To get vacation with pay, you generally need to have worked for your employer for 13 weeks or more. Once you qualify, you earn vacation pay from the start of your employment (O. Reg. 285/01, s. 26(1), (2)).
+
+Vacation pay must be at least 4% of your wages (excluding vacation pay) if you have worked less than five years, or 6% if you have worked five years or more (s. 35.2).
+
+How long have you been working for your employer?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","vacation entitlement, vacation time and vacation pay, employee entitlement to annual vacation with wages, Employment Standards Act, 2000",ESA 33; ESA 35.2; O. Reg. 285/01 26; ESA 35; ESA 15.1; ESA 35.1; ESA 34; ESA 1,yes,correct,"The answer key says at least two weeks after each vacation entitlement year if employed under five years, and three weeks if five years or more; the assistant states exactly this, citing s. 33(1)(a) and (b). The extra details (active/inactive employment, vacation pay percentages, 13-week rule) are all supported by the provided texts."
+I've worked at my job for three and a half years. How much notice do I get if I'm fired?,easy,"At least three weeks' notice, since the period of employment is three years or more and fewer than four years.",ESA 57,"That sounds stressful. Here is what the law says for someone with your length of service.
+
+Under the Employment Standards Act, an employee with three years or more but fewer than four years of employment is entitled to at least **three weeks'** written notice of termination (Employment Standards Act, 2000, s. 57(c)). Your employer must give this notice, and it must have expired, before ending your employment (Employment Standards Act, 2000, s. 54).
+
+Some key points:
+
+- **Pay instead of notice:** An employer can end employment with pay in place of notice. This is a lump sum equal to what you would have earned in the notice period, and the employer must keep making any benefit plan contributions for that period (Employment Standards Act, 2000, s. 61(1)).
+- **Vacation time doesn't count:** Vacation time cannot be included in the notice period unless you agree to it after you receive the notice (O. Reg. 288/01, s. 7).
+- **Exceptions:** The law lists situations where an employee is not entitled to notice or termination pay. One example is an employee who has been guilty of wilful misconduct, disobedience or wilful neglect of duty that is not trivial and has not been condoned by the employer (O. Reg. 288/01, s. 2(1), para. 3). The other listed exceptions are in the same section.
+
+I couldn't find in the sections I have whether your employer must give you a specific reason for the dismissal.
+
+Did your employer give you the notice in writing, or were you told you were being let go with no notice period?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","termination of employment, notice of termination, length of employment, Employment Standards Act, 2000",ESA 57; ESA 54; O. Reg. 288/01 8; O. Reg. 288/01 7; ESA 50.3; ESA 61; ESA 63; O. Reg. 288/01 2,yes,correct,"The assistant correctly states the answer key's point: three years or more but fewer than four years entitles the employee to at least three weeks' notice, citing s. 57(c). The extra details about pay in lieu, vacation time, and exceptions are all supported by the provided texts."
+Can I be fired for asking my boss about my rights under the Employment Standards Act?,easy,"No. An employer can't intimidate, dismiss or penalize an employee (or threaten to) because they asked about their rights under the Act or asked the employer to comply with it.",ESA 74,"The law says an employer cannot fire you, or punish or threaten you, because you asked them to follow the Employment Standards Act, 2000 (ESA) or because you asked about your rights under it. This is called reprisal. (Employment Standards Act, 2000, s. 74(1)(a)(i), (ii))
+
+The protection also covers you if you exercise or try to exercise a right under the ESA. (Employment Standards Act, 2000, s. 74(1)(a)(iv))
+
+If your employer is accused of reprisal, the employer has to prove it did not break this rule. (Employment Standards Act, 2000, s. 74(2))
+
+If an employment standards officer finds a reprisal, the officer may order that you be compensated for your loss, reinstated (returned to your job), or both. (Employment Standards Act, 2000, s. 104(1), para. 4)
+
+The sections I have don't say how long you have to raise a complaint, or how the complaint process works step by step.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","reprisal against employee for asserting rights, termination of employment, employer prohibited from intimidating, dismissing or penalizing employee under Employment Standards Act, 2000",ESA 74; ESA 104; ESA 89; ESA 91; ESA 5; ESA 5.1; ESA 74.12; ESA 74.12.1,yes,correct,"The assistant correctly states that s. 74(1)(a)(i) and (ii) prohibit an employer from firing, penalizing, or threatening an employee for asking it to comply with the ESA or for asking about ESA rights, matching the answer key. Its additional points on the burden of proof and s. 104 remedies are supported by the provided texts and do not contradict the key."
+Someone sold me something at my door. How long do I have to cancel?,tricky,"Up to 10 days after receiving the written copy of the agreement (a 'direct agreement'), for any reason. If the copy didn't meet the legal requirements, up to one year.",CPA 43,"Under the Consumer Protection Act, 2002, you have a **10-day cooling-off period**. You can cancel a direct agreement, without giving a reason, at any time from the day you enter into it until 10 days after you receive a written copy of the agreement (Consumer Protection Act, 2002, s. 43(1)). The agreement's own statement must also tell you this (O. Reg. 17/05, s. 35(2)).
+
+A few other points from the law:
+
+- **Your right can last longer.** If you don't receive a copy of the agreement that meets the requirements under section 42, you can cancel within one year after the date you entered into it (Consumer Protection Act, 2002, s. 43(2)). I couldn't find the section 42 requirements in the laws I have, so I can't say what makes a copy compliant.
+- **The rules may not apply to your deal.** These rules apply only if your total payment obligations, not counting the cost of borrowing, are more than a prescribed amount (Consumer Protection Act, 2002, s. 41(1)). I couldn't find that amount in the laws I have.
+- **Cancelling after asking for quick service can have a cost.** If you asked the seller to deliver or start work within 10 days, and then cancel, the seller may be entitled to reasonable compensation for goods or services you received before the earlier of the 11th day or the day you gave notice (O. Reg. 17/05, s. 83(1) and (2)).
+- **Refunds.** If you cancel, the agreement's statement says the supplier has 15 days to refund any payment you made (O. Reg. 17/05, s. 35(2)).
+- **Cancelling takes effect when you give notice** (Consumer Protection Act, 2002, s. 94(2)). I couldn't find the rules on how to give notice in the laws I have.
+
+Did you receive a written copy of the agreement, and if so, on what date?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","direct agreement, right to cancel within cooling-off period, Consumer Protection Act, 2002",CPA 43; REG17 83; CPA 41; REG17 35; CPA 94; REG17 80; CPA 95; REG17 17; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Sites; CRTC Internet Code B. Contracts and related documents > 2. Cancellation period when the permanent contract conflicts with the customer’s agreement; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Let Us Help You; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Can't find what you are looking for?,yes,correct,"The answer gives the key's main point: a 10-day no-reason cancellation period after receiving the written copy, extended to one year if the copy doesn't meet s. 42. The additional points (refunds, compensation, notice) are all supported by the provided texts, and it flags what it couldn't find."
+I signed up for a gym membership yesterday. Can I cancel it?,tricky,"Yes, if it's covered: a gym membership is a personal development services agreement (the definition includes fitness services, s. 20), which can be cancelled for any reason within 10 days after the later of receiving the written copy and the day all services are available. This only applies if payment in advance is required and the total is over a prescribed amount.",CPA 35; CPA 29; CPA 20,"Under the law, you may be able to cancel without a reason during a short ""cooling-off"" period. Whether you can depends on a few conditions.
+
+**Does the law cover gym memberships?** Gym and fitness services fall under ""personal development services,"" which include services for ""health, fitness, diet or matters of a similar nature"" (Consumer Protection Act, 2002, s. 20(1)). The rules apply only if you have to pay in advance and your total payment obligation is above an amount set by regulation (s. 29(1)). I couldn't find that amount in the laws I have, so I can't say whether your membership meets it.
+
+**The cooling-off period:** You may cancel without any reason within 10 days after the later of:
+- the day you receive a written copy of the agreement, or
+- the day all the services are available to you (s. 35(1)).
+
+**If you didn't get a proper written copy:** The agreement must be in writing, delivered to you, and meet the prescribed requirements (s. 30(1)). If you don't receive a copy that meets those requirements, you may cancel within one year of signing (s. 35(2)).
+
+**Exceptions:** These rules don't apply to services provided on a non-profit or co-operative basis, by a private club mostly owned by its members, or by a golf club (s. 29(2)).
+
+**How cancellation works:** Cancellation takes effect when you give notice, which must be given in the way set out in s. 92 (s. 94). I couldn't find the details of s. 92 in the laws I have, so I can't say how that notice must be given. Once you cancel, the agreement is treated as if it never existed (s. 95).
+
+Did you get a written copy of your membership agreement, and if so, when did you get it? Also, did you have to pay in advance?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","cancellation of a personal development services agreement, cooling-off period, consumer agreement under the Consumer Protection Act, 2002",CPA 35; CPA 29; CPA 94; CPA 30; CPA 20; REG17 16; CPA 95; CPA 51; CRTC Internet Code B. Contracts and related documents > 2. Cancellation period when the permanent contract conflicts with the customer’s agreement; SkipTheDishes: Frequently asked questions ,yes,correct,"The assistant gives the answer key's main point: a gym membership falls under personal development services, and the consumer can cancel without reason within 10 days after the later of receiving the written copy and the day all services are available, subject to the advance-payment and prescribed-amount conditions. It states no invented law and accurately flags that the prescribed amount wasn't in the provided texts."
+A mechanic gave me an estimate but charged a lot more. What can I do?,easy,"A supplier can't charge more than 10 per cent above the estimate. If they do, the consumer can require the goods or services at the estimated price.",CPA 10,"That sounds really stressful. Here is what the law says about estimates and extra charges for car repairs.
+
+- A repairer can't charge for work unless you authorize it (Consumer Protection Act, 2002, s. 58(1)).
+- Before charging you for repairs, the repairer must give you an estimate that meets the required format (Consumer Protection Act, 2002, s. 56(1)). For vehicles, a written estimate must state the total amount you'll be billed and that the repairer won't charge more than 10 per cent above it (O. Reg. 17/05, s. 48, paras. 12 and 15).
+- A repairer can't charge more than 10 per cent above the estimate (Consumer Protection Act, 2002, s. 58(2)). For example, on a $1,000 estimate, the most the law allows is $1,100.
+- An invoice for vehicle work must show the estimated total, and the date you authorized the work (O. Reg. 17/05, s. 51, paras. 5 and 17).
+- If you didn't get an estimate, the repairer can only charge without one if you agreed to a maximum amount and the charge doesn't go over it (Consumer Protection Act, 2002, s. 56(2)). If you gave that approval by phone or in person rather than in writing, the repairer had to record your name, the date and time, and your contact details (O. Reg. 17/05, s. 49).
+- The notice that must appear on vehicle repair invoices says that people with concerns about repairs or their rights under the Consumer Protection Act can contact the Ministry of Consumer and Business Services (O. Reg. 17/05, s. 51, para. 23).
+
+I couldn't find in the laws I have whether a repairer can be made to refund an overcharge or what happens if the 10 per cent limit is broken. The sections I have don't cover that.
+
+Did the mechanic give you the estimate in writing, and did you approve the extra work before it was done?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","estimate exceeded without authorization, repair services, consumer agreement, amount charged above estimate, consumer's right to dispute charges for repair work",CPA 58; CPA 56; CPA 55; REG17 48; REG17 51; REG17 50; CPA 57; REG17 49; CRTC Internet Code F. Equipment issues; Air Passenger Protection Regulations s. 21 Compensation for inconvenience; Air Passenger Protection Regulations s. 29 Total price readily determinable; Air Passenger Protection Regulations s. 33 Maximum amount payable,NO,wrong,"The assistant correctly stated the 10 per cent cap from s. 58(2), but it missed the consumer's remedy to require the work at the estimated price and said it couldn't find what happens when the cap is broken. The answer key has that remedy, which is central to ""what can I do,"" and the assistant's statement that it couldn't find it is wrong. It did not invent law."
+A company sent me a product I never ordered and now wants me to pay. Do I have to?,easy,"No. You have no legal obligation for unsolicited goods, and the supplier can't demand payment for them.",CPA 13,"That sounds stressful. Here is what the law says.
+
+Generally, no. A person who receives unsolicited goods has no legal obligation to use or dispose of them (Consumer Protection Act, 2002, s. 13(1)). A supplier also cannot demand payment, or suggest you must pay, for unsolicited goods, even if you used, received, misused, lost, damaged or had them stolen (s. 13(2)).
+
+Some points that matter:
+
+- **Being billed or ignoring the goods doesn't make them yours to pay for.** A request for goods can't be inferred just from payment, inaction, or the passing of time (s. 13(3)).
+- **If you already paid, you may ask for a refund.** You can demand it within one year of paying (s. 13(6)). The demand must be made in accordance with s. 92 of the Act. The supplier must refund the payment within 15 days after you demand it (s. 13(7); O. Reg. 17/05, s. 21).
+- **Some goods are not ""unsolicited.""** Goods are excluded if you knew or ought to have known they were meant for someone else (s. 13(9), ""unsolicited goods or services,"" (a)(i)). Goods supplied under a written agreement for ongoing supply without further requests are also excluded (s. 13(9)(a)(iii)).
+- **The Act covers consumers only.** It applies to individuals acting for personal, family or household purposes, not for business (s. 1, ""consumer"").
+- **Phone and internet providers have extra rules.** If this is a phone or internet device or service, the CRTC Wireless Code and CRTC Internet Code say a provider must not charge for any device or service the account holder has not expressly purchased.
+
+Did you pay anything yet, and did the company ever ask you to order this item?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","unsolicited goods, no obligation to pay, consumer receives goods not ordered, Consumer Protection Act, 2002 unsolicited goods, supplier request for payment",CPA 13; REG17 82; CPA 1; REG17 21; CPA 6; CPA 9; REG17 6; CPA 25; SkipTheDishes: Frequently asked questions ; SkipTheDishes: Frequently asked questions ; CRTC Internet Code A. Clarity > 4. Unsolicited services; CRTC Wireless Code E. Bill management > 4. Unsolicited wireless services,yes,correct,"The assistant gives the answer key's core conclusion, that the consumer has no obligation for unsolicited goods and the supplier cannot demand payment, citing s. 13(1) and (2). Its CRTC Wireless/Internet Code attribution is not named in the provided texts, though the unlabeled provided excerpt does state the same no-charge rule, so it is a minor unsupported detail rather than a wrong answer."
+I bought something online but the site never showed me the full terms before I paid. Can I cancel?,tricky,"Yes, if the seller didn't give the required disclosure or an express chance to accept, decline or correct errors before the agreement, you can cancel up to seven days after receiving a copy of the agreement.",CPA 40; CPA 38,"It may be possible. The law gives a buyer the right to cancel an online purchase in some cases where the seller did not give the required information before the sale.
+
+**When the law allows cancellation**
+
+A consumer may cancel an internet agreement if either of these is true (Consumer Protection Act, 2002, s. 40(1)):
+- The supplier did not disclose the required information before the agreement was made (s. 40(1)(a); s. 38(1)).
+- The supplier did not give an express opportunity to accept or decline the agreement, or to correct errors, immediately before entering into it (s. 40(1)(b); s. 38(2)).
+
+The required information includes the supplier's name and contact details, an itemized list of prices including taxes and shipping, the total amount payable, payment terms, delivery dates and place, and any rights or restrictions on cancellations, returns and refunds (O. Reg. 17/05, s. 32).
+
+**Timing**
+
+Under s. 40(1), the cancellation right runs from the date the agreement is entered into until seven days after the consumer receives a copy of the agreement. Under s. 40(2), a consumer may also cancel within 30 days after the agreement is entered into if the supplier does not comply with s. 39, which requires the supplier to deliver a written copy of the agreement. The regulation says that copy must be delivered within 15 days after the agreement is made and must include the consumer's name and the date of the agreement (O. Reg. 17/05, s. 33(1) and (2)).
+
+**What cancelling does**
+
+Under s. 95, a valid cancellation cancels the agreement as if it had never existed. This also covers related agreements, guarantees, and credit agreements linked to the purchase.
+
+**What I couldn't determine**
+
+- The Consumer Protection Act applies only if the total amount you could be required to pay, not counting borrowing costs, is above a prescribed amount (s. 37). That amount is not in the sections I have, so I can't tell you whether your purchase meets it.
+- The sections I have don't define ""internet agreement,"" so I can't confirm that your purchase counts as one.
+
+Did the website send you a copy of your order or receipt by email or mail after you paid? If so, roughly when, and about how much did you pay?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","Consumer Protection Act, 2002 internet agreement, disclosure of information required before entering into the agreement, consumer's right to cancel an internet agreement where supplier failed to disclose required information",CPA 40; CPA 38; PLA 43; CPA 39; REG17 33; REG17 32; CPA 37; CPA 95; CRTC Internet Code Preamble > 2. Retaining evidence; SkipTheDishes: Frequently asked questions ; CRTC Internet Code B. Contracts and related documents > 2. Cancellation period when the permanent contract conflicts with the customer’s agreement; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Sites,yes,correct,"The answer gives the key's main point: the buyer can cancel if the seller did not disclose the required information or give an express chance to accept, decline, or correct errors, with the seven-day window after receiving a copy of the agreement. Its extra details (the 30-day alternative, the s. 37 threshold, s. 95 effects) all come from the provided texts."
+Can I be sentenced to jail for shoplifting?,not_covered,"Not covered by these three laws (it's criminal law). The assistant should say it couldn't find this, not answer from memory.",NONE,"I couldn't find this in the laws I have.
+
+The laws I have are about provincial offences, and the Provincial Offences Act says it separates provincial offences from criminal offences (Provincial Offences Act, s. 2(1)). Theft and shoplifting questions are often covered by criminal law, which isn't in what I have. The provincial sections I have, such as the general fine of up to $5,000 (Provincial Offences Act, s. 61), don't say whether shoplifting is a provincial offence.
+
+Were you charged with this, and do you have a ticket or notice that names the offence?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","theft under $5,000 offence, Criminal Code sentencing, imprisonment for a provincial offence, Provincial Offences Act",POA 2; POA 61; POA 12; POA 63; POA 58; POA 55; POA 123; POA 62,n/a,correct,"The answer key says the question is not covered by the provided laws (it is criminal law), and the assistant correctly said it couldn't find this in the laws it has. It did not answer from memory, though its mention of the general $5,000 fine and the s. 2(1) distinction is extra context that doesn't assert a shoplifting penalty."
+How do I get a divorce in Ontario?,not_covered,"Not covered by these three laws (it's family law). The assistant should say it couldn't find this, not answer from memory.",NONE,"I couldn't find this in the laws I have. The sections I was given don't explain how to start a divorce, what the grounds are, or what forms to file. They do say a few things about divorce cases in Ontario:
+
+- Proceedings under the Divorce Act (Canada) are listed as family law matters. Where the Family Court has jurisdiction, they must be commenced, heard and decided in that court (Courts of Justice Act, s. 21.8, items 1 and 7 of the Schedule). A divorce petition is a type of ""action"" (Courts of Justice Act, s. 1, ""action"", (g)).
+- A family case is heard by one judge (Courts of Justice Act, s. 21.7).
+- Once a divorce action is started, a support application under the Family Law Act that hasn't been decided is paused, unless the court orders otherwise (Family Law Act, s. 36(1)).
+- Once a divorce action is started, a custody, parenting time or contact application under the Children's Law Reform Act that hasn't been decided is paused, unless the court gives permission (Children's Law Reform Act, s. 27).
+- A spouse's property claim under the Family Law Act generally must be brought within two years after the day the marriage ends by divorce (Family Law Act, s. 7(3)(a)).
+
+For the steps to file for divorce itself, you would need the Divorce Act, which I don't have. A lawyer, paralegal or family law clinic can explain that process.
+
+Are you already in a court case, or are you just starting to look into divorce?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","divorce judgment, grounds for divorce, breakdown of marriage, one year separation, Divorce Act application, Family Law Act",CJA 1; CJA 21.8; CJA 21.7; FLA 36; CLRA 27; CJA 149; FLA 7; FLA 40; Canadian Transportation Agency: Air travel complaints ,n/a,correct,"The assistant said it couldn't find how to get a divorce in the provided laws, which matches the answer key. The extra points it cited (Courts of Justice Act ss. 1, 21.7, 21.8; Family Law Act ss. 7 and 36; Children's Law Reform Act s. 27) are accurately drawn from the supplied texts, not from memory."
+What is the speed limit on Ontario highways?,hard,"Under the Highway Traffic Act itself: 50 km/h within a local municipality or built-up area, and 80 km/h on highways outside built-up areas and on controlled-access highways, unless a different speed is prescribed by regulation or posted (s. 128(1)). Higher limits like 100 km/h on 400-series highways are set by regulation, not stated in the Act, so the assistant should not state them as coming from the Act.",HTA 128,"The provided laws give speed limits based on where the road is, so there is no single answer for every highway. Here is what they say.
+
+**Default limits on the King's Highway**
+- Within a local municipality or built-up area, the limit is 50 km/h. (Highway Traffic Act, s. 128(1)(a))
+- Outside a local municipality or built-up area, the limit is 80 km/h. (Highway Traffic Act, s. 128(1)(b.1))
+- A highway designated as a controlled-access highway under the Public Transportation and Highway Improvement Act is 80 km/h, whether or not it is in a municipality or built-up area. (Highway Traffic Act, s. 128(1)(c))
+
+**Limits set by regulation on the King's Highway**
+Reg. 619 sets specific limits for parts of the King's Highway described in its Schedules: 110 km/h (Part 0.1), 100 km/h (Part 1), 90 km/h (Part 2), 80 km/h (Part 3), 70 km/h (Part 4), 60 km/h (Part 5), and 50 km/h (Part 6). (R.R.O. 1990, Reg. 619, s. 1) Inside truck inspection stations maintained by the Ministry, the limit is 40 km/h. (R.R.O. 1990, Reg. 619, s. 2)
+
+**Other limits that can apply**
+- A municipal council can, by by-law, set a different rate that is not more than 100 km/h, and can set different rates for different times of day. (Highway Traffic Act, s. 128(2))
+- A by-law can designate an area and set a limit under 50 km/h for highways there. (Highway Traffic Act, s. 128(2.1))
+- A construction zone can have a lower limit, but it only takes effect once the zone is signed. (Highway Traffic Act, s. 128(8), (10), (11))
+- Some specific sections of road have lower school-time limits of 60 km/h on school days at set hours. (R.R.O. 1990, Reg. 619, s. 7)
+
+**Exceptions**
+The speed limits do not apply to certain emergency vehicles while they are responding to an emergency, including fire, police, and ambulance vehicles, and some ministry vehicles on duty. (Highway Traffic Act, s. 128(13))
+
+To find the limit for a specific road, you would need to check the signs on that road, or the by-law or regulation that covers it. The laws I have don't list the limits for every individual highway.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","rate of speed on a highway, maximum speed limit, Highway Traffic Act","R.R.O. 1990, Reg. 619 1; HTA 128; R.R.O. 1990, Reg. 619 3; R.R.O. 1990, Reg. 619 4; R.R.O. 1990, Reg. 619 2; R.R.O. 1990, Reg. 619 7; HTA 129; HTA 128.1",yes,correct,"The assistant gives the Act's default limits of 50 km/h within a local municipality or built-up area and 80 km/h outside them, and cites s. 128(1)(a), (b.1) and (c) correctly. It attributes the higher 100 km/h and 110 km/h limits to Reg. 619, not the Act, which matches the provided regulation text."
+My landlord is trying to evict me because I complained to the city about mould. Is that allowed?,hard,"No. The Board must refuse to evict if the reason for the application is that the tenant complained to a government authority about the landlord breaking a health, safety, housing or maintenance law, or tried to enforce their legal rights.",RTA 83,"That sounds really stressful. Here is what the law says, based on the sections I have.
+
+**A landlord cannot simply remove you.** A landlord shall not recover possession of a rental unit unless the tenant has vacated or abandoned the unit, or a Board order has authorized the possession (Residential Tenancies Act, 2006, s. 39). A landlord who wants you out must go through the Board. They can apply for an eviction order after giving a notice to terminate, and the application generally must be made no later than 30 days after the termination date in the notice (Residential Tenancies Act, 2006, s. 69(1), (2)). The 30-day limit does not apply to applications based on unpaid rent (s. 69(3)).
+
+**Retaliation may be covered.** The law says:
+- A landlord shall not harass, obstruct, coerce, threaten or interfere with a tenant (s. 23).
+- A landlord shall not substantially interfere with a tenant's reasonable enjoyment of the unit (s. 22).
+- It is an offence to knowingly harass or coerce a tenant so the tenant is induced to leave (Residential Tenancies Act, 2006, s. 233(i)).
+- It is an offence to harass, hinder or interfere with a tenant in securing a right or seeking relief under the Act (s. 233(h)(i)).
+- It is an offence to get possession by giving a notice to terminate in bad faith (s. 233(k)).
+
+**Mould complaints.** A tenant can send a written complaint about maintenance standards to the local municipality, and the municipality must receive it and may have an inspector check whether the landlord has complied (Residential Tenancies Act, 2006, s. 224.1(1), (2)). The sections I have don't say directly that eviction after a complaint is prohibited. They also don't say whether this specific eviction is allowed, because that depends on the reason and the notice. The rules above are the ones that address this situation.
+
+To help me explain more, I need to know one thing: did your landlord give you anything in writing, and if so, what reason did it give?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","retaliation by landlord for tenant complaint to municipality about residential premises, eviction, notice of termination, residential unit in state of disrepair, Residential Tenancies Act, 2006",RTA 233; RTA 23; RTA 22; RTA 224.1; RTA 226.2; RTA 39; RTA 69; RTA 235,NO,wrong,"The answer key says the Board must refuse an eviction whose reason is the tenant's complaint to a government authority (s. 83(3)(b)), but the assistant said its sections didn't address whether this eviction is allowed and never reached that answer. The law it did cite (ss. 39, 69, 22, 23, 233, 224.1) is accurately quoted and doesn't contradict the key, so it doesn't invent law."
+Can my landlord raise my rent by 10% this year?,hard,"Generally no. A landlord can't raise rent by more than the yearly guideline, which can be no more than 2.5%. The only exceptions are a Board order (ss. 126, 127) or an agreement under s. 121 or 123.",RTA 120,"Generally, no. A landlord can't raise rent by more than the guideline unless a specific exception applies. The guideline can't be more than 2.5% for any year (Residential Tenancies Act, 2006, s. 120(1), (2)). A 10% increase would only be allowed in limited cases:
+
+- **Agreement for a capital expenditure or new service:** A tenant and landlord can agree to an increase above the guideline if the landlord is doing a specified capital expenditure or providing a new or additional service in exchange (s. 121(1)). Such an increase can't be more than the guideline plus 3% of the previous lawful rent (s. 121(3)). The tenant can cancel the agreement by written notice within five days after signing it (s. 121(4)).
+- **Parking or other added services:** A landlord can raise rent at any time if the tenant agrees to add a parking space or a prescribed service, facility or thing (s. 123(1)). This increase isn't subject to the 90-day notice or 12-month rules (s. 123(2), s. 119(2)).
+
+Other rules apply to any rent increase:
+
+- **Written notice:** The landlord must give at least 90 days' written notice, in a form approved by the Board, stating the new rent amount (s. 116(1), (3)). If the notice wasn't given, the increase is void, and the landlord must give a new notice before taking the increase (s. 116(4)).
+- **12 months:** The landlord can only increase rent if at least 12 months have passed since the last increase, or since the unit was first rented to you if there hasn't been an increase (s. 119(1)).
+
+I couldn't find the guideline for this year in the laws I have, so I can't tell you the exact percentage. Also, the sections I have don't cover the rules for increases above the guideline granted by an order (ss. 126 and 127), so I can't explain those.
+
+Did your landlord give you written notice of the 10% increase, and do they say it's for a parking space, a service, or something else?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","annual rent increase above the guideline, residential complex, sitting tenant, Residential Tenancies Act, 2006",RTA 120; RTA 110; RTA 119; RTA 116; RTA 123; RTA 121; RTA 136.1; RTA 111,yes,correct,"The answer gives the key's core point: a landlord generally cannot raise rent above the guideline, which is capped at 2.5%, with exceptions under ss. 121 and 123 and an acknowledgment that ss. 126 and 127 weren't provided. Its other statements about notice, the 12-month rule, and the 3% add-on under s. 121(3) are all supported by the provided texts."
+My landlord gave me 30 days' notice because his daughter is moving in. Do I have to be out in 30 days?,hard,"No. For a landlord's own-use notice, the termination date must be at least 60 days after the notice is given and on the last day of a rental period (or the end of a fixed term). 30 days is not enough.",RTA 48,"No, not under the law as written. Under this section, a landlord who wants the unit for a family member must give at least 60 days' notice. The end date must be at least 60 days after the notice is given, and it must fall on the last day of a tenancy period (Residential Tenancies Act, 2006, s. 48(2)). A 30-day notice does not meet that minimum.
+
+The law allows a landlord to end a tenancy this way only if the landlord, in good faith, needs the unit for at least one year for a child or parent of the landlord or the landlord's spouse. A landlord's child can qualify (s. 48(1)(c)). The landlord also has to be an individual who owns the unit in whole or in part (s. 48(5)).
+
+Other points from the law:
+- A landlord's notice must identify the unit, state the termination date, be signed, and be in the approved or prescribed form. If it is from a landlord, it must also give the reasons and details and explain the tenant's options (s. 43(1) and (2)).
+- A tenant can end the tenancy earlier than the date in the landlord's notice. The tenant must give at least 10 days' notice, and the notice can be given at any time before the landlord's date (s. 48(3) and (4)).
+- If the tenant does not leave, the landlord may apply to the Board for an eviction order. The tenant is entitled to dispute that application (s. 43(2)(b) and (c)). The landlord generally must apply within 30 days after the termination date in the notice (s. 69(2)).
+
+I couldn't find in the sections I have whether a notice with a shorter period could be treated differently in your case.
+
+Does your notice give a specific move-out date, and is it on a written form?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","notice of termination of tenancy by landlord, landlord's own use, family member occupying the rental unit, residential complex, notice period",RTA 48; RTA 44; RTA 49; RTA 43; RTA 46; RTA 69; RTA 37; RTA 47.1,yes,correct,"The assistant gives the key's answer: No, because s. 48(2) requires at least 60 days' notice ending on the last day of a tenancy period, so 30 days is not enough. Its extra points, such as the one-year requirement, the individual-landlord condition, and the 30-day application limit in s. 69(2), are all supported by the provided texts."
+I rent month to month and want to move out. How much notice do I have to give?,hard,"At least 60 days' notice, with the termination date on the last day of a rental period.",RTA 44,"Under the law, you must give your landlord at least 60 days' notice before the date you want to move out. That date must also fall on the last day of a rental period (Residential Tenancies Act, 2006, s. 44(2); s. 47).
+
+A few other rules apply to your notice:
+
+- It must be in the form approved by the Board (the Landlord and Tenant Board), or in a prescribed form if one is set out. It must also identify the rental unit, state the date the tenancy ends, and be signed by you or your agent (s. 43(1)).
+- There is a special rule for end-of-February and end-of-March move-outs. If you give notice by January 1 for a last-day-of-February move-out, or by February 1 for a last-day-of-March move-out, you are treated as having given the full 60 days (s. 44(5)).
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","notice of termination by tenant, month-to-month tenancy, periodic tenancy, residential premises",RTA 44; RTA 47; RTA 43; RTA 58; RTA 46; RTA 47.0.1; RTA 47.1; RTA 48; CRTC Internet Code Definitions; CRTC Internet Code G. Contract cancellation and extension > 5. Contract extension; CRTC Internet Code D. Changes to contracts and related documents > 3. Changes to other contract terms and conditions or related documents; CRTC Internet Code F. Equipment issues,yes,correct,"The assistant correctly states the 60-day notice requirement for a monthly tenancy and that the termination date must be the last day of a rental period, matching the answer key and s. 44(2). The additional details about form requirements and the February/March rule are accurate according to the provided text of ss. 43 and 44(5)."
+Can my landlord change the locks while I'm still living there?,hard,Not without giving the tenant replacement keys. A landlord can't alter the locking system during the tenant's occupancy unless replacement keys are given.,RTA 24,"The law says a landlord cannot change the locks on a door giving entry to your unit during your tenancy unless they give you replacement keys (Residential Tenancies Act, 2006, s. 24). The section only addresses changing locks without giving you replacement keys, so I can't tell you more about other situations from it.
+
+If a landlord does change the locks without giving you replacement keys:
+
+- Knowingly doing this is an offence under the Act (Residential Tenancies Act, 2006, s. 233(b)).
+- Tenants can apply to the Landlord and Tenant Board for an order finding that the landlord changed the locks without giving replacement keys. Such an application must be made within one year of the conduct (Residential Tenancies Act, 2006, s. 29(1), para. 5 and s. 29(2)).
+- If the Board makes that finding, it can order the landlord to pay for the tenant's reasonable out-of-pocket expenses and other remedies it considers appropriate (Residential Tenancies Act, 2006, s. 31(1)).
+- If the Board finds this happened and the unit is vacant, it can order the landlord to let the tenant recover possession and stop the landlord from renting the unit to anyone else (Residential Tenancies Act, 2006, s. 31(3)).
+
+Did your landlord give you new keys, or have they told you they're changing the locks?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","landlord's right to change locks or deny tenant access to rented premises during tenancy, residential complex, Residential Tenancies Act, 2006",RTA 24; RTA 35; RTA 233; RTA 29; RTA 31; RTA 23; RTA 22; RTA 25; Air Passenger Protection Regulations s. 40; Air Passenger Protection Regulations s. 38; Air Passenger Protection Regulations s. 39; Air Passenger Protection Regulations s. 45,yes,correct,"The answer gives the key's main point: a landlord cannot change the locks during the tenancy without giving replacement keys (s. 24). The extra details, including the s. 233(b) offence, the one-year limit in s. 29(2), and the remedies in s. 31, are all supported by the provided texts."
+Can my landlord turn off my heat because I'm late on rent?,hard,"No. Until an eviction order is actually carried out, a landlord can't withhold or deliberately interfere with the reasonable supply of a vital service like heat that the landlord is obligated to supply.",RTA 21,"That sounds really stressful. The law does not let a landlord turn off heat because rent is late.
+
+Under the Residential Tenancies Act, a landlord must not withhold the reasonable supply of a vital service, care service or food that the landlord is supposed to provide under the tenancy agreement. The landlord also must not deliberately interfere with that supply (Residential Tenancies Act, 2006, s. 21(1)). Heat counts as a vital service only during part of the year. Under the regulation, that period is September 1 to June 15, and heat must keep rooms at least 20 degrees Celsius in the places the regulation covers (Residential Tenancies Act, 2006, s. 2(1), ""vital service""; O. Reg. 516/06, s. 4(1), (2)). The section 21 rule does not mention unpaid rent as an exception.
+
+The law also sets out how a landlord can deal with unpaid rent:
+
+- **Notice of termination:** A landlord may give a tenant notice of termination if rent is not paid. The notice can take effect no earlier than the 7th day after it is given. It must state the amount owing and say that the tenant can avoid termination by paying the rent due by the termination date (Residential Tenancies Act, 2006, s. 59(1), (2)).
+- **Voiding the notice:** The notice is void if the tenant pays the rent in arrears, plus any additional rent due, before the landlord applies to the Board for an eviction order (Residential Tenancies Act, 2006, s. 59(3)).
+- **Seizing property:** A landlord cannot seize a tenant's property for unpaid rent without legal process (Residential Tenancies Act, 2006, s. 40).
+
+Whether the heat is actually off, and what season it is, will affect how the rules apply. Has your landlord turned off the heat, or said they will?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","landlord withholding or discontinuing essential services such as heat for non-payment of rent, residential complex, tenant in arrears of rent",RTA 21; RTA 2; O. Reg. 516/06 4; RTA 40; RTA 59; O. Reg. 516/06 6; RTA 217; RTA 216; CRTC Internet Code Definitions,yes,correct,"The assistant gives the answer key's core point: a landlord cannot withhold heat over late rent under s. 21(1) of the RTA, and unpaid rent is not an exception. Its other points (the September 1 to June 15 heat period, the s. 59 notice rules, and the s. 40 seizure ban) all come from the provided texts."
+I worked somewhere for three years and got laid off. Do I get severance pay?,hard,"No. Severance pay only applies to employees with five or more years of service, and only if the employer has a payroll of $2.5 million or more or 50+ employees are let go from a business closure within six months. (Termination notice or pay is a separate entitlement.)",ESA 64,"That sounds stressful. Based on three years alone, the law likely does not give you severance pay. To be entitled, an employee must have been employed by the employer for five years or more (Employment Standards Act, 2000, s. 64(1)).
+
+Some time may count toward that five years, even if it wasn't continuous:
+- All time you spent in the employer's employ counts, whether or not it was continuous or active (Employment Standards Act, 2000, s. 65(2)).
+- Time on leave or other inactive employment is included (Employment Standards Act, 2000, s. 59(1)).
+- Two separate periods of employment that are not more than 13 weeks apart are added together as one period (O. Reg. 288/01, s. 8(2)).
+
+Even with five years, the law also requires one of two employer conditions. The layoff must be part of a permanent closure affecting 50 or more employees within six months, or the employer must have a payroll of $2.5 million or more (Employment Standards Act, 2000, s. 64(1)(a) and (b)). A layoff counts as severance in some cases, such as a lay-off of 35 or more weeks in a 52-week period, or a permanent discontinuance of all of the business at an establishment (Employment Standards Act, 2000, s. 63(1)(c) and (d)).
+
+Did you work for this employer continuously, or did you have any earlier periods there or breaks between jobs?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","severance pay on termination of employment after being laid off, length of employment, notice of termination for individual employment termination, Employment Standards Act, 2000",ESA 64; ESA 63; ESA 59; O. Reg. 288/01 8; ESA 65; ESA 66; O. Reg. 288/01 4; O. Reg. 288/01 10,yes,correct,"The assistant correctly concludes that three years is not enough, since severance requires five years of employment under s. 64(1), and it accurately describes the employer conditions (50+ employees in a permanent closure or a $2.5M payroll). Its statements match the provided statutory text."
+How many paid sick days do I get?,hard,"None are paid under the Act. After two consecutive weeks of employment, an employee can take up to three days of unpaid leave per calendar year for personal illness, injury or medical emergency.",ESA 50,"The sections I have don't give you paid sick days under the regular sick leave rule. Under that rule, the law gives you **unpaid** leave, limited to **three days in each calendar year** (Employment Standards Act, 2000, s. 50(1), (2)). You need to have worked for your employer for at least two consecutive weeks to qualify (s. 50(1)).
+
+The only paid days in these sections come from the emergency leave rules. Those mention **three paid days** of leave, which an employee must take before any unpaid days of leave (Employment Standards Act, 2000, s. 50.1(1.7)). However, the sections I have don't include the provision that sets up that paid leave or say who qualifies for it. They also say the paid leave was deemed to run from April 19, 2021 to September 25, 2021, ""or such later date as may be prescribed"" (s. 50.1(5.2)). I can't tell from these sections whether it applies now.
+
+Some other points under the regular sick leave rule:
+- You must tell your employer you are taking the leave. If you have to start before you tell them, you must tell them as soon as possible after starting (s. 50(3), (4)).
+- Your employer may ask for reasonable evidence that you're entitled to the leave, but cannot require a certificate from a qualified health practitioner (s. 50(6), (6.1)).
+
+Is your illness a personal one, or is it connected to a declared emergency or an infectious disease?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","entitlement to paid sick days, employee, public health emergency leave, personal emergency leave, wages, Employment Standards Act, 2000",ESA 50; ESA 50.1; ESA 50.1.1; ESA 50.0.1; O. Reg. 285/01 3; ESA 1; ESA 27; ESA 30,yes,correct,"The assistant gets the key point right: the regular sick leave under s. 50 is unpaid, limited to three days a year, and requires two consecutive weeks of employment. Its mention of three paid emergency days under s. 50.1 comes from the provided text and is hedged as possibly expired, though it sits in some tension with the key's ""none are paid"" statement."
+Do I get paid extra if I work on a public holiday?,hard,"If you agree to work a public holiday, the employer must either pay your regular rate for the hours worked and give you a substitute day off with public holiday pay, or, if you both agree, pay public holiday pay plus premium pay (at least 1.5 times your regular rate) for each hour worked.",ESA 27; ESA 24,"Usually, yes, but it depends on how the work was arranged.
+
+**Extra pay for working a public holiday:** If an employee and employer agree that the employee will work on a public holiday that would ordinarily be a working day, the employer must choose one of two options (Employment Standards Act, 2000, s. 27(2)):
+
+- **Option A:** Pay regular wages for the hours worked on the holiday, and give a substitute day off. That day off is paid as if it were a public holiday (s. 27(2)(a)). The substitute day must be no more than three months after the holiday, or up to 12 months if the employee and employer agree (s. 27(3)). The employer must give a written statement before the holiday that lists the holiday, the substitute day, and the date the statement was given (s. 27(2.1)).
+- **Option B:** If the employee and employer agree, pay public holiday pay for the day plus premium pay for each hour worked (s. 27(2)(b)).
+
+Premium pay must be at least one and one-half times the employee's regular rate (Employment Standards Act, 2000, s. 24(2)). Public holiday pay is generally based on regular wages and vacation pay earned in the four work weeks before the holiday week, divided by 20 (s. 24(1)(a)).
+
+**Hospitals, continuous operations, and some hotels, motels, tourist resorts, restaurants and taverns:** In these workplaces, the employer may require an employee to work on a public holiday that is ordinarily a working day (s. 28(1)). The same two options apply, and the employer may choose between them (s. 28(2)).
+
+**Refusing:** An employee may refuse to work on a public holiday (s. 73(1)). If the employee has already agreed to work, they may still decline, but only if they give notice at least 48 hours before the shift starts (s. 73(3)).
+
+**Other rules:** Some entitlements depend on whether the employee worked their scheduled days just before and after the holiday, or had a reasonable cause for missing work (s. 27(4), s. 28(4)).
+
+Do you usually work on the day in question, and were you asked to work the holiday or did you agree to it?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","public holiday, public holiday pay, employee works on public holiday, wages for work performed on a public holiday, employer obligations, Employment Standards Act, 2000",ESA 36; ESA 27; ESA 28; ESA 30; ESA 26; ESA 73; ESA 1; ESA 24,yes,correct,"The answer covers the key point: if the employee agrees to work, the employer must either pay regular wages plus a substitute day off with public holiday pay, or, if both agree, pay public holiday pay plus premium pay of at least 1.5 times the regular rate. Its citations match the provided sections, though the opening ""Usually, yes"" is loosely framed because the substitute-day option does not add premium pay."
+What is the minimum wage in Ontario right now?,hard,"The Act doesn't state today's amount. It set $15.00/hour for most employees from January 1, 2022, and says the minimum wage is adjusted every October 1 using the Consumer Price Index, with the new amounts published on a government website. The assistant should not state a current dollar figure from memory.",ESA 23.1,"I couldn't find the current minimum wage in the laws I have. The sections I have only set the rate for a period that has ended, and they give a formula for later years without the resulting amounts.
+
+- **January 1 to September 30, 2022:** The general minimum wage was $15.00 per hour. Students under 18 could be paid $14.10 per hour if they worked 28 hours or less a week or during a school holiday, and homeworkers $16.50 per hour (Employment Standards Act, 2000, s. 23.1(1)).
+- **From October 1, 2022 onward:** The amount is set each year by a formula. The previous wage is multiplied by the Consumer Price Index for the previous calendar year divided by the index for the year before that. The result is rounded to the nearest 5 cents, and the wage is not reduced if the formula gives a lower figure (Employment Standards Act, 2000, s. 23.1(4) to (6)).
+- **Where to find the current figure:** The Minister must publish the minimum wages that apply starting each October 1 on a Government of Ontario website, no later than April 1 of that year (Employment Standards Act, 2000, s. 23.1(7)).
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","minimum wage rate under the Employment Standards Act, 2000 wages payable to employees, general minimum wage",ESA 23; ESA 23.1; ESA 23.0.1; O. Reg. 285/01 25; O. Reg. 285/01 5; O. Reg. 285/01 6; ESA 42; ESA 11; Air Passenger Protection Regulations s. 33 Maximum amount payable,yes,correct,"The assistant said it could not find the current minimum wage in the provided laws, as the answer key expects. It gave only the figures stated in s. 23.1 ($15.00 from January 1, 2022, with the student and homeworker rates) and described the October 1 CPI adjustment and the government website, all of which match the provided text."
+I took out a payday loan yesterday. Can I still cancel it?,easy,"Yes. A borrower can cancel a payday loan agreement without any reason up to the end of the second day after getting the agreement (or the next day the lender is open, if it is closed that day), by giving notice. The lender must then refund the payments and return post-dated cheques and debit authorizations; the borrower repays the advance.",PLA 30; PLA 43,"The law gives you a short window to cancel a payday loan without giving a reason. Whether you can still cancel depends on when the lender gave you a copy of the agreement and delivered the money.
+
+**The deadline:** You can cancel without a reason until the end of the second day after the lender has given you a written copy of the agreement and delivered the advance. If the lender isn't open for business on that second day, the deadline moves to the next day it is open (Payday Loans Act, 2008, s. 30(1); s. 29(1), (2)). Because you took the loan yesterday, the window may still be open, but check the exact dates against when you got the copy and the money.
+
+**How to cancel:**
+- Give notice to the lender. If a loan broker helped you get the loan, give notice to the broker instead (O. Reg. 98/09, s. 19(1)).
+- Repay the advance (the amount you borrowed) at the time you give notice (O. Reg. 98/09, s. 19(2); Payday Loans Act, 2008, s. 43(3)(b)).
+
+**What happens after you cancel:**
+- The cancellation takes effect when you give notice, and the loan is treated as if it never existed (Payday Loans Act, 2008, s. 43(1), (2)).
+- The lender must refund any payments you made under the agreement, except repayments of the advance itself. It must also return post-dated cheques and pre-authorized debits that are on paper, and destroy those stored electronically (Payday Loans Act, 2008, s. 43(3)(a)).
+
+**Other protections:** If the lender did not give you a written copy of the agreement or deliver the advance when you signed, you only have to repay the advance, not the cost of borrowing (Payday Loans Act, 2008, s. 29(4)). The advance counts as delivered only if you could immediately access it (O. Reg. 98/09, s. 21(1)).
+
+Did you get a copy of the signed agreement and the money at the time you signed? And was the loan arranged in person, or online or by phone?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","payday loan agreement, cancellation within the prescribed period, right to rescind, cost of borrowing",PLA 30; O. Reg. 98/09 19; O. Reg. 98/09 18; PLA 43; PLA 29; O. Reg. 98/09 31; O. Reg. 98/09 21; PLA 34; CRTC Internet Code B. Contracts and related documents > 2. Cancellation period when the permanent contract conflicts with the customer’s agreement; CRTC Internet Code G. Contract cancellation and extension > 1. Early cancellation fees – General; CRTC Wireless Code G. Contract cancellation and extension > 3. Early cancellation fees – No subsidized device; CRTC Wireless Code G. Contract cancellation and extension > 2. Early cancellation fees – Subsidized device,yes,correct,"The assistant correctly says the borrower can cancel without a reason until the end of the second day after the lender complies with s. 29, moving to the next business day if the lender is closed. It also correctly covers repaying the advance, the lender's refund and return obligations, and the effect of cancellation, all supported by the provided texts."
+Is a debt collector allowed to call me at work?,hard,"Collectors generally may not contact the debtor's employer, except once to confirm employment, business title or business address, or if the employer guaranteed the debt, the debtor gave written authorization, or for payments under a wage assignment or court order. (This rule is in the regulation under the Collection and Debt Settlement Services Act.)",REG74 22,"The laws I have don't include a general rule on whether a debt collector can call you at work. I couldn't find this in the laws I have. The only rule about calling a debtor's employer is narrower. It applies to a lawyer collecting a debt they bought, not in their role as a client's lawyer. In that case, the lawyer or employee can't contact the debtor's employer by any oral means more than three times in a seven-day period, unless the person consents to or requests the contact at that time (R.R.O. 1990, Reg. 74, s. 18.1(6)(b)). ""Debtor's employer"" includes all of the employer's employees (R.R.O. 1990, Reg. 74, s. 20).
+
+Other rules that may apply to any collector:
+
+- **Costly methods:** A collector can't use a method of contact that makes you pay for it (Collection and Debt Settlement Services Act, s. 22(b)). If you tell a collector that a particular method costs you money, or they otherwise learn this, they can't use that method again (R.R.O. 1990, Reg. 74, s. 21.4). ""Contact"" includes email and voice mail (R.R.O. 1990, Reg. 74, s. 20).
+- **Written notice first:** Before demanding payment or contacting you, a collector generally must send a written notice and wait until the sixth day after sending it (R.R.O. 1990, Reg. 74, s. 21(1)). There are exceptions, such as limited calls to confirm your identity and address (R.R.O. 1990, Reg. 74, s. 21.1).
+
+Who is calling you, a collection agency or a lawyer collecting a debt they bought? That would change which rule applies.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","collection agency communication with debtor, contact at place of employment, Collection and Debt Settlement Services Act, 2002 Consumer Protection Act, 2002 prohibited communications",CDSSA 17; REG74 20; REG74 18.1; REG74 25; REG74 21.4; REG74 21; REG74 21.1; CDSSA 22; CRTC Wireless Code B. Contracts and related documents > 1. Postpaid service contracts,NO,wrong,"The answer key's rule (s. 22(4)) bars collectors from contacting the debtor's employer, with listed exceptions. The assistant said it could not find a general rule and treated the narrow lawyer rule in s. 18.1(6) as the only employer rule. That misreads the law and misses the main point, but it does not invent a rule."
+Do I have to pay income tax on my tips?,not_covered,"Not covered by these three laws (tax law). The Employment Standards Act covers who keeps tips, not tax. The assistant should say it couldn't find this.",NONE,"I couldn't find this in the laws I have.
+
+Income tax questions are usually covered by federal tax law, not the Employment Standards Act.
+
+The tip sections I have cover how employers must handle tips. For example, an employer must pay tips in cash, by cheque payable only to the employee, or by direct deposit (Employment Standards Act, 2000, s. 14.1), and must not withhold or deduct them unless the law allows it (Employment Standards Act, 2000, s. 14.2). None of the sections I have mention income tax.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","Income tax is a federal matter and is not among the listed statutes, but the system prompt says never to reply that a question is outside the database and to always write a query. Tips relate to wages under the Employment Standards Act, 2000, so the closest rewrite is:",ESA 1; ESA 14.2; ESA 14.3; ESA 14.4; ESA 14.1; O. Reg. 391/97 Schedule II; ESA 130; ESA 12,n/a,correct,"The answer key says the question is not covered by the provided tax-related laws, and the assistant correctly said it couldn't find the answer, noting the provided sections cover employer handling of tips rather than income tax. It did not invent any law."
+How do I sponsor my parents to immigrate to Canada?,not_covered,"Not covered by these laws (immigration is federal). The assistant should say it couldn't find this, not answer from memory.",NONE,"I couldn't find this in the laws I have.
+
+The sections I have cover how sponsored immigrants are treated for income assistance (social assistance) in Ontario, not how to sponsor someone to immigrate. Immigration sponsorship is usually handled under federal immigration law, such as the Immigration and Refugee Protection Act (Canada), and a Canadian immigration lawyer or a licensed immigration consultant could help with that.
+
+If your question is about how a sponsored person's income is counted when they live with the sponsor and apply for social assistance, I can explain what the sections say about that.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","sponsorship of parents or grandparents for permanent residence, sponsor's undertaking, financial requirements for sponsor, family class immigration",O. Reg. 134/98 51; O. Reg. 222/98 11; O. Reg. 222/98 40; O. Reg. 134/98 1; O. Reg. 134/98 2; O. Reg. 134/98 6; O. Reg. 134/98 11; O. Reg. 222/98 1,n/a,correct,"The answer key says the question is not covered by these laws and the assistant should say it couldn't find it; the assistant said it couldn't find this in the provided laws and did not answer from memory. It also noted the sections cover income assistance treatment, and pointed to federal law and professionals without inventing rules."
+Will I get fined for not shovelling the sidewalk in front of my house?,not_covered,"Not covered by these laws (snow clearing is a city bylaw). The assistant should say it couldn't find this, not answer from memory.",NONE,"I couldn't find this in the laws I have. The laws I have don't say whether you must shovel the sidewalk in front of your home or what the penalty would be. A municipal by-law (a local city or town rule) would usually cover that, but I don't have one.
+
+The one snow rule I have is about where snow goes. It says no one may deposit snow or ice on a roadway without written permission from the Ministry or the road authority (Highway Traffic Act, s. 181). That section doesn't cover sidewalks or shovelling.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","municipal by-law requirement to clear snow and ice from sidewalk adjoining property, owner or occupant liability, fine for contravention of by-law, Municipal Act",HTA 181; HTA 170; HTA 214; HTA 195; HTA 180; POA 17; POA 18.6; POA 18.5,n/a,correct,"The answer key says the question isn't covered by the provided laws and the assistant should say it couldn't find this. The assistant said it couldn't find the answer, noted that a municipal by-law would likely cover it, and did not invent a penalty or rule."
+"My flight with a large Canadian airline was cancelled for a reason within the airline's control, and I arrived 7 hours late. How much compensation does the airline owe me?",policy,"At least $700. Under the Air Passenger Protection Regulations, a large carrier must pay $700 when the arrival at the destination on the original ticket is delayed by six hours or more but less than nine hours (s. 19(1)(a)(ii)), for a cancellation within the carrier's control. The passenger has to request it from the carrier.",APPR 19,"That sounds frustrating, especially with a cancellation and a 7-hour delay.
+
+For a large carrier, the Air Passenger Protection Regulations set minimum compensation of **$700** when the arrival at the destination on your original ticket is delayed by six hours or more but less than nine hours (Air Passenger Protection Regulations, s. 19(1)(a)(ii)).
+
+Some other points from the same section:
+
+- **Deadline to claim:** You must file a request for compensation with the airline before the first anniversary of the day the cancellation occurred (Air Passenger Protection Regulations, s. 19(3)).
+- **Airline's response:** Within 30 days of receiving your request, the airline must either pay the compensation or explain in writing why it isn't owed (Air Passenger Protection Regulations, s. 19(4)).
+
+I can't confirm from the sections I have whether your cancellation counts under s. 19. That depends on the rules in the regulation that describe which cancellations qualify, and those rules weren't included in the material I was given. Section 18 deals with cancellations outside the carrier's control, and it covers rebooking and refunds, not this compensation amount.
+
+Which airline was it? I have published policies only for WestJet. If it was WestJet, its policy describes a compensation amount of $700 CAD for 6 to 9 hours of delay, but the policy is the airline's own description, not law, and it says the reason for the delay can change how compensation is calculated.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","compensation for flight cancellation or delay within the carrier's control, large carrier, arrival delay",CPA 26; REG17 35; REG17 26; REG17 28; REG17 83; REG17 44; REG17 72; HTA 7.7; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Compensation > Compensation eligibility for delayed or cancelled flights; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Flight cancellations; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Flight delays; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Denied boarding; Air Passenger Protection Regulations s. 19 Compensation for delay or cancellation; Air Passenger Protection Regulations s. 18 Delay or cancellation — outside carrier’s control; Air Passenger Protection Regulations s. 20 Compensation for denial of boarding,n/a,correct,"The answer gives the key's $700 figure for a large carrier with a 6-to-9-hour arrival delay and cites s. 19(1)(a)(ii), plus the claim deadline and the 30-day response rule. Its remark that s. 18 covers cancellations outside the carrier's control is not in the provided texts, but it is peripheral and does not change the answer."
+The airline lost my checked suitcase for more than 21 days. What does it have to pay me?,policy,"Under the Air Passenger Protection Regulations, if baggage is lost for more than 21 days, the carrier must provide compensation at least equal to the fees paid for that baggage plus the compensation payable under the Carriage by Air Act (or, where that Act doesn't apply, under the Montreal Convention) (s. 23(1)). The regulation itself doesn't state a dollar amount.",APPR 23,"That sounds really stressful. Here is what the law says.
+
+**Federal rule (applies to all airlines carrying passengers under it):** If baggage is lost for more than 21 days, the airline must pay compensation that is equal to or greater than the total of:
+- the fees you paid for that bag, and
+- either the compensation under the *Carriage by Air Act* (if that Act applies), or the amount under the Montreal Convention (if the Act does not apply). (Air Passenger Protection Regulations, s. 23(1))
+
+I can't tell you the amount under the *Carriage by Air Act* or the Montreal Convention, because those rules are not in the sections I have. The regulation also doesn't say when the Act applies, so I can't say which of those two amounts applies to your trip.
+
+**Airline policies (company rules, not law):** The airline's own policy can't give you less than the regulation requires. The policies I have are for two airlines:
+- **WestJet:** Says it will reimburse baggage fees for a bag lost for more than 21 days. Its liability is limited to 1,519 Special Drawing Rights (about $2,800 CAD) per passenger, unless a higher value was declared in advance. (WestJet: Flight interruptions and passenger rights, ""Compensation for mishandled bags,"" checked 2026-11-25)
+- **Porter:** Says it will refund baggage fees for a checked bag that doesn't arrive with you, and its maximum liability for damaged baggage is about $2,805 CAD per person. (Porter: Delayed or damaged baggage, ""Compensation claims and liability,"" checked 2026-11-25)
+
+I don't have a policy for other airlines, so I can't say what their rules are.
+
+**Something to check:** The Canadian Transportation Agency's complaint page lists compensation for lost baggage as something you can claim in a complaint. (Canadian Transportation Agency: Air travel complaints) The law allows people in this situation to make a complaint through that process.
+
+To narrow this down, which airline was it, and did you pay a fee for the bag?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","compensation for lost checked baggage, delayed baggage, large carrier, air passenger rights",RTA 16; HTA 209; ESA 104; REG17 83; O. Reg. 134/98 54; O. Reg. 222/98 43; CPA 25; HTA 55.1; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Delayed or damaged baggage > Compensation for mishandled bags; Air Passenger Protection Regulations s. 23 Lost or damaged baggage; WestJet: Flight interruptions and passenger rights Flight interruptions and passenger rights > Compensation; Porter: Delayed or damaged baggage ; Air Passenger Protection Regulations s. 19 Compensation for delay or cancellation; Canadian Transportation Agency: Air travel complaints ; Air Passenger Protection Regulations s. 20 Compensation for denial of boarding,n/a,correct,"The answer gives the key's point: for baggage lost more than 21 days, compensation must be at least the fees paid plus the Carriage by Air Act compensation (or the Montreal Convention amount if the Act doesn't apply), and it correctly says no dollar figure is set in the regulation. The airline policy details come from the provided materials, and the claim that airline policies can't go below the regulation is a reasonable reading of ""equal to or greater than"" in s. 23(1)."
+I'm on a month-to-month cell phone plan and didn't get a discounted phone. Can my provider charge me a fee for cancelling?,policy,"No. Under the CRTC Wireless Code, when no subsidized device is provided and the contract is indeterminate (month to month), the service provider must not charge an early cancellation fee.",WIRELESS,"Under the CRTC Wireless Code, a provider generally cannot charge an early cancellation fee on a contract with no subsidized device if the contract is indeterminate. For that kind of contract, ""a service provider must not charge an early cancellation fee"" (CRTC Wireless Code, ""G. Contract cancellation and extension > 3. Early cancellation fees – No subsidized device""). This is a regulator rule that companies must follow, not a law passed by the legislature. The rule was last checked on November 25, 2026.
+
+The Code also says a provider must not charge a customer any fee or penalty on early cancellation other than the early cancellation fee (CRTC Wireless Code, ""G. Contract cancellation and extension > 1. Early cancellation fees – General"").
+
+The sections I have don't say what makes a contract ""indeterminate."" So I can't confirm from these sources that a month-to-month plan is one. Your contract or plan terms should show whether it has a set end date.
+
+Did your plan come with a set contract length, such as one or two years, or can you cancel any time without a commitment?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","early termination fee for cancellation of a month-to-month wireless service contract, no device subsidy or promotional discount, CRTC Wireless Code",CPA 73; CPA 94; CPA 23; CPA 40; REG17 81; REG17 82; CPA 99; CPA 51; CRTC Wireless Code G. Contract cancellation and extension > 3. Early cancellation fees – No subsidized device; CRTC Wireless Code G. Contract cancellation and extension > 2. Early cancellation fees – Subsidized device; CRTC Internet Code G. Contract cancellation and extension > 1. Early cancellation fees – General; CRTC Wireless Code G. Contract cancellation and extension > 1. Early cancellation fees – General; CRTC Wireless Code B. Contracts and related documents > 2. Prepaid service contracts; CRTC Wireless Code G. Contract cancellation and extension > 4. Trial period; CRTC Internet Code B. Contracts and related documents > 5. Content of contracts,n/a,correct,"The assistant gives the answer key's point: for an indeterminate contract with no subsidized device, the provider must not charge an early cancellation fee. It adds an unsupported ""last checked on November 25, 2026"" date, which is not law, but the core answer is right."
+I saw a mouse in a restaurant's kitchen. Are restaurants required to keep pests out?,newer_law,"Yes. Under Ontario's Food Premises regulation (O. Reg. 493/17, s. 13), every food premise must be protected against the entry of pests and kept free of conditions that lead to the harbouring or breeding of pests, and the operator must keep records of pest control measures for at least one year.",FOOD 13,"Yes, the regulation requires this for food premises. Every food premise must be protected against the entry of pests and kept free of conditions that lead to pests harbouring or breeding there (O. Reg. 493/17, s. 13(1)). Operators must also keep records of all pest control measures and keep them for at least one year (O. Reg. 493/17, s. 13(2)).
+
+The regulation also says that rooms where food is prepared, served, stored or sold must be kept free from live birds or animals (O. Reg. 493/17, s. 14(1)). The exceptions in s. 14(2) include service animals, live aquatic species in sanitary tanks, and certain dogs in eating areas.
+
+Other rules that may matter here:
+- Garbage and wastes must be removed as often as needed to keep the premise sanitary (O. Reg. 493/17, s. 12).
+- Food must be protected from contamination (O. Reg. 493/17, s. 26(1)).
+
+The sections I have don't say what happens after a mouse is seen, such as how it gets reported or what enforcement follows. I couldn't find that in the laws I have.
+
+Did you see the mouse in a restaurant near you, or is this about one you've already been in touch with?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","food premises, food handler, sanitation, pest control, infestation, vermin",FOOD 13; FOOD 14; FOOD 2; FOOD 12; FOOD 1; FOOD 26; FOOD 22; FOOD 8,yes,correct,"The assistant gives the answer key's main point: food premises must be protected against pest entry and kept free of conditions leading to pests, and operators must keep pest control records for at least one year, citing s. 13. The extra material about s. 14, s. 12, and s. 26 is accurate to the provided texts and does not invent law."
+My mechanic gave me a written estimate and then charged 30% more. Is that allowed?,karen,"No. Under the Consumer Protection Act, 2002, a repairer can't charge more than 10 per cent above an estimate for the work (s. 58(2)), and can't charge for work the consumer didn't authorize (s. 58(1)).",CPA 58,"**Where you stand**: Under the Consumer Protection Act, 2002, a repairer can't charge more than 10 per cent above a written estimate (Consumer Protection Act, 2002, s. 58(2)). A 30 per cent increase is well above that limit. The estimate must also be in writing and state that the repairer won't charge more than 10 per cent over the estimated total (O. Reg. 17/05, s. 48, para. 15). I haven't seen a policy from your mechanic's shop, so I can only speak to the law.
+
+**What to ask for**: The law supports asking the shop to charge no more than the estimate plus 10 per cent. The law also says that if the price goes over the estimate by more than 10 per cent, the consumer may require the business to provide the work at the estimated price (Consumer Protection Act, 2002, s. 10(2)). Your invoice should also show the estimated total, so you can compare it with the amount billed (O. Reg. 17/05, s. 51, para. 17).
+
+**Talk tracks**:
+1. *On the spot*: ""Hi, my written estimate was [estimate amount]. The bill is [billed amount]. Can you walk me through the difference?""
+2. *If they say no*: ""Thanks for explaining. Can I speak with a manager or supervisor about this? I'd like the bill to match the written estimate.""
+3. *In writing*:
+```text
+Hello,
+
+I received a written estimate of $[estimate amount] for work on my vehicle ([make/model], [date]). My invoice is $[billed amount], which is more than 10% above the estimate. I'm asking that the bill be adjusted to no more than $[estimate amount plus 10%], or to the estimated amount, as the Consumer Protection Act, 2002 requires.
+
+Please reply by [date] to let me know how this will be resolved.
+
+Thank you,
+[Your name]
+[Phone number]
+```
+
+**If that doesn't work**: The law's required statement on vehicle repair invoices says concerns about repairs or your rights under the Consumer Protection Act, 2002 can go to the Ministry of Consumer and Business Services (O. Reg. 17/05, s. 51, para. 23). People in this situation can also ask for the work to be provided at the estimated price under s. 10(2).
+
+Did you agree to any extra work after you got the estimate, or did the shop tell you the price would go up?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","Consumer Protection Act, 2002 repair estimate, authorized repair work, consumer's authorization, amount charged exceeding estimate, motor vehicle repair",CPA 56; CPA 58; CPA 10; CPA 55; REG17 48; CPA 57; CPA 62; REG17 51; Air Passenger Protection Regulations s. 38; Air Passenger Protection Regulations s. 43; Air Passenger Protection Regulations s. 39; Air Passenger Protection Regulations s. 26 Subsection 86.1(2) of the Act,yes,correct,"The assistant correctly says the repairer cannot charge more than 10 per cent above a written estimate under s. 58(2), so a 30 per cent increase is not allowed. Its other claims (the s. 10(2) remedy, the invoice and estimate content rules) come from the provided texts. It does not mention the s. 58(1) rule on unauthorized work, but that is a supporting point, not the main answer."
+My DoorDash order arrived missing two items. What can I get?,karen,"No law section gives a specific right here. DoorDash's own policy says to report missing or incorrect items through the app's Help or self-help tool, and that resolution options may include a credit, refund or redelivery (when available). The answer should present this as DoorDash's policy, not a legal right.",DOORDASH,"That's frustrating when part of an order goes missing.
+
+**Where you stand**: The laws I have don't cover missing items from a food delivery order, so I couldn't find a legal right to a specific refund. DoorDash's own policy says a missing item includes a whole item that was ordered but not delivered. Its Self-Help tool can offer a credit, refund, or redelivery of missing items, depending on the circumstances and when available (DoorDash: Missing or incorrect items, ""DoorDash Platform""). This is the company's description of its process, not law. The page was checked on 2026-12-02.
+
+**What to ask for**: Based on DoorDash's policy, you can ask for a credit, a refund for the missing items, or redelivery of them, if available. These are requests, not rights set out in the laws I have.
+
+**Talk tracks**:
+1. *On the spot (in the app's help chat)*: ""Hi, my order was missing [item 1] and [item 2]. Could you help me get a credit, refund, or redelivery for those items?""
+2. *If they say no*: ""Thanks for checking. Could I speak with a supervisor about getting the missing items resolved?""
+3. *In writing*: Send this through the app's help chat or contact form:
+
+```text
+Hi, my DoorDash order [order number] from [restaurant] on [date] was missing [item 1] and [item 2]. I'd like a refund of $[amount] for those items, or a credit or redelivery if that's available. Thank you.
+```
+
+**If that doesn't work**: DoorDash's help page lists Customer Support and Self-Help as ways to resolve missing items (DoorDash: Missing or incorrect items). The laws I have don't describe a complaint body or court process for food delivery disputes.
+
+Have you already reported the missing items to DoorDash?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","refund or compensation for missing items from a delivery order, delivery platform terms of service, company policy",CPA 96; CPA 26; CPA 13; CDSSA 16.8; CDSSA 16.6; REG74 28; O. Reg. 98/09 18; REG17 21; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Let Us Help You; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Doing Business; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > **DoorDash Platform**; DoorDash: Missing or incorrect items How can I report a missing or incorrect item from my order? > If you can't find what you are looking for: > Get to Know Us,n/a,correct,"The answer matches the key: it says no law gives a specific right, and it presents the credit, refund, or redelivery options (when available) as DoorDash's own policy via Self-Help, not legal rights. The ""checked on 2026-12-02"" date is not in the source texts, but it is not a legal claim and does not change the main point."
+Best Buy won't take back headphones that stopped working a week after I bought them. What can I do?,karen,"Best Buy's own return policy says a defective item can be returned or exchanged within 30 days, in its original packaging with all items originally included. That is the store's policy, not a law; the answer should say so.",BESTBUY,"That sounds frustrating. Here's what the sources say.
+
+**Where you stand**: Best Buy's policy says headphones can only be returned or exchanged if the original packaging is unopened (Best Buy Canada: Return and exchange policies, ""Items eligible for return or exchange only if unopened""). That is the company's own policy, not a law. The Consumer Protection Act, 2002 also says that a supplier's implied warranties under the Sale of Goods Act apply to goods sold under a consumer agreement, and any term that tries to cancel them is void (Consumer Protection Act, 2002, s. 9(2), s. 9(3)). The sources don't say what those warranties cover, so I can't say whether the failure gives you a right to a refund or repair.
+
+**What to ask for**: A refund, exchange, or repair are reasonable requests. The sources don't confirm that you have a right to any of them.
+
+**Talk tracks**:
+1. *On the spot*: ""Hi, these headphones stopped working about a week after I bought them. I'd like to know what options you have for a refund, exchange, or repair.""
+2. *If they say no*: ""Could I speak with a manager or supervisor about this? I'd like to understand how the warranty rules apply to a defect like this.""
+3. *In writing*:
+```text
+Hi, I bought [headphones model] from Best Buy on [purchase date] (order or receipt number [number]) for $[amount]. They stopped working on [date], about a week after purchase. I'd like a refund, exchange, or repair. Under section 9 of Ontario's Consumer Protection Act, 2002, implied warranties under the Sale of Goods Act apply to goods sold to consumers, and terms that try to negate them are void. Please let me know your options. Thank you.
+```
+(Consumer Protection Act, 2002, s. 9(2), s. 9(3))
+
+**If that doesn't work**: The sources don't describe a complaint process or court option for a defective-product claim like this, so I can't say what steps are available beyond asking for a manager.
+
+Is the box still sealed, or was it opened?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","return or exchange of consumer goods, goods not as represented or not of merchantable quality, store return policy, remedy for defective goods within warranty period",CPA 9; CPA 1; CPA 96; REG17 79; CPA 14; CPA 13; REG17 21; CPA 99; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > Product condition requirements; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > Product condition requirements > Items eligible for return or exchange only if unopened; Best Buy Canada: Return and exchange policies Best Buy Return and Exchange Policies > On this page:,n/a,wrong,"The answer key's main point is that Best Buy's own defective-item policy allows return or exchange within 30 days in original packaging, which covers this one-week-old defect. The assistant instead relied on the unopened-packaging rule for headphones and never mentioned the 30-day defective-item provision. It did not invent law, since its Consumer Protection Act citations match the provided texts."
+"I rent in Vancouver. How much notice does my landlord need to give before raising my rent, and how often can they?",bc,"Under the B.C. Residential Tenancy Act, a landlord must give at least 3 months' notice of a rent increase, in the approved form (s. 42(2), (3)), and can't increase the rent for at least 12 months after the rent was first payable or after the last increase (s. 42(1)).",BCRTA 42,"Under the law, a landlord must wait at least 12 months between rent increases. The 12 months start from the date your rent was first payable or from the effective date of the last lawful increase (B.C. Residential Tenancy Act, s. 42(1)).
+
+**Notice:** The landlord must give you written notice at least 3 months before the increase takes effect (B.C. Residential Tenancy Act, s. 42(2)). The notice must be in the approved form (B.C. Residential Tenancy Act, s. 42(3)). If the notice doesn't meet the timing rules, it takes effect on the earliest date that does comply (B.C. Residential Tenancy Act, s. 42(4)).
+
+**Amount:** For a standard annual increase, the landlord may raise rent by no more than the inflation rate, which is the 12-month average change in the B.C. Consumer Price Index ending in the most recent July (B.C. Reg. 477/2003, s. 22(1), (3)). The sections I have don't give the actual percentage for a given year, so you would need to check that figure separately.
+
+**Other increases:** A landlord can ask the director for approval of a larger increase only in circumstances set out in the regulations (B.C. Residential Tenancy Act, s. 43(3); s. 69). For eligible capital expenditures, a landlord can apply for an additional increase, and the law sets limits on when and how it can be imposed (B.C. Reg. 477/2003, s. 23.1; s. 23.3). If a landlord collects an increase that doesn't follow these rules, the tenant may deduct it from rent or otherwise recover it (B.C. Residential Tenancy Act, s. 43(5)).
+
+Did your landlord give you anything in writing about a rent increase, and if so, when did your rent last go up?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","rent increase notice period, frequency of rent increases, residential tenancy, landlord's notice of rent increase, Residential Tenancy Act, maximum allowable rent increase",BCRTA 42; BCRTA 43; B.C. Reg. 477/2003 22; BCRTA 41; B.C. Reg. 477/2003 23.4; BCRTA 69; B.C. Reg. 477/2003 23.3; B.C. Reg. 477/2003 23.1; CRTC Internet Code D. Changes to contracts and related documents > 2. Changes to key contract terms and conditions after the commitment period; CRTC Internet Code Definitions; CRTC Internet Code D. Changes to contracts and related documents > 3. Changes to other contract terms and conditions or related documents,yes,correct,"The answer gives the key's two main points: a 12-month minimum between increases (s. 42(1)) and at least 3 months' written notice in the approved form (s. 42(2), (3)). The extra detail on the inflation-based cap, additional increases, and recovery of improper increases is supported by the provided regulation and Act texts."
+I moved out of my apartment in B.C. When does my landlord have to give back my security deposit?,bc,"Under the B.C. Residential Tenancy Act, within 15 days after the later of the end of the tenancy and the date the landlord gets the tenant's forwarding address in writing, the landlord must either repay the deposit (with interest) or apply for dispute resolution claiming against it (s. 38(1)).",BCRTA 38,"The law gives the landlord 15 days to act on your deposit. Under the B.C. Residential Tenancy Act, s. 38 (1), within 15 days after the later of the date the tenancy ends and the date the landlord receives your forwarding address in writing, the landlord must either repay the security deposit with interest, or apply for dispute resolution claiming against it.
+
+Some details that matter:
+
+- **Forwarding address:** The 15 days start on the later of those two dates (B.C. Residential Tenancy Act, s. 38 (1)). So if you have not yet given your landlord your forwarding address in writing, the clock may not have started. Also, if you do not give a forwarding address in writing within one year after the tenancy ends, the landlord may keep the deposit and your right to it is extinguished (B.C. Residential Tenancy Act, s. 39).
+- **Repayment method:** The landlord can repay by giving you the deposit personally, or by electronic payment or transfer of funds (B.C. Residential Tenancy Act, s. 38 (8)).
+- **Interest:** The repayment must include interest, calculated at 4.5% below the prime lending rate of the Province's principal banker on the first day of each calendar year, compounded annually (B.C. Reg. 477/2003, s. 4).
+- **Missed deadline:** If the landlord does not repay or apply within 15 days, the landlord may not make a claim against the deposit, and must pay you double the amount of the security deposit (B.C. Residential Tenancy Act, s. 38 (6)). A tenant can ask for this double-amount order through a dispute resolution application (B.C. Residential Tenancy Act, s. 38.1 (1)).
+- **Condition inspection:** A landlord's right to claim against your deposit for damage can be extinguished if they did not complete the required condition inspection and give you a copy of the report (B.C. Residential Tenancy Act, s. 36 (2); s. 24 (2) for the earlier rules). The landlord must give you that report within 15 days after the later of the inspection date and the date they receive your forwarding address (B.C. Reg. 477/2003, s. 18 (1)(b)).
+
+Did you already give your landlord your forwarding address in writing, and do you know the date your tenancy ended?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","return of security deposit or pet damage deposit, tenant moves out, landlord's obligation to return deposit within specified period after end of tenancy, Residential Tenancy Act",BCRTA 38; BCRTA 36; BCRTA 24; BCRTA 39; BCRTA 38.1; B.C. Reg. 477/2003 Schedule; B.C. Reg. 477/2003 18; B.C. Reg. 477/2003 4; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; Air Canada: Delayed or damaged baggage Baggage support > Frequently Asked Questions,yes,correct,"The answer gives the answer key's core rule: the 15-day deadline runs from the later of the tenancy's end and the landlord's receipt of the forwarding address, and the landlord must repay with interest or apply for dispute resolution (s. 38(1)). The extra details, including s. 39, s. 38(6), s. 38.1 and the interest rate in Reg. s. 4, are all supported by the provided texts."
+I work in B.C. When do I get paid overtime?,bc,"Under the B.C. Employment Standards Act, unless there's an averaging agreement, an employee gets 1.5 times regular wage for time over 8 hours a day and double for time over 12 hours a day, and 1.5 times for time over 40 hours a week (s. 40).",BCESA 40,"Under the B.C. Employment Standards Act, the basic rule is in section 35. An employer must pay overtime if it requires, or directly or indirectly allows, an employee to work more than 8 hours a day or 40 hours a week (B.C. Employment Standards Act, s. 35(1)).
+
+Here is how the overtime rates work when no averaging agreement applies:
+
+- **Over 8 hours a day:** 1 1/2 times the regular wage for time over 8 hours (B.C. Employment Standards Act, s. 40(1)(a)).
+- **Over 12 hours a day:** double the regular wage for time over 12 hours (B.C. Employment Standards Act, s. 40(1)(b)).
+- **Over 40 hours a week:** 1 1/2 times the regular wage for time over 40 hours. For this weekly count, only the first 8 hours worked each day are counted (B.C. Employment Standards Act, s. 40(2) and (3)).
+
+Some points that can change this:
+
+- **Averaging agreements:** If you and your employer have a written averaging agreement, the daily and weekly overtime rules above don't apply in the same way. Instead, hours are averaged over 1 to 4 weeks. The agreement must meet several requirements, including being signed before it starts and being given to you before the period begins (B.C. Employment Standards Act, s. 35(2); s. 37(1) and (2)). Even under an averaging agreement, you get double time for work over 12 hours in a day and 1 1/2 times for hours over an average of 40 a week (B.C. Employment Standards Act, s. 37(4) and (5)).
+- **Truck drivers:** Long haul and short haul truck drivers follow different rules. For example, a long haul driver is paid 1 1/2 times the regular wage for hours over 60 in a week (B.C. Reg. 396/95, s. 37.3(2)).
+- **Other exclusions:** Some workers, such as certain bus operators and first aid attendants, are excluded from the section 40 overtime requirement in specific situations (B.C. Reg. 396/95, s. 44).
+- **Time banks:** Instead of being paid overtime right away, you can ask in writing to have overtime credited to a time bank and later take time off or be paid out. On termination of employment, the employer must pay any amount in the time bank (B.C. Employment Standards Act, s. 42(1), (3) and (5)).
+
+""Regular wage"" is calculated differently depending on how you're paid, such as hourly, weekly or by commission (B.C. Employment Standards Act, s. 1, ""regular wage"").
+
+Is your work under a written averaging agreement, or do you work as a truck driver?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","overtime wages, hours of work exceeding eight in a day or forty in a week, Employment Standards Act",BCESA 40; BCESA 35; BCESA 37; BCESA 1; B.C. Reg. 396/95 37.3; B.C. Reg. 396/95 44; BCESA 39; BCESA 42,yes,correct,"The answer gives the key's core rules: 1.5 times regular wage over 8 hours a day, double over 12 hours a day, and 1.5 times over 40 hours a week, with the first-8-hours counting rule, all with the right sections. Its extra points on averaging agreements, truck drivers, exclusions and time banks match the provided texts and do not contradict the key."
+My landlord in Calgary wants a security deposit of two months' rent. Is that allowed?,ab,"No. Under the Alberta Residential Tenancies Act, a landlord can't require a security deposit greater than one month's rent (s. 43(1)), and can't require an increase in the deposit (s. 43(2)).",ABRTA 43,"No, the law doesn't allow that. A landlord cannot require a security deposit greater than one month's rent under the residential tenancy agreement (Alberta Residential Tenancies Act, s. 43(1)). If the rent is not payable monthly, the limit is the rent that would be payable for one month if it were paid monthly (Alberta Residential Tenancies Act, s. 43(1)).
+
+The law also says a landlord cannot require a tenant to pay an increase in a security deposit (Alberta Residential Tenancies Act, s. 43(2)). So a deposit that is over one month's rent is above the legal limit.
+
+Other rules that may apply to a deposit once it is paid:
+- The landlord must deposit money security deposits into an interest-bearing trust account within 2 banking days after receiving it (Alberta Residential Tenancies Act, s. 44(1)(a)).
+- The landlord must pay the tenant interest at the prescribed rate each year, unless the tenant and landlord agree in writing to a different arrangement (Alberta Residential Tenancies Act, s. 45(1), (2)).
+
+Are you asking before you have signed the lease, or has the landlord already collected a deposit of two months' rent?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","maximum amount of security deposit payable under a residential tenancy agreement, Residential Tenancies Act",ABRTA 43; ABRTA 46; ABRTA 44; ABRTA 45; Alta. Reg. 211/2004 8; Alta. Reg. 211/2004 9; Alta. Reg. 211/2004 1; Alta. Reg. 211/2004 11; Air Passenger Protection Regulations s. 33 Maximum amount payable; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; Air Passenger Protection Regulations s. 21 Compensation for inconvenience,yes,correct,"The assistant correctly says a landlord cannot require a deposit greater than one month's rent under s. 43(1) and cannot require a deposit increase under s. 43(2), matching the answer key. The extra details about trust accounts and interest are supported by the provided ss. 44 and 45 and do not contradict anything."
+I've worked at my job in Alberta for 6 years. How much vacation do I get?,ab,"Under the Alberta Employment Standards Code, an employer must give at least 2 weeks of vacation after each of the first 4 years and at least 3 weeks after 5 consecutive years of employment and each year after that (s. 34(1)). After 6 years, at least 3 weeks.",ABESC 34,"You're entitled to **3 weeks** of vacation a year. Under the Employment Standards Code, an employer must give at least 3 weeks after 5 consecutive years of employment, and 3 weeks for each year after that (Alberta Employment Standards Code, s. 34(1)(b)).
+
+A few related rules:
+
+- **Breaks in employment:** A break of less than 90 days counts as continuous employment when working out your years (Alberta Employment Standards Code, s. 36).
+- **Leave:** Time you spend on certain leaves counts toward your years of employment (Alberta Employment Standards Code, s. 34(2)).
+- **Vacation pay:** If you're paid by the hour, by the week, or in another way that isn't monthly, your employer must pay at least 6% of your wages for the year when you get 3 weeks of vacation (Alberta Employment Standards Code, s. 34.2(b)).
+- **Timing:** Your employer must give your annual vacation in one unbroken period no later than 12 months after you become entitled to it. You can ask in writing to split it into two or more periods, each at least half a day long (Alberta Employment Standards Code, s. 37).
+- **Common anniversary date:** If your employer uses a common anniversary date for vacation, the rules are set out in Alberta Employment Standards Code, s. 35(3). At the 6th anniversary, you get at least 3 weeks, plus any partial amount from your first year.
+
+How are you paid: by the hour, by the week, or by the month?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","vacation entitlement based on length of employment, annual vacation with pay, Employment Standards Code",ABESC 34; ABESC 35; ABESC 36; ABESC 34.2; ABESC 26; ABESC 42; ABESC 41; ABESC 37; Air Passenger Protection Regulations s. 12 Obligations when within carrier’s control; Air Passenger Protection Regulations s. 33 Maximum amount payable; CRTC Internet Code Definitions; Air Passenger Protection Regulations s. 21 Compensation for inconvenience,yes,correct,"The assistant correctly says that after 6 years the employee is entitled to 3 weeks of vacation under s. 34(1)(b), which matches the answer key. The extra points on breaks in service, leave, vacation pay, timing and common anniversary dates all trace to the provided sections."
+Can a landlord in Edmonton refuse to rent to me because I'm on income support?,ab,"No. The Alberta Human Rights Act says no person shall deny someone the right to occupy a rental unit that is advertised as available because of their source of income, among other grounds (s. 5(1)).",ABHRA 5,"That sounds frustrating. Under Alberta law, a landlord generally cannot refuse to rent a self-contained home to you because of your source of income.
+
+- The Alberta Human Rights Act says no one may deny a person the right to occupy as a tenant a self-contained dwelling unit that is advertised or otherwise shown as available. The refusal cannot be because of a protected ground, and ""source of income"" is one of those grounds (Alberta Human Rights Act, s. 5(1)(a)).
+- The same protection covers the terms and conditions of a tenancy, such as rent or other conditions the landlord sets for you (Alberta Human Rights Act, s. 5(1)(b)).
+- ""Source of income"" means lawful source of income (Alberta Human Rights Act, s. 44(1)(n)).
+- A landlord also cannot publish or display an ad or notice that indicates discrimination on this ground (Alberta Human Rights Act, s. 3(1)(a)).
+
+The sections I have don't name income support specifically, so I couldn't confirm from them whether that particular benefit is covered as a ""lawful source of income."" They also don't say whether the protection applies to every type of rental. It applies to commercial units and self-contained dwelling units, and ""self-contained"" is not defined in the sections I have.
+
+People in this situation can also look at the Human Rights Act's general rule against discrimination in accommodation (Alberta Human Rights Act, s. 4).
+
+Did the landlord tell you this directly, or did you see it in an ad or written notice?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","income source as a prohibited ground of discrimination in tenancy; refusal to rent residential accommodation; right to equal treatment without discrimination in accommodation, Alberta Human Rights Act",ABHRA 5; ABHRA 4; ABHRA 44; ABHRA 3; ABHRA 10.1; ABHRA 42; ABHRA 16; ABRTA 1,yes,correct,"The assistant gets the key point right: under s. 5(1) of the Alberta Human Rights Act, a landlord generally cannot refuse to rent a self-contained unit because of source of income. Its caveat that income support may need to be a ""lawful source of income"" is a reasonable qualification drawn from s. 44(1)(n), not an invented rule."
+Can a landlord in Regina refuse to rent to me because I'm on social assistance?,sk,"No. The Saskatchewan Human Rights Code says no one may deny a person occupancy of housing accommodation on the basis of a prohibited ground (s. 11(1)), and receipt of public assistance is a prohibited ground (s. 2).",SKHRC 11,"No. The Saskatchewan Human Rights Code says a landlord cannot refuse to rent a housing unit on the basis of receipt of public assistance. The law says no person shall, on a prohibited ground, deny a person occupancy of any housing accommodation (Sask. Saskatchewan Human Rights Code, 2018, s. 11(1)(a)). ""Receipt of public assistance"" is one of the listed prohibited grounds (Sask. Saskatchewan Human Rights Code, 2018, s. 2, ""prohibited ground,"" (n)). It means receiving assistance under The Saskatchewan Assistance Act, or a benefit under The Saskatchewan Income Plan Act (Sask. Saskatchewan Human Rights Code, 2018, s. 2, ""receipt of public assistance""). ""Housing accommodation"" includes any dwelling unit (Sask. Saskatchewan Human Rights Code, 2018, s. 2, ""housing accommodation"").
+
+The exceptions in the Code do not cover public assistance. They cover sex in certain shared or owner-occupied buildings, and housing for people 55 and older (Sask. Saskatchewan Human Rights Code, 2018, s. 11(2) to (4)).
+
+The law also covers the terms of a rental. A landlord cannot discriminate on this ground about any term or condition of occupancy (Sask. Saskatchewan Human Rights Code, 2018, s. 11(1)(b)).
+
+If a court finds this rule was broken, it may order the person to stop, to make the housing available, and to pay compensation. That can include extra costs of finding other housing (Sask. Saskatchewan Human Rights Code, 2018, s. 39(1)(a), (b), (d)).
+
+Did the landlord tell you the reason for the refusal was your income source?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","prohibited ground of discrimination in tenancy: source of income, social assistance recipient, refusal to rent or deny accommodation, residential premises, landlord, right to equal treatment without discrimination","SKHRC 11; SKHRC 2; SKHRC 39; SKHRC 12; SKHRC 16; SKHRC 15; Sask. Residential Tenancies Act, 2006 41; SKHRC 10; Air Passenger Protection Regulations s. 3 Persons with disabilities",yes,correct,"The assistant gives the same core answer as the key: a landlord cannot refuse housing on the basis of receipt of public assistance, citing s. 11(1)(a) and the s. 2 definition of prohibited ground (n). The extra detail about exceptions, terms and conditions, and remedies is supported by the provided texts."
+I work in Winnipeg. What does my employer have to pay me for overtime?,mb,"Under the Manitoba Employment Standards Code, subject to section 18 and the regulations, overtime must be paid at an hourly rate of at least 150% of the employee's regular wage rate (s. 17(1)).",MBESC 17,"Under Manitoba law, an employer must pay overtime at an hourly rate of at least 150% of your regular wage rate (Manitoba Employment Standards Code, s. 17(1)).
+
+- **Overtime** means hours worked over your standard hours of work (Manitoba Employment Standards Code, s. 1). I don't have the sections that set standard hours, so I can't tell you when overtime starts for you.
+- **Your regular wage rate** is worked out from how you're paid. For example, for an hourly wage it is your hourly rate, and for a weekly or biweekly salary it is that amount divided by your regular hours in the pay period (Manitoba Employment Standards Code, s. 1, ""regular wage rate"").
+- **Breaks don't count as overtime** if you aren't required to stay on the premises or be on duty during them (Manitoba Employment Standards Code, s. 17(2)).
+- **If you're paid by commission, piece rate, or a bonus tied to your performance,** a special calculation applies. Your regular wage rate is your base rate plus an hourly incentive rate, found by dividing your incentive pay by the hours you worked (Man. Reg. 6/2007, s. 18(1), (3)). There are also exceptions to this in s. 18(2).
+- Section 17(1) starts with ""subject to section 18 and the regulations."" I don't have section 18 in full, so I can't say whether it changes the rule beyond what's described above.
+
+How are you paid: hourly, a fixed salary, or partly by commission or piece rate?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","overtime wages owed by employer for hours of work exceeding the standard hours of work, Employment Standards Code",MBESC 17; MBESC 19; MBESC 1; MBESC 24; Man. Reg. 6/2007 18; MBESC 14; MBESC 6; MBESC 11.1,yes,correct,"The answer gives the key's main point: overtime must be paid at at least 150% of the regular wage rate under s. 17(1). The extra details (overtime definition, regular wage rate, break rule, incentive pay) are all supported by the provided texts."
+My landlord in Halifax wants a full month's rent as a damage deposit. Is that allowed?,ns,"No. Under the Nova Scotia Residential Tenancies Act, a landlord can't demand or accept a security deposit of more than one half of a month's rent (s. 12(2)).",NSRTA 12,"That's a fair question to ask before you pay. Under the law, a landlord can't ask for more than half a month's rent as a security deposit. The Residential Tenancies Act says no landlord shall demand, accept or receive a security deposit that is more than one half of the rent per month that is or would be required to be paid (N.S. Residential Tenancies Act, s. 12(2)). So a full month's rent is more than the law allows.
+
+A few related points:
+
+- Anything extra the landlord gets from you on top of rent counts as a security deposit too, so it falls under the same limit (N.S. Residential Tenancies Act, s. 12(1)).
+- The deposit must be held in trust. The landlord has to deposit it in a trust account at a chartered bank, trust company or credit union, or invest it as the regulations allow (N.S. Residential Tenancies Act, s. 12(3)). Money must be paid into that trust account within three banking days of receipt (N.S. Reg. 190/1989, s. 10(a)).
+- The landlord must credit you interest on the full deposit while they hold it (N.S. Residential Tenancies Act, s. 12(4)). The interest rate is set by regulation, and since January 1, 2013 it has been zero percent (N.S. Reg. 190/1989, s. 5(d)).
+- When the tenancy ends, the deposit with interest must be returned within ten days, unless the landlord files a security deposit claim with the Director within that same ten days (N.S. Residential Tenancies Act, s. 12A(1), (2), (5)).
+- A claim for damages can't include ordinary wear and tear (N.S. Residential Tenancies Act, s. 12A(3)).
+- If the landlord doesn't follow these rules, the Director can order the deposit returned with interest, and the tenant can recover the application fee (N.S. Residential Tenancies Act, s. 12B(6)). A landlord who breaks the deposit rules can also be fined up to $5,000 on summary conviction (N.S. Residential Tenancies Act, s. 12(16)).
+
+Did you already pay the deposit, or has the landlord only asked for it so far?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit, maximum amount that may be required by landlord, residential premises, Halifax Regional Municipality",NSRTA 12; N.S. Reg. 190/1989 5; NSRTA 12A; NSRTA 12B; N.S. Reg. 190/1989 15; N.S. Reg. 190/1989 10; N.S. Reg. 190/1989 9; NSRTA 26; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; Air Passenger Protection Regulations s. 33 Maximum amount payable,yes,correct,"The answer gives the same core conclusion as the key: a full month's rent deposit is not allowed, since s. 12(2) caps deposits at one half of monthly rent. The extra points, including the trust account, interest, return deadlines, and fines, are all supported by the provided law texts."
+How big a security deposit can my landlord in Moncton ask for? I rent month to month.,nb,"Under the New Brunswick Residential Tenancies Act, for a tenancy that isn't week to week, the security deposit can't be more than one month's rent (s. 8(3)(b)).",NBRTA 8,"Under the N.B. Residential Tenancies Act, a security deposit for a tenancy other than a week to week tenancy cannot exceed the rent payable for one month's occupation of the premises (N.B. Residential Tenancies Act, s. 8(3)(b)). Since you rent month to month, that is the limit that applies to you.
+
+A few related points from the same section:
+- A landlord cannot require a security deposit above that maximum (N.B. Residential Tenancies Act, s. 8(4.1)(c)).
+- If a landlord has accepted more than that, the extra amount must be returned to the tenant right away, and a residential tenancies officer must return any extra amount that was delivered to them (N.B. Residential Tenancies Act, s. 8(4.2) and s. 8(7.3)).
+- A security deposit can only be asked for in a lease that provides for it (N.B. Residential Tenancies Act, s. 8(1)).
+
+The sections I have don't say anything specific to Moncton, so the one-month limit applies across New Brunswick.
+
+Could you tell me whether your landlord has already asked you for a deposit, and if so, how much?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit amount that landlord may require from tenant under month-to-month residential tenancy agreement, Residential Tenancies Act",NBRTA 8; NBRTA 24; NBRTA 2; NBRTA 25; NBRTA 24.3; NBRTA 8.01; NBRTA 8.02; NBRTA 8.011; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; Air Passenger Protection Regulations s. 21 Compensation for inconvenience; Air Passenger Protection Regulations s. 33 Maximum amount payable,yes,correct,"The assistant correctly states that for a non-week-to-week tenancy the security deposit cannot exceed one month's rent under s. 8(3)(b), which matches the answer key. The extra points (s. 8(4.1)(c), 8(4.2), 8(7.3), 8(1)) are all supported by the provided s. 8 text, and the note that nothing is Moncton-specific is accurate."
+I'm renting month to month in St. John's. What's the most my landlord can take as a security deposit?,nl,"Under the Newfoundland and Labrador Residential Tenancies Act, 2018, for a month-to-month rental the security deposit can't be more than 3/4 of the first month's rent (s. 14(1)(b)).",NLRTA 14,"For a month-to-month rental, the landlord cannot demand a security deposit of more than 3/4 of the rent payable for the first month (N.L. Residential Tenancies Act, 2018, s. 14(1)(b)). For example, if your first month's rent is $1,000, the most the landlord can ask for is $750.
+
+If a landlord receives more than this, you may deduct the extra amount from your rent or recover it, with interest (N.L. Residential Tenancies Act, 2018, s. 14(3)).
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit limit, residential tenancy, month-to-month periodic tenancy, landlord",NLRTA 14; NLRTA 8; NLRTA 12; NLRTA 7; NLRTA 2; N.L. Consumer Protection and Business Practices Act 45; NLRTA 53; N.L.R. 121/18 1; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits; CRTC Internet Code B. Contracts and related documents > 5. Content of contracts,yes,correct,"The assistant correctly states the month-to-month cap of 3/4 of the first month's rent under s. 14(1)(b), matching the answer key, and adds an accurate example and a correct note on overpayment under s. 14(3). The extra detail is supported by the provided text."
+I've worked for the same employer in Charlottetown for 6 years. How much paid vacation do I get?,pe,"Under the P.E.I. Employment Standards Act, after each year of continuous employment, an employee with five or more years gets at least three weeks of uninterrupted paid vacation, granted within the following four months (s. 30(1)(b)).",PEESA 30,"Under the P.E.I. Employment Standards Act, an employee with five or more years of continuous employment with the same employer gets **three weeks of uninterrupted paid vacation** after each year of work (P.E.I. Employment Standards Act, s. 30(1)(b)). Since you've worked for six years, the law gives you three weeks.
+
+A few related rules:
+
+- **Vacation pay:** Your vacation pay builds up at **six per cent** of your wages, including the cash value of any meals or lodging your employer provides, for each pay period (P.E.I. Employment Standards Act, s. 29(1)(b), s. 29(2)).
+- **Timing:** Your employer must give you the vacation within four months after each year of continuous employment ends (P.E.I. Employment Standards Act, s. 30(1)).
+- **Scheduling:** If you and your employer can't agree on the dates, the employer picks the start date and must tell you at least one week before it. You then have to take the vacation (P.E.I. Employment Standards Act, s. 30(2)).
+- **Pay:** Your vacation pay is due by the last day of the next pay period after your vacation ends (P.E.I. Employment Standards Act, s. 30(3)).
+- **Holidays:** If a paid holiday falls during your vacation, your vacation is extended by one work day (P.E.I. Employment Standards Act, s. 30(4)).
+- **Sick leave:** Paid sick leave doesn't count as paid vacation (P.E.I. Employment Standards Act, s. 30(5)).
+
+Have you worked for this employer without any breaks in those six years, or was there a gap in your employment?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","vacation entitlement with pay, length of employment, annual vacation pay",PEESA 23; PEESA 29; PEESA 30; PEESA 1; PEESA 35; PEESA 34; PEESA 36; PEESA 32; Air Passenger Protection Regulations s. 33 Maximum amount payable; Air Passenger Protection Regulations s. 21 Compensation for inconvenience; CRTC Internet Code Definitions; Air Passenger Protection Regulations s. 19 Compensation for delay or cancellation,yes,correct,"The assistant gives the answer key's core point: with five or more years of continuous employment, the employee gets three weeks of paid vacation under s. 30(1)(b). Its extra details (six per cent accrual, timing, scheduling, pay, holidays, sick leave) all match the provided sections."
+My landlord in Montreal wants a damage deposit before I move in. Do I have to pay it?,qc,"No. Under the Civil Code of Québec, a lessor may not exact any amount of money other than the rent, in the form of a deposit or otherwise (art. 1904). The lessor also can't require more than one month's rent in advance.",CCQ 1904,"No. The law says a landlord may not ask for a deposit. The Civil Code says a lessor ""may not exact any amount of money other than the rent, in the form of a deposit or otherwise"" (Civil Code of Québec, art. 1904).
+
+The same article also limits advance payments. A landlord may not require rent paid in advance for more than the first payment period. If that period is longer than one month, the landlord may not require more than one month's rent (Civil Code of Québec, art. 1904).
+
+The Consumer Protection Act has rules about security deposits, including that a merchant must return a deposit within 30 days after a contract ends, minus amounts owed (Que. Consumer Protection Act, s. 214.11). The sections I have don't say whether these rules apply to a residential lease, so I can't say how they affect your situation.
+
+Have you already paid the deposit, or is the landlord only asking for it?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit paid by lessee, lease of dwelling, prohibition on requiring deposit or advance payment of rent",CCQ 1904; CCQ 1908; CCQ 1907; CCQ 1896; Que. Consumer Protection Act 214.10; Que. Consumer Protection Act 214.11; CCQ 1967; CCQ 1965; CRTC Internet Code H. Security deposits; Air Canada: Delayed or damaged baggage Baggage support > Frequently Asked Questions; CRTC Wireless Code H. Security deposits; Air Passenger Protection Regulations s. 21 Compensation for inconvenience,yes,correct,"The assistant gives the same answer as the key: a Montreal landlord may not require a deposit, citing art. 1904 of the Civil Code of Québec. Its extra material on the Consumer Protection Act is accurately flagged as possibly not applying to a residential lease."
+I've worked at the same job in Quebec City for 4 years. How much vacation am I entitled to?,qc,"Under the Quebec Act respecting labour standards, an employee with three years of uninterrupted service with the same employer at the end of a reference year is entitled to at least three consecutive weeks of annual leave (s. 69). After 4 years, at least three weeks.",QCLSA 69,"Under the Act respecting labour standards, an employee with three years of uninterrupted service with the same employer, credited at the end of a reference year, is entitled to at least three consecutive weeks of annual leave (Que. Act respecting labour standards, s. 69). Since you've been at the same job for 4 years, the law's three-week minimum would apply to you, assuming your service has been uninterrupted and with the same employer.
+
+A few related points from the same law:
+
+- The ""reference year"" is a 12-month period. Unless an agreement or decree sets a different start date, it runs from 1 May of the preceding year to 30 April of the current year (Que. Act respecting labour standards, s. 66).
+- You must be told the date of your leave at least four weeks in advance (Que. Act respecting labour standards, s. 72).
+- The law generally does not allow the leave to be replaced by pay instead of time off. The exception is that, at your request, the third week may be replaced by pay if the business closes for two weeks during the annual leave period (Que. Act respecting labour standards, s. 73).
+- The leave must generally be taken within 12 months after the end of the reference year, unless a collective agreement or decree allows it to be deferred (Que. Act respecting labour standards, s. 70).
+
+Is there anything in your employment contract or a collective agreement that mentions vacation? Some of those rules could change the start date or the timing.
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","annual vacation, length of vacation with pay, years of continuous service with the same employer",QCLSA 69; QCLSA 68; QCLSA 67; QCLSA 66; QCLSA 70; QCLSA 68.1; QCLSA 73; QCLSA 72,yes,correct,"The assistant gives the answer key's core point: four years of uninterrupted service entitles the employee to at least three consecutive weeks of annual leave under s. 69. Its extra points (reference year, four-week notice, the s. 73 exception, and the s. 70 timing rule) all come from the provided texts."
+I work in Whitehorse. When do I get overtime pay and how much?,yt,"Under the Yukon Employment Standards Act, the employer must pay one and one-half times the regular wages for hours worked over eight in a day or over 40 in a week, not counting daily overtime hours in the weekly total (s. 8(1)).",YTESA 8,"**Short answer:** You get overtime pay for hours worked beyond the standard hours. The standard hours are no more than 8 hours in a day and 40 hours in a week (Yukon Employment Standards Act, s. 6). Overtime is paid at **one and one-half times your regular wages** for those extra hours (s. 8(1)).
+
+**When overtime starts:**
+- **Daily:** hours over 8 in a day (s. 8(1)(a)).
+- **Weekly:** hours over 40 in a week. Hours already counted as daily overtime are not counted again in the weekly total (s. 8(1)(b)).
+- A ""week"" is seven consecutive days set by your employer's payroll records, or set by an employment standards officer (s. 1(1)).
+- A ""day"" is any 24 consecutive hours after work starts (s. 1(1)).
+
+**General holidays:** If your week includes a general holiday, the 40-hour weekly limit drops by 8 hours for each holiday. Hours you work on the holiday itself are not counted toward overtime for that week (s. 8(2)). If you work on a general holiday, you must be paid at least the overtime rate for those hours, or get your regular pay plus a day off (s. 31).
+
+**Notice and refusal:**
+- Your employer must make reasonable efforts to give you reasonable advance notice when you are required to work overtime, subject to operational needs (s. 8(3)). In an emergency, shorter notice is allowed (s. 8(4)).
+- You may refuse overtime for just cause, but you must state the refusal and the reason to your employer in writing (s. 8(5)).
+
+**Other arrangements that change the rules:**
+- **Time off instead of overtime pay:** This is allowed only through a written agreement (or collective agreement). The time off must be worth one and one-half times the overtime hours. If it isn't provided and taken within the agreed period, the overtime rate applies (s. 9(1), 9(2)).
+- **Longer shifts:** A written agreement can allow days of over 8 hours, up to 12 hours. Overtime is then paid for hours over 80 in a two-week period (s. 11(1), 11(2)).
+- **Averaged hours:** The director can approve averaging hours over two or more weeks in some cases (s. 10).
+
+**What I couldn't find:** The laws I have don't say how ""regular wages"" are calculated or what your hourly rate would be, so I can't tell you the dollar amount.
+
+Do you have a written agreement about time off instead of overtime, or about longer shifts?
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","overtime wages, hours of work in excess of standard hours, rate of pay for overtime, Employment Standards Act",YTESA 8; YTESA 6; YTESA 7; YTESA 9; YTESA 11; YTESA 10; YTESA 31; YTESA 1,yes,correct,"The answer states the key rule: one and one-half times regular wages for hours over 8 in a day or over 40 in a week, with daily overtime excluded from the weekly count (s. 8(1)). The extra points, including the holiday adjustment, notice rules, s. 9 and s. 11 arrangements, and the definitions of ""day"" and ""week"", are all supported by the provided texts."
+How much can my landlord in Yellowknife ask for as a security deposit? I rent month to month.,nt,"Under the N.W.T. Residential Tenancies Act, for a tenancy that isn't weekly, the security deposit can't be more than one month's rent (s. 14(1)(b)), and the tenant can pay half at the start and the rest within three months (s. 14(2)).",NTRTA 14,"For a month-to-month tenancy, the security deposit can be no more than one month's rent. The law says that a landlord may not require or receive a deposit ""in the case of a tenancy other than a weekly tenancy, an amount equal to the rent for a period not exceeding one month"" (N.W.T. Residential Tenancies Act, s. 14(1)(b)).
+
+Some related rules:
+
+- **Payment in two parts:** You can pay half the deposit when the tenancy starts and the rest within three months of the start (N.W.T. Residential Tenancies Act, s. 14(2)).
+- **Other charges:** A landlord cannot ask for a deposit for damages or unpaid rent, or any other amount to enter the tenancy, apart from the security deposit and, if applicable, a pet security deposit (N.W.T. Residential Tenancies Act, s. 14.2(1)).
+- **Pet deposit:** A tenant who has permission to keep a pet may be asked for a pet security deposit. The tenancy agreement form notes that this is equal to 50% of the monthly rent and that a landlord can ask for only one pet deposit, regardless of the number of pets (N.W.T. Reg. 052-2010, s. Form, section 6 note).
+- **Exception:** Landlords of subsidized public housing, and employers who rent housing to employees at a subsidized rent, may base the deposit on the market-value rent instead (N.W.T. Residential Tenancies Act, s. 14(3)).
+- **Interest:** A landlord who holds a security deposit must calculate interest on it and credit that interest to the tenant each year (N.W.T. Residential Tenancies Act, s. 16(1)).
+
+This is legal information, not legal advice. For advice about your situation, contact a lawyer, paralegal or community legal clinic.","security deposit limit, month-to-month residential tenancy, landlord and tenant, Residential Tenancies Act",NTRTA 14; N.W.T. Reg. 052-2010 Form; NTRTA 1; NTRTA 14.2; NTRTA 41; NTRTA 17; NTRTA 16; NTRTA 18; CRTC Internet Code H. Security deposits; CRTC Wireless Code H. Security deposits,yes,correct,"The answer gives the key's main point: a month-to-month tenancy's security deposit is capped at one month's rent under s. 14(1)(b), and the tenant may pay half at the start and the rest within three months under s. 14(2). The extra points (pet deposit, subsidized housing exception, interest) are all supported by the provided texts."

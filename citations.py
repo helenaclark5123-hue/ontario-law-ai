@@ -44,12 +44,12 @@ MAX_SECTION_CHARS = 6000
 # How many times the judge is asked; the majority verdict wins.
 VOTES = 3
 
-from get_laws import ALL_NAMES  # the Acts and regulations in the database
+from get_laws import ALL_NAMES, cite  # the Acts and regulations in the database
 
 LAW_NAME = re.compile("|".join(re.escape(name) for name in ALL_NAMES))
 # "s. 116(1)", "ss. 22-23", "section 106": group 1 is the number(s) after it.
 CITATION = re.compile(
-    r"\b(?:ss?\.|sections?)\s*"
+    r"\b(?:ss?\.|sections?|arts?\.|articles?)\s*"
     r"(\d+(?:\.\d+)*(?:\([^)\s]*\))*(?:\s*(?:,|and|to|-|–)\s*\d+(?:\.\d+)*(?:\([^)\s]*\))*)*)"
 )
 SECTION_NUMBER = re.compile(r"(?<![(\w.])(\d+(?:\.\d+)*)")
@@ -211,7 +211,7 @@ def judge_support(client, citations, model=JUDGE_MODEL):
         text = relevant_text(sections[(c["law"], c["section"])], c["claims"])
         given = "yes" if c["given"] else "NO"
         blocks.append(
-            f"[{i}] {c['law']}, s. {c['section']}\n"
+            f"[{i}] {cite(c['law'], c['section'])}\n"
             f"WAS THE ASSISTANT GIVEN THIS SECTION? {given}\n"
             f"CLAIM(S) IN THE ANSWER:\n{claims}\n"
             f"OFFICIAL SECTION TEXT:\n{text}"

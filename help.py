@@ -315,3 +315,65 @@ for _code, _items in _FREE.items():
     FREE_HELP_BY_PROVINCE[_code] = [(name, what, url, "") for name, what, url in _items]
     _links = [(name, url) for name, _, url in _items]
     ESCALATION_BY_PROVINCE[_code] = {key: (sentence, _links) for key, (sentence, _) in ESCALATION.items()}
+
+
+# ---- Quebec, Yukon, Northwest Territories (checked Dec 6, 2026) ----
+# The N.W.T. government sites didn't load from here, so those four links were confirmed
+# through search results. No working Yukon legal aid or general consumer complaint page
+# could be confirmed, so Yukon points to its public legal information service instead.
+QC_TAL = _link("Tribunal administratif du logement (Quebec)", "Hears disputes between landlords and tenants.",
+               "https://www.tal.gouv.qc.ca/en")
+QC_CNESST = _link("Labour standards complaint (CNESST)", "Workers can file a complaint about labour standards.",
+                  "https://www.cnesst.gouv.qc.ca/en/file-complaint")
+QC_OPC = _link("Office de la protection du consommateur", "Information and help with a problem with a business.",
+               "https://www.opc.gouv.qc.ca/en/consumer/")
+QC_CDPDJ = _link("Commission des droits de la personne et des droits de la jeunesse",
+                 "Takes complaints under the Quebec Charter of human rights and freedoms.", "https://www.cdpdj.qc.ca/en")
+YT_RTO = _link("Residential Tenancies Office (Yukon)", "Dispute resolution for landlords and tenants.",
+               "https://yukon.ca/en/resolve-landlord-or-tenant-dispute")
+YT_ES = _link("Wage complaint (Yukon employment standards)", "Workers can submit a wage complaint.",
+              "https://yukon.ca/en/employment/employment-standards/submit-wage-complaint")
+YT_PLEA = _link("Yukon Public Legal Education Association", "Free legal information and referrals in Yukon.",
+                "https://www.yplea.com/")
+YT_HRC = _link("Yukon Human Rights Commission", "Takes complaints under the Yukon Human Rights Act.",
+               "https://yukonhumanrights.ca/")
+NT_RENTAL = _link("Rental Office (N.W.T.)", "Rental officers resolve disputes between landlords and tenants.",
+                  "https://www.justice.gov.nt.ca/en/rental-officer-decisions/")
+NT_ES = _link("Employment standards complaint (N.W.T.)", "Workers can file a complaint about employment standards.",
+              "https://www.ece.gov.nt.ca/en/services/employment-standards/filing-complaint")
+NT_CONSUMER = _link("Consumer Affairs (N.W.T.)", "Free complaint and mediation service for problems with a business.",
+                    "https://www.maca.gov.nt.ca/en/services/consumer-affairs")
+NT_HRC = _link("N.W.T. Human Rights Commission", "Takes complaints under the N.W.T. Human Rights Act.",
+               "https://nwthumanrights.ca/")
+
+NEXT_STEPS.update({
+    "Civil Code of Québec": [QC_TAL],
+    "Que. Act respecting labour standards": [QC_CNESST],
+    "Que. Consumer Protection Act": [QC_OPC],
+    "Que. Charter of human rights and freedoms": [QC_CDPDJ],
+    "Yukon Residential Tenancies Act": [YT_RTO],
+    "Yukon Employment Standards Act": [YT_ES],
+    "Yukon Consumers Protection Act": [YT_PLEA],
+    "Yukon Human Rights Act": [YT_HRC],
+    "N.W.T. Residential Tenancies Act": [NT_RENTAL],
+    "N.W.T. Employment Standards Act": [NT_ES],
+    "N.W.T. Consumer Protection Act": [NT_CONSUMER],
+    "N.W.T. Human Rights Act": [NT_HRC],
+})
+for _code, _consumer in (("QC", QC_OPC), ("YT", YT_PLEA), ("NT", NT_CONSUMER)):
+    POLICY_NEXT_STEPS_BY_PROVINCE[_code] = {**POLICY_NEXT_STEPS, "Stores and returns": [_consumer],
+                                            "Food and delivery": [_consumer]}
+_FREE2 = {
+    "QC": [("Legal Aid Quebec (Commission des services juridiques)", "Free or low-cost lawyers for people who qualify.",
+            "https://www.csj.qc.ca/home/"),
+           ("Éducaloi", "Plain-language legal information for Quebec.", "https://educaloi.qc.ca/en/")],
+    "YT": [("Yukon Public Legal Education Association", "Free legal information and referrals.", "https://www.yplea.com/"),
+           ("Yukon Human Rights Commission", "Free, confidential questions about human rights.", "https://yukonhumanrights.ca/")],
+    "NT": [("Legal Aid (N.W.T.)", "Legal help for people who qualify, and free outreach advice.",
+            "https://www.justice.gov.nt.ca/en/legal-aid/"),
+           ("N.W.T. Human Rights Commission", "Information and complaints about discrimination.", "https://nwthumanrights.ca/")],
+}
+for _code, _items in _FREE2.items():
+    FREE_HELP_BY_PROVINCE[_code] = [(name, what, url, "") for name, what, url in _items]
+    _links = [(name, url) for name, _, url in _items]
+    ESCALATION_BY_PROVINCE[_code] = {key: (sentence, _links) for key, (sentence, _) in ESCALATION.items()}

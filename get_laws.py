@@ -94,9 +94,10 @@ for regulation in REGULATIONS:
 
 # ---- Other provinces (core laws: renting, work, buying things, human rights) ----
 PROVINCES = {"ON": "Ontario", "BC": "British Columbia", "AB": "Alberta", "SK": "Saskatchewan", "MB": "Manitoba",
-             "NS": "Nova Scotia", "NB": "New Brunswick", "NL": "Newfoundland and Labrador", "PE": "Prince Edward Island"}
+             "NS": "Nova Scotia", "NB": "New Brunswick", "NL": "Newfoundland and Labrador", "PE": "Prince Edward Island",
+             "QC": "Quebec", "YT": "Yukon", "NT": "Northwest Territories"}
 SHORT = {"ON": "Ontario", "BC": "B.C.", "AB": "Alberta", "SK": "Sask.", "MB": "Manitoba", "NS": "N.S.", "NB": "N.B.",
-         "NL": "N.L.", "PE": "P.E.I."}
+         "NL": "N.L.", "PE": "P.E.I.", "QC": "Quebec", "YT": "Yukon", "NT": "N.W.T."}
 
 # "dataset" is the exact name in the A2AJ dataset; "name" is how answers cite it.
 # Names start with the province so they never clash with Ontario's (both have a
@@ -145,6 +146,22 @@ PROVINCE_LAWS = [
     {"province": "PE", "citation": "RSPEI 1988, c E-6.3", "name": "P.E.I. Employment Standards Act", "topic": "Work"},
     {"province": "PE", "citation": "RSPEI 1988, c C-19", "name": "P.E.I. Consumer Protection Act", "topic": "Buying things"},
     {"province": "PE", "citation": "RSPEI 1988, c H-12", "name": "P.E.I. Human Rights Act", "topic": "Human rights"},
+    # Quebec. Renting is in the Civil Code: only the articles on leases (1851 to 2000) are used.
+    {"province": "QC", "citation": "CQLR c CCQ-1991", "name": "Civil Code of Québec", "topic": "Renting",
+     "articles": (1851, 2000)},
+    {"province": "QC", "citation": "CQLR c N-1.1", "name": "Que. Act respecting labour standards", "topic": "Work"},
+    {"province": "QC", "citation": "CQLR c P-40.1", "name": "Que. Consumer Protection Act", "topic": "Buying things"},
+    {"province": "QC", "citation": "CQLR c C-12", "name": "Que. Charter of human rights and freedoms", "topic": "Human rights"},
+    # Yukon (the Residential Tenancies Act, 2025 replaced the Residential Landlord and Tenant Act on Sept 1, 2025)
+    {"province": "YT", "citation": "SY 2025, c 7", "name": "Yukon Residential Tenancies Act", "topic": "Renting"},
+    {"province": "YT", "citation": "RSY 2002, c 72", "name": "Yukon Employment Standards Act", "topic": "Work"},
+    {"province": "YT", "citation": "RSY 2002, c 40", "name": "Yukon Consumers Protection Act", "topic": "Buying things"},
+    {"province": "YT", "citation": "RSY 2002, c 116", "name": "Yukon Human Rights Act", "topic": "Human rights"},
+    # Northwest Territories
+    {"province": "NT", "citation": "RSNWT 1988, c R-5", "name": "N.W.T. Residential Tenancies Act", "topic": "Renting"},
+    {"province": "NT", "citation": "SNWT 2007, c 13", "name": "N.W.T. Employment Standards Act", "topic": "Work"},
+    {"province": "NT", "citation": "RSNWT 1988, c C-17", "name": "N.W.T. Consumer Protection Act", "topic": "Buying things"},
+    {"province": "NT", "citation": "SNWT 2002, c 18", "name": "N.W.T. Human Rights Act", "topic": "Human rights"},
 ]
 PROVINCE_REGULATIONS = [
     {"province": "BC", "citation": "BC Reg 477/2003", "name": "B.C. Reg. 477/2003", "title": "Residential Tenancy Regulation",
@@ -194,7 +211,32 @@ PROVINCE_REGULATIONS = [
      "parent": "P.E.I. Employment Standards Act"},
     {"province": "PE", "citation": "PEI Reg EC379/26", "name": "P.E.I. Reg. EC379/26", "title": "Minimum Wage Order",
      "parent": "P.E.I. Employment Standards Act"},
+    {"province": "QC", "citation": "CQLR c N-1.1, r 3", "name": "CQLR c N-1.1, r. 3", "title": "Regulation respecting labour standards",
+     "parent": "Que. Act respecting labour standards"},
+    {"province": "QC", "citation": "CQLR c P-40.1, r 3", "name": "CQLR c P-40.1, r. 3",
+     "title": "Regulation respecting the application of the Consumer Protection Act", "parent": "Que. Consumer Protection Act"},
+    {"province": "YT", "citation": "YOIC 2025/160", "name": "Y.O.I.C. 2025/160", "title": "Residential Tenancies Regulation",
+     "parent": "Yukon Residential Tenancies Act"},
+    {"province": "NT", "citation": "NWT Reg 020-2008", "name": "N.W.T. Reg. 020-2008", "title": "Employment Standards Regulations",
+     "parent": "N.W.T. Employment Standards Act"},
+    {"province": "NT", "citation": "NWT Reg 052-2010", "name": "N.W.T. Reg. 052-2010", "title": "Residential Tenancies Regulations",
+     "parent": "N.W.T. Residential Tenancies Act"},
 ]
+
+CIVIL_CODE = "Civil Code of Québec"
+
+
+def cite(law, number):
+    """How a section is cited: 'Residential Tenancies Act, 2006, s. 116', but the
+    Civil Code is numbered by article: 'Civil Code of Québec, art. 1896'."""
+    return f"{law}, {'art.' if law == CIVIL_CODE else 's.'} {number}"
+
+
+def in_range(number, first, last):
+    """Whether a section/article number like '1892.1' is between first and last."""
+    import re as _re
+    match = _re.match(r"\d+", str(number))
+    return bool(match) and first <= int(match.group()) <= last
 
 
 def laws_in(province):
@@ -307,6 +349,10 @@ def fetch_laws():
                 continue
             law = law_record(rows.iloc[0], item["name"], province)
             law["display"] = f"{item['name']} ({PROVINCES[province]})"
+            if "articles" in item:
+                law["sections"] = {k: v for k, v in law["sections"].items() if in_range(k, *item["articles"])}
+                law["num_sections"] = len(law["sections"])
+                law["display"] = f"{item['name']}, articles on leases ({PROVINCES[province]})"
             laws.append(law)
         regulations = download_ontario("REGULATIONS", province)
         for reg in [r for r in PROVINCE_REGULATIONS if r["province"] == province]:

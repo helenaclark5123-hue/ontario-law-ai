@@ -157,7 +157,7 @@ for tab, code in zip(st.tabs([SHORT[c] for c in PROVINCES]), PROVINCES):
 section("The details")
 counts = section_counts()
 saved = {law["name"]: law for law in load_saved_laws()}
-with st.expander(f"Laws covered in the other provinces ({len(PROVINCE_LAWS)} Acts and {len(PROVINCE_REGULATIONS)} regulations)"):
+with st.expander(f"Laws covered in the other provinces and territories ({len(PROVINCE_LAWS)} Acts and {len(PROVINCE_REGULATIONS)} regulations)"):
     st.markdown("Outside Ontario, The Bridge covers the four topics people ask about most: "
                 "renting, work, buying things and human rights. It asks which province you live in at the start of "
                 "each conversation and only uses that province's laws.")
@@ -219,7 +219,7 @@ with st.expander("Limitations"):
         f"""
 - **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
 - **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
-- **Nine provinces so far.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; for the other eight provinces, only renting, work, buying things and human rights. Quebec, the three territories, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
+- **Every province, Yukon and the N.W.T.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; everywhere else, only renting, work, buying things and human rights. For Quebec, renting uses only the Civil Code's articles on leases, and the French version of Quebec laws prevails if it differs from the English. Nunavut, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
 - **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
 - **Your files are read, not stored.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read, and kept only while your browser tab is open. Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
 - **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.

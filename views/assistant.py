@@ -15,7 +15,7 @@ from entropy import quick_confidence
 from flags import form_url, send_to_form
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
                       FileProblem, to_block)
-from get_laws import PROVINCE_REGULATIONS, PROVINCES, REGULATIONS
+from get_laws import PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, cite
 from help import ESCALATION_BY_PROVINCE, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS_BY_PROVINCE
 from search import retrieve
 from summary import build_summary, make_pdf
@@ -68,7 +68,7 @@ def karen_toggle():
 
 
 def section_title(law, number, info):
-    return f"{law}, s. {number}" + (f" — {info['heading']}" if info["heading"] else "")
+    return cite(law, number) + (f" — {info['heading']}" if info["heading"] else "")
 
 
 def show_laws(message, lookup):
