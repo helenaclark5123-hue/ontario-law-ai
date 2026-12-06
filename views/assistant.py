@@ -2,6 +2,7 @@
 
 import html
 import json
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -186,8 +187,42 @@ def asks_first(message):
     return not extract_citations(content, None) and NOT_FOUND not in content and "?" in content
 
 
+@st.cache_resource
+def check_pool():
+    """Background workers for the "How sure is this?" check, shared by everyone."""
+    return ThreadPoolExecutor(max_workers=6)
+
+
+def start_check(index, message):
+    """Start the "How sure is this?" check in the background as soon as an
+    answer is written, so the result is usually ready before anyone asks."""
+    if message.get("error") or asks_first(message) or not message.get("sections"):
+        return
+    question = message.get("searched") or message.get("question", "")
+    st.session_state.setdefault("checks", {})[index] = check_pool().submit(
+        quick_confidence, anthropic.Anthropic(), question, message["sections"])
+
+
+@st.fragment(run_every=2)
+def check_running(job):
+    """While the background check runs: a small moving note, refreshed every 2 seconds."""
+    if job.done():
+        st.rerun()
+    st.markdown(SMALL_THINKING.format("Checking how sure this is"), unsafe_allow_html=True)
+
+
 def how_sure(i, message, question):
     """The "How sure is this?" check: the semantic entropy confidence score."""
+    job = st.session_state.get("checks", {}).get(i)
+    if job is not None and "confidence" not in message:
+        if not job.done():
+            check_running(job)
+            return
+        st.session_state["checks"].pop(i)
+        try:
+            message["confidence"] = job.result()
+        except anthropic.AnthropicError as e:
+            log_error("how sure", e)  # fall back to the button below
     if "confidence" in message:
         label, h, sizes = message["confidence"]
         text = {"high": "All 5 answers agreed, so The Bridge is fairly confident about what these law sections say.",
@@ -197,7 +232,7 @@ def how_sure(i, message, question):
         st.caption(f"Confidence: **{label}**. {text}")
     elif st.button("How sure is this?", key=f"sure-{i}", icon=":material/fact_check:",
                    help="The Bridge answers the same question 5 more times from the same law sections. "
-                        "If the answers disagree, it's probably guessing. Takes about 30 seconds."):
+                        "If the answers disagree, it's probably guessing. Usually takes under 15 seconds."):
         with st.spinner("Asking itself the same question 5 times and comparing the answers..."):
             try:
                 message["confidence"] = quick_confidence(anthropic.Anthropic(), message.get("searched") or question,
@@ -247,6 +282,10 @@ def key_check():
 
 THINKING = ('<div class="thinking"><span class="dots"><span class="dot"></span><span class="dot"></span>'
             '<span class="dot"></span></span><span class="step">{}...</span></div>')
+
+
+SMALL_THINKING = ('<div class="thinking small"><span class="dots"><span class="dot"></span><span class="dot"></span>'
+                  '<span class="dot"></span></span><span class="step">{}...</span></div>')
 
 
 def reply_to(message, new_files=()):
@@ -350,6 +389,7 @@ def new_conversation():
     st.session_state["messages"] = []
     st.session_state["province"] = None
     st.session_state.pop("waiting", None)
+    st.session_state.pop("checks", None)
 
 
 def choose_province(code):
@@ -416,6 +456,9 @@ if not messages and not new and not st.session_state.get("waiting"):
         with st.container(key="pills-chat", horizontal=True, horizontal_alignment="center"):
             for i, text in enumerate(KAREN_SUGGESTIONS if karen_on else SUGGESTIONS):
                 st.button(text, key=f"suggest-{i}", on_click=suggest, args=(text,))
+        st.markdown('<div class="privacy-note">Your messages and files are read to answer you, not stored. '
+                    'Cover your SIN and bank numbers before attaching a letter. '
+                    '<a href="how-it-works#privacy" target="_self">Your privacy</a></div>', unsafe_allow_html=True)
 
 for i, message in enumerate(messages):
     with st.chat_message(message["role"], avatar=":material/gavel:" if message["role"] == "assistant" else ":material/person:"):
@@ -503,7 +546,9 @@ if new:
         reply = reply_to(new, files)
     reply["problems"] = problems
     user = {"role": "user", "content": new, "files": reply.get("documents", [])}
+    reply.setdefault("question", new)
     messages += [user, reply]
+    start_check(len(messages) - 1, reply)
     st.rerun()
 
 # ---- "Get ready for a lawyer" ------------------------------------------------

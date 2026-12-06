@@ -140,6 +140,24 @@ with st.expander("Learn more"):
         "ready. **You deserve justice. We help you get there.**"
     )
 
+# ---- Your privacy ------------------------------------------------------------------------
+st.markdown('<div id="privacy"></div>', unsafe_allow_html=True)
+section("Your privacy", "What happens to what you type and the files you attach.")
+st.markdown(
+    "- **No account, no saved conversations.** Your messages and files are kept only in your open browser tab. "
+    "Close the tab or start a new conversation and they're gone. The Bridge never writes your files to disk.\n"
+    "- **What's sent to an AI.** To answer you, your messages, your files and the matching law sections are sent "
+    "to Claude, an AI made by Anthropic. Each file is read once, and only the notes on it are used after that. "
+    "How Anthropic handles that data is set out in its "
+    "[privacy policy](https://www.anthropic.com/legal/privacy).\n"
+    "- **Cover private numbers first.** Before you attach a letter or photo, cover things The Bridge doesn't need, "
+    "like your SIN, bank or card numbers, or health card number.\n"
+    "- **Flagging an answer saves it.** If you press *Flag this answer*, your question, the answer and your comment "
+    "are saved so the answer can be checked. Nothing else you type is saved.\n"
+    "- **The lawyer summary is yours.** *Make my summary* builds the PDF from this conversation for you to "
+    "download. The Bridge doesn't keep a copy."
+)
+
 # ---- 6. Free legal help -----------------------------------------------------------------
 st.markdown('<div id="free-legal-help"></div>', unsafe_allow_html=True)
 section("Free legal help", "Every link checked on the organization's own website (November and December 2026). "

@@ -188,12 +188,30 @@ def semantic_entropy(client, question, sections):
     return summary, {"samples": answers, **details}
 
 
+def cluster_parallel(client, question, answers, compare=same_conclusion):
+    """The same grouping as cluster(), but every pair is judged at once, so
+    it takes one judge call's time instead of up to 10 in a row."""
+    pairs = [(a, b) for a in range(len(answers)) for b in range(a + 1, len(answers))]
+    with ThreadPoolExecutor(max_workers=len(pairs) or 1) as pool:
+        results = list(pool.map(lambda ab: compare(client, question, answers[ab[0]], answers[ab[1]])[0], pairs))
+    same = dict(zip(pairs, results))
+    clusters = []
+    for i in range(len(answers)):
+        for members in clusters:
+            if same[(members[0], i)]:
+                members.append(i)
+                break
+        else:
+            clusters.append([i])
+    return clusters
+
+
 def quick_confidence(client, question, sections):
-    """The version used in the app's "How sure is this?" button: 5 samples,
-    clustered with the loose rule only (fewer judge calls). Returns
-    (label, entropy, cluster sizes like "4-1")."""
+    """The version used in the app's "How sure is this?" check: 5 samples,
+    clustered with the loose rule only, with all comparisons at once.
+    Returns (label, entropy, cluster sizes like "4-1")."""
     answers = sample_answers(client, question, sections)
-    clusters, _ = cluster(client, question, answers, same_conclusion)
+    clusters = cluster_parallel(client, question, answers)
     h = entropy_of(clusters, len(answers))
     sizes = "-".join(str(len(c)) for c in sorted(clusters, key=len, reverse=True))
     return confidence_label(h, len(clusters)), round(h, 2), sizes

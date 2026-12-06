@@ -419,6 +419,10 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
 .thinking .step { background: linear-gradient(90deg, var(--muted) 0%, var(--text) 50%, var(--muted) 100%);
                   background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
                   color: transparent; animation: shine 2s linear infinite; }
+.privacy-note { text-align: center; font-size: .82rem; color: var(--muted); margin-top: .6rem; }
+.privacy-note a { color: var(--red); }
+.thinking.small { font-size: .82rem; padding: .35rem .7rem; margin: 0; }
+.thinking.small .dot { width: .35rem; height: .35rem; }
 @keyframes hop { 0%, 60%, 100% { transform: translateY(0); opacity: .45; }
                  30% { transform: translateY(-5px); opacity: 1; } }
 @keyframes shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
@@ -729,6 +733,7 @@ def footer(compact=False):
             """
             <div class="footer compact"><b>Legal information, not legal advice.</b>
               Talk to a lawyer, paralegal or legal clinic about your situation.
+              Your files are read, not stored (<a href="how-it-works#privacy" target="_self">privacy</a>).
               <details><summary>Sources</summary>Provincial and territorial law from the A2AJ Canadian Legal Data project (unofficial
               copy; check <a href="https://www.ontario.ca/laws" target="_blank">ontario.ca/laws</a>), federal rules
               from Justice Laws, and dated copies of company policy pages. Answers are written by Claude, an AI.
@@ -751,6 +756,7 @@ def footer(compact=False):
               <a href="how-it-works#free-legal-help" target="_self">Free legal help</a></div>
             <div class="foot-col"><b>Legal</b>
               <a href="how-it-works#information-not-advice" target="_self">Not legal advice</a>
+              <a href="how-it-works#privacy" target="_self">Privacy</a>
               <a href="how-it-works" target="_self">Sources and photo credits</a></div>
           </div>
           <div class="foot-small">

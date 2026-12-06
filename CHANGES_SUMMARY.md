@@ -953,3 +953,26 @@ stays short.
   only ask questions skip the box and the law list.
 - **Home page**: the hero now fills the first screen with the title and
   buttons centred, instead of sitting at the bottom.
+
+## 31. A faster "How sure is this?" check, and a clear privacy story (Dec 6)
+
+- **Comparisons at once.** The check writes 5 more answers (already at the
+  same time), then compares them. The comparisons used to run one after
+  another (up to 10 in a row); now every pair is compared at the same time,
+  with the same grouping rule. Timed on Dec 6 with "How much notice does my
+  landlord need to give before raising my rent in Ontario?": 9.3 seconds the
+  old way, 6.1 and 6.6 seconds the new way. Harder questions, where answers
+  disagree, gain the most.
+- **Starts by itself.** The check starts in the background as soon as an
+  answer is written. A small moving "Checking how sure this is..." note shows
+  under the answer, and the result replaces it, usually before anyone gets
+  to it. Replies that only ask follow-up questions are skipped. The button
+  stays as a fallback if the background check fails. This means every full
+  answer now costs the extra 5 answers plus comparisons (on Haiku, the
+  cheapest model), not only when someone presses the button.
+- **Privacy.** A new "Your privacy" section on How it works says plainly:
+  no account and nothing saved after the tab closes; what's sent to Claude
+  (Anthropic), with a link to Anthropic's privacy policy; cover SIN and bank
+  numbers first; flagging saves the question, answer and comment; the lawyer
+  summary isn't kept. The chat page shows a one-line note under the example
+  questions and in its footer, and the site footer has a Privacy link.
