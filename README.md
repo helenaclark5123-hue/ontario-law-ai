@@ -56,8 +56,10 @@ How it works page and in `get_laws.py`.
 6. **Checks:** an AI-judge evaluation (`evaluate.py`), a citation checker
    (`citations.py`), a semantic entropy confidence score (`entropy.py`, also
    the app's "How sure is this?" button), and a "Flag this answer" button.
-7. **Get ready for a lawyer** (`summary.py`): a one-page PDF summary of the
-   conversation.
+7. **Get ready for a lawyer** (`summary.py`): a PDF case summary written for
+   counsel: matter overview, parties, facts in order, key dates, legal issues,
+   the laws cited, options described, and what information is still needed.
+   The facts are restated professionally, not copied from the chat.
 8. **Self-updating** (`update_laws.py`): re-downloads the laws, compares every
    section, and re-embeds only the ones that changed (`logs/update_log.md`).
 9. **App** (`app.py`, `views/`, `ui.py`): a Streamlit website.

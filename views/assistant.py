@@ -504,6 +504,48 @@ else:
     action.button("New conversation", icon=":material/add:", on_click=new_conversation, use_container_width=True)
     account_row()
 
+# ---- Don't jump to the bottom of a long answer --------------------------------
+# Streamlit keeps a chat page scrolled to the very bottom while an answer is
+# written, so a long answer ends up with its start off the top of the screen.
+# This stops that automatic scrolling at the start of the latest question: the
+# question stays near the top and the answer flows underneath. The person can
+# still scroll down themselves (that never goes through this rule).
+SCROLL_HOLD = """<script>
+(() => {
+  if (window.__bridgeScrollHold) return;
+  window.__bridgeScrollHold = true;
+  const real = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop");
+  const GAP = 90;  // room for the top bar
+  function limitFor(box) {
+    const asks = box.querySelectorAll('[data-testid="stChatMessage"]:has(.user-msg)');
+    if (!asks.length) return Infinity;
+    const last = asks[asks.length - 1];
+    const top = last.getBoundingClientRect().top - box.getBoundingClientRect().top + real.get.call(box);
+    return Math.max(0, top - GAP);
+  }
+  function patch() {
+    const box = document.querySelector('[data-testid="stAppScrollToBottomContainer"]');
+    if (!box || box.__bridgeHeld) return;
+    box.__bridgeHeld = true;
+    Object.defineProperty(box, "scrollTop", {
+      configurable: true,
+      get() { return real.get.call(this); },
+      set(value) {
+        const limit = limitFor(this), now = real.get.call(this);
+        if (value <= limit || value <= now) { real.set.call(this, value); return; }
+        // Going further down than the latest question: stop there, and never pull
+        // the reader back up if they've already scrolled past it themselves.
+        const target = Math.min(value, Math.max(limit, now));
+        if (target !== now) real.set.call(this, target);
+      },
+    });
+  }
+  patch();
+  setInterval(patch, 500);
+})();
+</script>"""
+st.html(SCROLL_HOLD, unsafe_allow_javascript=True)
+
 # ---- Conversation -----------------------------------------------------------
 # The chat box is always pinned to the bottom, so reading it here changes nothing
 # on screen, but lets the welcome disappear the moment a message is sent.
@@ -624,15 +666,18 @@ if new:
 # ---- "Get ready for a lawyer" ------------------------------------------------
 if any(m["role"] == "assistant" and not m.get("error") for m in messages):
     with st.container(border=True, key="lawyer-box"):
-        st.markdown("**Get ready for a lawyer.** A one-page summary of this conversation to bring with you.")
+        st.markdown("**Get ready for a lawyer.** A case summary written for a lawyer, paralegal or legal clinic: "
+                    "the facts in order, key dates, the legal issues, the laws that apply, and what they'll "
+                    "still need from you.")
         ready = st.session_state.get("lawyer_pdf")
         if ready and ready[0] == len(messages):
-            st.download_button("Download summary (PDF)", ready[1], file_name="the-bridge-summary.pdf",
+            st.download_button("Download case summary (PDF)", ready[1], file_name="the-bridge-case-summary.pdf",
                                mime="application/pdf", icon=":material/download:", type="primary")
-        elif st.button("Make my summary", icon=":material/description:"):
-            with st.spinner("Writing your summary..."):
+        elif st.button("Make my case summary", icon=":material/description:"):
+            with st.spinner("Writing your case summary..."):
                 try:
-                    pdf = make_pdf(build_summary(messages, lookup), messages)
+                    where_from = PROVINCES.get(st.session_state.get("province"), "")
+                    pdf = make_pdf(build_summary(messages, lookup, where_from), messages, where_from)
                     st.session_state["lawyer_pdf"] = (len(messages), pdf)
                     st.rerun()
                 except anthropic.AnthropicError as e:

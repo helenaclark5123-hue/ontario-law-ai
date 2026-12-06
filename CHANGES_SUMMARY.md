@@ -1007,3 +1007,22 @@ Until then the live site looks and works exactly as before.
 - New: `accounts.py`, `views/account.py`, `supabase/schema.sql`,
   `docs/ACCOUNTS_SETUP.md`. Added Authlib (needed by Streamlit's login) and
   requests to requirements.txt.
+
+## 33. A real case summary for lawyers, and answers that don't run off the top (Dec 6)
+
+- **The lawyer document is now a case summary for counsel** (`summary.py`).
+  It no longer copies the person's own messages. The AI restates the facts in
+  neutral, professional language ("the client"), the way a law office intake
+  note reads, and never adds facts the person didn't give. Sections: matter
+  overview, parties, facts as reported (numbered, in date order), key dates and
+  possible deadlines, documents provided, legal issues, relevant legislation
+  (with the official link for each section), policies, options described,
+  information still needed, and the client's questions for counsel. The top
+  line shows the date, province and area of law, and says the facts are as
+  reported and not verified. Tested on Dec 6 with a made-up rent-increase
+  conversation: two pages, no wording copied from the chat.
+- **The chat no longer jumps to the bottom of a long answer.** Streamlit keeps
+  chat pages scrolled to the very bottom while an answer is written. A small
+  script on the chat page now stops that automatic scrolling once the latest
+  question reaches the top of the screen, so the answer is read from its
+  start. Scrolling down by hand still works normally.
