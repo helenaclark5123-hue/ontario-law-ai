@@ -884,3 +884,28 @@ statutes and regulations, not court decisions), and every number is real.
 - **Checked** at 1440 px and 390 px: no sideways scrolling, the card links
   open the chat with their question, the footer links reach the right
   sections, and the chat and How it works pages pick up the new look.
+
+## 28. Navy and gold, from Helena's design (Dec 6)
+
+The site now follows the landing page Helena designed on the Design canvas.
+
+- **Colours, sitewide:** deep navy (#0A101F, cards #141E39) with one gold
+  accent (#C9A227; dark text on gold buttons). Streamlit's theme is now dark,
+  so the chat and How it works pages match. Karen Mode keeps its own look.
+  Fonts stay Fraunces and Inter Tight. The logo is a gold square and
+  "The Bridge".
+- **Home page:** a full-height hero with a night photo of a lit bridge
+  (static/hero-bridge-night.jpg, from the design), and "THE BRIDGE", the
+  line above it, the tagline ("You deserve justice, we help you get there —
+  bridging the gap between consumers and producers."), the buttons and the
+  numbers fading in one after another when the page loads (skipped if the
+  device asks for reduced motion). Then a gold number strip, three step cards,
+  six coverage cards, the accuracy section with three check rows, a closing
+  band and the footer. Cards lift with a gold edge on hover.
+- **Kept from earlier, where the design's placeholders didn't fit the facts:**
+  "Canadian law" rather than Ontario only, statutes and regulations rather
+  than case law, real numbers in place of [YOUR STAT], the six coverage areas
+  the data really has, and no "Privacy" link (there is no privacy page yet).
+- **Buttons** say "Open the assistant", as in the design.
+- **Checked** at 1440 px and 390 px: home, chat and How it works; no
+  sideways scrolling.

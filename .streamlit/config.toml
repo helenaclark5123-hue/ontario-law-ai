@@ -5,12 +5,12 @@ gatherUsageStats = false
 [server]
 enableStaticServing = true
 
-# Paper white, ink, and a deep burgundy accent (gold only for small details).
+# Deep navy with a gold accent, like the bridge lights at night.
 [theme]
-base = "light"
-primaryColor = "#6E1F2A"
-backgroundColor = "#FAF7F1"
-secondaryBackgroundColor = "#F3EEE5"
-textColor = "#1C1917"
+base = "dark"
+primaryColor = "#C9A227"
+backgroundColor = "#0A101F"
+secondaryBackgroundColor = "#141E39"
+textColor = "#EDF1FA"
 font = "'Inter Tight', sans-serif"
 headingFont = "Fraunces, Georgia, serif"

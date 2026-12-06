@@ -282,11 +282,12 @@ STYLE = """
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&display=swap');
 
 :root {
-    /* Paper, ink, deep burgundy; gold only for small details (checkmarks, dividers). */
-    --bg: #FAF7F1; --panel: #FFFFFF; --panel-2: #F3EEE5; --line: rgba(28,25,23,.12); --line-2: rgba(28,25,23,.2);
-    --text: #1C1917; --soft: #44403C; --muted: #6B645D; --red: #6E1F2A; --red-soft: #6E1F2A; --red-dark: #4E141C;
-    --gold: #B08D3E; --ink: #1C1917;
-    --shadow: none; --shadow-lg: 0 14px 30px -14px rgba(28,25,23,.28);  /* shadows only on hover */
+    /* Deep navy with one gold accent. --red is the accent's old name, kept so every rule still uses it. */
+    --bg: #0A101F; --navy: #0F1830; --navy-light: #16213F; --panel: #141E39; --panel-2: #0F1830;
+    --line: rgba(237,241,250,.12); --line-2: rgba(237,241,250,.22);
+    --text: #EDF1FA; --soft: rgba(237,241,250,.82); --muted: rgba(237,241,250,.66); --ink: #EDF1FA;
+    --red: #C9A227; --red-soft: #D9B544; --red-dark: #E0C04A; --gold: #C9A227; --on-gold: #1A1404;
+    --shadow: none; --shadow-lg: 0 20px 40px rgba(0,0,0,.35);  /* shadows only on hover */
     --display: 'Fraunces', Georgia, serif; --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
     --r-s: 8px; --r-m: 12px; --r-l: 14px;  /* one radius family, 8-14px */
 }
@@ -314,7 +315,7 @@ b, strong { color: var(--ink); font-weight: 600; }
 [data-testid="stAppViewContainer"], [data-testid="stMain"] { overflow-x: hidden; }
 
 /* Top bar: sticky and see-through */
-header[data-testid="stHeader"] { background: rgba(250,247,241,.82); backdrop-filter: saturate(1.4) blur(10px);
+header[data-testid="stHeader"] { background: rgba(10,16,31,.78); backdrop-filter: saturate(1.4) blur(10px);
     -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 [data-testid="stLogo"] { height: 2.1rem; }
 /* Page links in the top bar: underline grows on hover, burgundy when active */
@@ -325,7 +326,7 @@ header [data-testid="stTopNavLink"] span { color: var(--soft); }
 header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-testid="stTopNavLink"]:hover span { color: var(--red); }
 /* The "Ask a question" button pinned to the right of the top bar */
 .nav-cta { position: fixed; top: .85rem; right: 1.4rem; z-index: 1000000; display: inline-flex; align-items: center;
-    height: 2.5rem; padding: 0 1.1rem; border-radius: var(--r-s); background: var(--red) !important; color: #FFFFFF !important;
+    height: 2.5rem; padding: 0 1.1rem; border-radius: var(--r-s); background: var(--red) !important; color: var(--on-gold) !important;
     font-weight: 600; font-size: .92rem; transition: background-color .15s, transform .15s ease-out !important; }
 .nav-cta:hover { background: var(--red-dark) !important; transform: translateY(-1px); }
 
@@ -339,10 +340,10 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
 .stButton button[kind="secondary"], .stFormSubmitButton button[kind="secondary"] {
     background: var(--panel); border: 1px solid var(--line-2);
 }
-.stButton button[kind="secondary"]:hover { border-color: var(--red); color: var(--red); background: #FBF4F2; }
+.stButton button[kind="secondary"]:hover { border-color: var(--red); color: var(--red); background: rgba(201,162,39,.08); }
 
 .stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"], .stDownloadButton button[kind="primary"] {
-    background: var(--red) !important; border-color: var(--red) !important; color: #FFFFFF !important; }
+    background: var(--red) !important; border-color: var(--red) !important; color: var(--on-gold) !important; }
 .stButton button[kind="primary"]:hover, .stFormSubmitButton button[kind="primary"]:hover,
 .stDownloadButton button[kind="primary"]:hover { background: var(--red-dark) !important; border-color: var(--red-dark) !important; }
 
@@ -357,7 +358,7 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
 /* Suggestion pills */
 [class*="st-key-pills"] .stButton button { border-radius: var(--r-s); font-size: .86rem; padding: .3rem .9rem;
     min-height: 36px; background: transparent; border: 1px solid var(--line-2); color: var(--soft); }
-[class*="st-key-pills"] .stButton button:hover { border-color: var(--red); color: var(--red); background: #FBF4F2; }
+[class*="st-key-pills"] .stButton button:hover { border-color: var(--red); color: var(--red); background: rgba(201,162,39,.08); }
 
 /* Page header (How it works) */
 .page-hero { padding: 2.6rem 0 1.6rem; margin-bottom: 1.4rem; }
@@ -399,7 +400,7 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
                                       background: var(--panel); }
 [data-testid="stExpander"] summary p { font-size: .9rem; color: var(--soft); }
 .file-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; justify-content: flex-end; }
-.file-chip { background: #FFFFFF; border: 1px solid var(--line-2); border-radius: var(--r-s);
+.file-chip { background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-s);
              padding: .25rem .65rem; font-size: .8rem; color: var(--soft); border-left: 3px solid var(--red); }
 /* While it works: a pulsing red dot and the current step */
 .thinking { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .92rem;
@@ -722,7 +723,7 @@ def footer(compact=False):
               <p>A consumer resolution platform helping people across Canada understand the law that applies to them.</p>
             </div>
             <div class="foot-col"><b>Product</b>
-              <a href="assistant" target="_self">Ask a question</a>
+              <a href="assistant" target="_self">Open the assistant</a>
               <a href="how-it-works" target="_self">How it works</a>
               <a href="how-it-works#free-legal-help" target="_self">Free legal help</a></div>
             <div class="foot-col"><b>Legal</b>

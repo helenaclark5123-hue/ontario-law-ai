@@ -1,17 +1,17 @@
-"""Home page: the landing page for The Bridge.
+"""Home page: the landing page for The Bridge (navy and gold, from Helena's design).
 
-Hero (with a stack of real law excerpts), a strip of real numbers, how it
-works, what it covers, how answers are checked, and a closing call to action.
-Every number on this page is read from the data or the latest test run.
+Hero (night photo of a bridge, the name fading in), a strip of real numbers,
+how it works, what it covers, how answers are checked, and a closing call to
+action. Every number on this page is read from the data or the latest test run.
 """
 
 import html
 
 import streamlit as st
 
-from get_laws import PROVINCE_LAWS, cite
+from get_laws import PROVINCE_LAWS
 from results_summary import latest_result
-from ui import LAWS, current_lookup, footer, section_counts, start_chat
+from ui import LAWS, STATIC, footer, section_counts, start_chat
 
 sections = sum(section_counts().values())
 law_count = len(LAWS) + len(PROVINCE_LAWS)
@@ -24,195 +24,150 @@ if "ask" in st.query_params:
     st.query_params.clear()
     start_chat(question, karen=karen)
 
-
-def excerpt(law, number, limit=170):
-    """The saved text of one section (shortened), straight from the law data."""
-    text = current_lookup().get((law, number), {}).get("text", "").strip()
-    if len(text) > limit:
-        text = text[:limit].rsplit(" ", 1)[0] + "…"
-    return html.escape(text)
-
-
 HOME_STYLE = """
 <style>
 /* Home only: wide page with equal 80px side margins */
 .block-container { max-width: none !important; padding-left: 80px !important; padding-right: 80px !important;
                    padding-top: 0 !important; padding-bottom: 0 !important; }
-.home-sec { padding: 110px 0; min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
-.home-sec h2 { font-size: 2.9rem !important; line-height: 1.08; margin: 0 0 .9rem; padding: 0; max-width: 760px; }
-.home-sec .sub { font-size: 1.1rem; color: var(--soft); max-width: 600px; margin: 0 0 3rem; line-height: 1.6; }
-.eyebrow-up { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--red);
-              margin-bottom: 1.1rem; }
+.full { margin-left: -80px; margin-right: -80px; padding-left: 80px; padding-right: 80px; }
+.kicker { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.home-sec { padding-top: 120px; padding-bottom: 120px; }
+.home-sec h2 { font-size: 38px !important; font-weight: 500 !important; line-height: 1.15; margin: 14px 0 0; padding: 0; color: var(--ink); }
+.sec-head { max-width: 640px; margin-bottom: 64px; }
 
-/* Hero: words on the left, the stack of law excerpts on the right */
-.home-hero { min-height: calc(100vh - 3.75rem - 118px); display: grid; grid-template-columns: 1.05fr .95fr;
-             gap: 64px; align-items: center; padding: 72px 0 56px; }
-.home-hero h1 { font-size: 3.7rem !important; line-height: 1.04; margin: 0 0 1.4rem; padding: 0; max-width: 700px; }
-.home-hero .lead { font-size: 1.2rem; line-height: 1.6; color: var(--soft); max-width: 540px; margin: 0 0 2.2rem; }
-.ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.2rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem;
-       border-radius: var(--r-s); font-weight: 600; font-size: 1rem; background-image: none !important;
-       transition: background-color .15s, color .15s, border-color .15s, transform .15s ease-out; }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: scale(.98); }
-.btn-fill { background-color: var(--red); color: #FFFFFF !important; border: 1px solid var(--red); }
-.btn-fill:hover { background-color: var(--red-dark); border-color: var(--red-dark); }
-.btn-line { color: var(--ink) !important; border: 1px solid var(--line-2); background-color: transparent; }
-.btn-line:hover { border-color: var(--red); color: var(--red) !important; background-color: #FBF4F2; }
-.hero-facts { display: flex; flex-direction: column; gap: .45rem; font-size: .95rem; color: var(--soft); }
-.hero-facts span::before { content: "\\2014"; color: var(--gold); margin-right: .6rem; }
+/* Hero: the bridge at night, words at the bottom left */
+.hero-wrap { position: relative; min-height: 820px; display: flex; align-items: flex-end; padding-bottom: 100px;
+             box-sizing: border-box; overflow: hidden; background-size: cover; background-position: center 40%; }
+.hero-wrap::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(6,9,16,.25) 0%, rgba(6,9,16,.45) 45%, rgba(10,16,31,.88) 82%, #0A101F 100%); }
+.hero-wrap::after { content: ""; position: absolute; inset: 0; background: rgba(10,16,31,.18); }
+.hero-in { position: relative; z-index: 2; max-width: 620px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hero-in h1 { font-size: 96px !important; line-height: .94; font-weight: 600 !important; color: var(--ink); margin: 0; padding: 0;
+              letter-spacing: -0.01em; }
+.hero-in p { font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 540px; margin: 0; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.hero-stats strong { color: var(--ink); font-weight: 600; }
 
-/* The one depth moment: three law excerpts stacked like documents; they fan out on hover */
-.stack { position: relative; height: 440px; perspective: 1400px; }
-.doc { position: absolute; left: 50%; top: 50%; width: 400px; max-width: 88%; padding: 30px 32px; border-radius: var(--r-l);
-       background: var(--panel); border: 1px solid var(--line); box-shadow: 0 24px 50px -24px rgba(28,25,23,.35);
-       transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.doc-3 { transform: translate(-50%, -50%) translate(70px, -86px) rotate(6deg); }
-.doc-2 { transform: translate(-50%, -50%) translate(-66px, -48px) rotate(-5deg); background: var(--panel-2); }
-.doc-1 { transform: translate(-50%, -50%) translate(0, 22px) rotate(-1deg); background: var(--red); border-color: var(--red);
-         box-shadow: 0 30px 60px -24px rgba(78,20,28,.55); }
-.stack:hover .doc-3 { transform: translate(-50%, -50%) translate(104px, -124px) rotate(9deg); }
-.stack:hover .doc-2 { transform: translate(-50%, -50%) translate(-100px, -80px) rotate(-8deg); }
-.stack:hover .doc-1 { transform: translate(-50%, -50%) translate(0, 40px) rotate(0deg); }
-.doc .law { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-            color: var(--muted); margin-bottom: .8rem; }
-.doc .words { font-family: var(--display); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.05rem; line-height: 1.5; color: var(--soft); margin: 0; }
-.doc-1 .law { color: rgba(255,255,255,.72); }
-.doc-1 .words { -webkit-line-clamp: unset; font-style: italic; font-size: 1.35rem; color: #FFFFFF; }
-.doc .cite-line { display: flex; justify-content: space-between; align-items: center; margin-top: 1.3rem; padding-top: 1rem;
-                  border-top: 1px solid rgba(255,255,255,.22); font-size: .85rem; color: rgba(255,255,255,.85); }
-.doc .cite-line b { color: #FFFFFF; font-weight: 600; }
-.doc .cite-line i { color: var(--gold); font-style: normal; }
+/* The title text fades in once, line by line */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.fade-1, .fade-2, .fade-3, .fade-4, .fade-5 { opacity: 0; animation: fadeUp 1s cubic-bezier(.22,.61,.36,1) forwards; }
+.fade-1 { animation-duration: .9s; animation-delay: .15s; } .fade-2 { animation-delay: .4s; }
+.fade-3 { animation-delay: .7s; } .fade-4 { animation-delay: 1s; } .fade-5 { animation-delay: 1.25s; }
+@media (prefers-reduced-motion: reduce) { .fade-1, .fade-2, .fade-3, .fade-4, .fade-5 { animation: none; opacity: 1; } }
 
-/* Stat strip under the hero */
-.stat-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line); }
-.stat-bar > div { padding: 28px 28px 26px; border-left: 1px solid rgba(176,141,62,.45); }
-.stat-bar > div:first-child { border-left: 0; padding-left: 0; }
-.stat-bar b { display: block; font-family: var(--display); font-weight: 500; font-size: 2.2rem; line-height: 1.1; color: var(--ink); }
-.stat-bar span { font-size: .92rem; color: var(--muted); }
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 28px; border-radius: 8px;
+       font-size: 16px; font-weight: 600; background-image: none !important; box-sizing: border-box;
+       transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
+.btn-gold { background-color: var(--gold); color: var(--on-gold) !important; }
+.btn-gold:hover { background-color: #E0C04A; transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--line); color: var(--ink) !important; }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold) !important; }
 
-/* How it works: three numbered cards */
-.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.how > div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-l); padding: 34px 30px;
-             transition: transform .2s ease-out, box-shadow .2s ease-out, border-color .2s; }
-.how > div:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
-.how .n { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--red); margin-bottom: 1.4rem; display: block; }
-.how b { display: block; font-size: 1.2rem; margin-bottom: .55rem; }
-.how p { margin: 0; font-size: .98rem; line-height: 1.6; color: var(--soft); }
+/* Stat strip */
+.stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-top: 40px; padding-bottom: 40px;
+              border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.stat-strip b { display: block; font-family: var(--display); font-weight: 500; font-size: 30px; color: var(--gold); }
+.stat-strip span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-/* Coverage: a tinted full-width band */
-.band { background: var(--panel-2); margin-left: -80px; margin-right: -80px; padding-left: 80px; padding-right: 80px; }
-.cover { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-a.cover-card { display: flex; flex-direction: column; gap: .5rem; background: var(--panel); border: 1px solid var(--line);
-               border-radius: var(--r-l); padding: 28px; color: var(--ink) !important; background-image: none !important;
-               transition: transform .2s ease-out, box-shadow .2s ease-out, border-color .2s; }
-a.cover-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-2); }
-.cover-card b { font-family: var(--display); font-weight: 500; font-size: 1.45rem; }
-.cover-card span { font-size: .93rem; line-height: 1.55; color: var(--soft); }
-.cover-card .where { font-size: .8rem; color: var(--muted); }
-.cover-card .try { margin-top: auto; padding-top: .8rem; font-size: .9rem; font-weight: 600; color: var(--red);
-                   background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat; width: fit-content;
-                   transition: background-size .2s ease-out; }
-a.cover-card:hover .try { background-size: 100% 1px; }
-.cover-note { margin-top: 1.6rem; font-size: .95rem; color: var(--soft); max-width: 760px; }
+/* Cards: lift and glow gold on hover */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step-card, a.area-card, .feature-card { background: var(--panel); border: 1px solid var(--line); box-sizing: border-box;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.step-card:hover, a.area-card:hover, .feature-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    border-color: rgba(201,162,39,.4); }
+.steps-grid { gap: 32px; }
+.step-card { border-radius: 14px; padding: 36px; }
+.step-num { width: 40px; height: 40px; border-radius: 8px; background: var(--gold); color: var(--on-gold); display: flex;
+            align-items: center; justify-content: center; font-family: var(--display); font-size: 18px; margin-bottom: 22px; }
+.step-card h3, a.area-card h3 { font-family: var(--display) !important; color: var(--ink); margin: 0 0 10px; padding: 0; }
+.step-card h3 { font-size: 19px !important; font-weight: 600 !important; }
+.step-card p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
 
-/* Accuracy and sources: two columns */
-.trust-cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; align-items: start; }
-.trust-cols p { font-size: 1.05rem; line-height: 1.7; color: var(--soft); margin: 0 0 1.1rem; }
-.checks { display: flex; flex-direction: column; }
-.checks > div { display: grid; grid-template-columns: 2rem 1fr; gap: .4rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
-.checks > div:last-child { border-bottom: 1px solid var(--line); }
-.checks i { font-style: normal; color: var(--gold); font-size: 1.2rem; line-height: 1.4; }
-.checks b { display: block; font-size: 1.05rem; margin-bottom: .2rem; }
-.checks span { font-size: .93rem; color: var(--soft); line-height: 1.55; }
+/* Coverage band */
+.coverage { background: var(--navy); }
+.area-grid { gap: 24px; }
+a.area-card { display: flex; flex-direction: column; border-radius: 12px; padding: 28px; color: var(--ink) !important;
+              background-image: none !important; }
+a.area-card h3 { font-size: 17px !important; font-weight: 600 !important; margin-bottom: 8px; }
+a.area-card p { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0; }
+a.area-card .where { font-size: 12px; color: rgba(237,241,250,.6); margin-top: 10px; }
+a.area-card .try { margin-top: auto; padding-top: 14px; font-size: 14px; font-weight: 600; color: var(--gold); }
+.cover-note { margin: 32px 0 0; font-size: 15px; color: var(--muted); max-width: 760px; }
+
+/* Accuracy and sources */
+.trust { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+.trust > div:first-child { flex: 1 1 440px; }
+.trust > div:last-child { flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px; }
+.trust h2 { font-size: 36px !important; }
+.trust p { font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 460px; margin: 20px 0 0; }
+.feature-card { border-radius: 12px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.feature-card span:first-child { font-size: 15px; font-weight: 500; color: var(--ink); }
+.feature-card span:last-child { color: var(--gold); font-size: 18px; }
 
 /* Closing band */
-.closer { background: var(--red); margin: 0 -80px; padding: 96px 80px; text-align: center; }
-.closer h2 { color: #FFFFFF !important; font-size: 2.6rem !important; margin: 0 0 .7rem; padding: 0; }
-.closer p { color: rgba(255,255,255,.82); font-size: 1.1rem; margin: 0 0 2rem; }
-.btn-paper { background-color: var(--bg); color: var(--red) !important; border: 1px solid var(--bg); }
-.btn-paper:hover { background-color: #FFFFFF; }
+.closer { padding-top: 100px; padding-bottom: 100px; text-align: center; border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line); background: linear-gradient(135deg, #16213F, #0A101F); }
+.closer h2 { font-size: 40px !important; font-weight: 500 !important; color: var(--ink); max-width: 600px; margin: 0 auto 20px; padding: 0; }
+.closer p { font-size: 16px; color: var(--muted); max-width: 460px; margin: 0 auto 32px; }
+.closer .btn { padding: 18px 36px; }
 
 @media (max-width: 960px) {
-    .home-hero { grid-template-columns: 1fr; gap: 24px; min-height: 0; }
-    .how, .cover { grid-template-columns: 1fr 1fr; }
-    .trust-cols { grid-template-columns: 1fr; gap: 32px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .hero-in h1 { font-size: 72px !important; }
 }
 @media (max-width: 640px) {
     .block-container { padding-left: 20px !important; padding-right: 20px !important; }
-    .band { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
-    .closer { margin: 0 -20px; padding: 72px 20px; }
-    .home-hero { padding: 40px 0 24px; }
-    .home-hero h1 { font-size: 2.5rem !important; }
-    .home-hero .lead { font-size: 1.05rem; }
+    .full { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+    .hero-wrap { min-height: 640px; padding-bottom: 56px; background-position: 70% 40%; }
+    .hero-in h1 { font-size: 56px !important; }
+    .hero-in p { font-size: 17px; }
     .btn { width: 100%; }
-    .stack { height: 340px; }
-    .doc { width: 300px; padding: 22px 24px; }
-    .doc-3 { transform: translate(-50%, -50%) translate(26px, -70px) rotate(5deg); }
-    .doc-2 { transform: translate(-50%, -50%) translate(-26px, -44px) rotate(-4deg); }
-    .stack:hover .doc-3 { transform: translate(-50%, -50%) translate(34px, -92px) rotate(6deg); }
-    .stack:hover .doc-2 { transform: translate(-50%, -50%) translate(-34px, -62px) rotate(-5deg); }
-    .doc { max-width: 82%; }
-    .doc-1 .words { font-size: 1.1rem; }
-    .stat-bar { grid-template-columns: 1fr 1fr; }
-    .stat-bar > div { padding: 20px 16px; }
-    .stat-bar > div:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-    .stat-bar > div:nth-child(4) { border-top: 1px solid var(--line); }
-    .stat-bar b { font-size: 1.7rem; }
-    .home-sec { padding: 72px 0; min-height: 0; }
-    .home-sec h2, .closer h2 { font-size: 2rem !important; }
-    .how, .cover { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+    .home-sec { padding-top: 72px; padding-bottom: 72px; }
+    .sec-head { margin-bottom: 40px; }
+    .home-sec h2, .closer h2 { font-size: 30px !important; }
+    .cards { grid-template-columns: 1fr; }
+    .closer { padding-top: 72px; padding-bottom: 72px; }
 }
-@media (prefers-reduced-motion: reduce) { .doc, .how > div, a.cover-card { transition: none; } }
 </style>
 """
 st.markdown(HOME_STYLE, unsafe_allow_html=True)
 
 # ---- Hero ------------------------------------------------------------------------
-RTA, CCQ, BC_RTA = "Residential Tenancies Act, 2006", "Civil Code of Québec", "B.C. Residential Tenancy Act"
 st.markdown(
     f"""
-    <div class="home-hero">
-      <div>
-        <div class="eyebrow-up">Grounded in Canadian statutes and regulations</div>
-        <h1>An AI research assistant for Canadian law</h1>
-        <p class="lead">Ask a question in plain language. The Bridge finds the sections of law that apply in your
-          province or territory and answers from them, citing every point.</p>
-        <div class="ctas">
-          <a class="btn btn-fill" href="assistant" target="_self">Ask a question</a>
-          <a class="btn btn-line" href="#how-it-works" target="_self">See how it works</a>
+    <section class="hero-wrap full" style="background-image: url('{STATIC}/hero-bridge-night.jpg')">
+      <div class="hero-in">
+        <span class="kicker fade-1">An AI research assistant for Canadian law</span>
+        <h1 class="fade-2">THE BRIDGE</h1>
+        <p class="fade-3">You deserve justice, we help you get there — bridging the gap between consumers and producers.</p>
+        <div class="hero-btns fade-4">
+          <a class="btn btn-gold" href="assistant" target="_self">Open the assistant</a>
+          <a class="btn btn-ghost" href="#how-it-works" target="_self">See how it works</a>
         </div>
-        <div class="hero-facts">
-          <span>{law_count} laws and {sections:,} sections searched</span>
-          <span>12 provinces and territories, plus federal travel and phone rules</span>
+        <div class="hero-stats fade-5">
+          <span><strong>{law_count}</strong> laws indexed</span>
+          <span><strong>{sections:,}</strong> sections of law searched</span>
         </div>
       </div>
-      <div class="stack" aria-hidden="true">
-        <div class="doc doc-3"><span class="law">{CCQ}</span>
-          <p class="words">{excerpt(CCQ, "1904", 110)}</p></div>
-        <div class="doc doc-2"><span class="law">{BC_RTA}</span>
-          <p class="words">{excerpt(BC_RTA, "19", 110)}</p></div>
-        <div class="doc doc-1"><span class="law">{RTA} (Ontario)</span>
-          <p class="words">“{excerpt(RTA, "14")}”</p>
-          <div class="cite-line"><b>{cite(RTA, "14")}</b><i>Cited answer</i></div></div>
-      </div>
-    </div>
+    </section>
     """,
     unsafe_allow_html=True,
 )
 
 # ---- Stat strip (real numbers only) ---------------------------------------------
-test_stat = (f'<div><b>{result["correct"]}/{result["total"]}</b><span>test questions right, {result["date"]}</span></div>'
-             if result else '<div><b>Cited</b><span>every answer</span></div>')
+score = (f'<div><b>{result["correct"]}/{result["total"]}</b><span>Test questions right ({result["date"]})</span></div>'
+         if result else "")
 st.markdown(
     f"""
-    <div class="stat-bar">
-      <div><b>{law_count}</b><span>laws indexed</span></div>
-      <div><b>{sections:,}</b><span>sections of law searched</span></div>
-      <div><b>12</b><span>provinces and territories</span></div>
-      {test_stat}
-    </div>
+    <section class="stat-strip full">
+      <div><b>{law_count}</b><span>Laws indexed across Canada</span></div>
+      <div><b>12</b><span>Provinces and territories</span></div>
+      <div><b>Cited</b><span>Every answer, every time</span></div>
+      {score}
+    </section>
     """,
     unsafe_allow_html=True,
 )
@@ -220,19 +175,19 @@ st.markdown(
 # ---- How it works -----------------------------------------------------------------
 st.markdown(
     """
-    <div class="home-sec" id="how-it-works">
-      <div class="eyebrow-up">How it works</div>
-      <h2>Three steps from your question to the law</h2>
-      <p class="sub">No legal terms needed. You describe what happened; The Bridge does the searching.</p>
-      <div class="how">
-        <div><span class="n">01</span><b>Ask in plain language</b>
-          <p>Describe what happened in your own words and pick your province or territory.</p></div>
-        <div><span class="n">02</span><b>It searches the real law</b>
-          <p>It looks through every section of the laws it covers and keeps the ones that match your situation.</p></div>
-        <div><span class="n">03</span><b>A cited, checkable answer</b>
-          <p>The answer is written only from those sections, and each point links to the section it came from.</p></div>
+    <section class="home-sec" id="how-it-works">
+      <div class="sec-head"><span class="kicker">How it works</span>
+        <h2>Three steps between a question and a cited answer</h2></div>
+      <div class="cards steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h3>Ask in plain language</h3>
+          <p>Describe the situation the way you'd explain it to a person. No legal terms needed.</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3>Retrieval over real sources</h3>
+          <p>The assistant searches the statutes and regulations for your province or territory and keeps the
+            sections that actually apply, not a general guess.</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3>A cited, checkable answer</h3>
+          <p>Every answer names the section it came from, so you can check it yourself before you rely on it.</p></div>
       </div>
-    </div>
+    </section>
     """,
     unsafe_allow_html=True,
 )
@@ -253,48 +208,43 @@ COVERAGE = [
      "Company policies plus the law", "My DoorDash order arrived missing two items. What can I get?", True),
 ]
 cards = "".join(
-    f'<a class="cover-card" href="./?ask={html.escape(q.replace(" ", "+"))}{"&karen=1" if karen else ""}" target="_self">'
-    f'<b>{title}</b><span>{what}</span><span class="where">{where}</span><span class="try">Ask an example</span></a>'
+    f'<a class="area-card" href="./?ask={html.escape(q.replace(" ", "+"))}{"&karen=1" if karen else ""}" target="_self">'
+    f'<h3>{title}</h3><p>{what}</p><span class="where">{where}</span><span class="try">Ask an example</span></a>'
     for title, what, where, q, karen in COVERAGE
 )
 st.markdown(
     f"""
-    <div class="band"><div class="home-sec" id="coverage">
-      <div class="eyebrow-up">Coverage</div>
-      <h2>Areas of law it covers</h2>
-      <p class="sub">Choose an area to start with an example question.</p>
-      <div class="cover">{cards}</div>
+    <section class="home-sec coverage full" id="coverage">
+      <div class="sec-head"><span class="kicker">Coverage</span>
+        <h2>Built around the law people actually run into</h2></div>
+      <div class="cards area-grid">{cards}</div>
       <p class="cover-note">Ontario has more: family law, benefits, health records, driving and other everyday laws
         ({len(LAWS)} Ontario laws in all). The full list is on the <a href="how-it-works" target="_self">How it works</a> page.</p>
-    </div></div>
+    </section>
     """,
     unsafe_allow_html=True,
 )
 
 # ---- Accuracy and sources -----------------------------------------------------------
-score = (f" In the latest full test ({result['date']}), {result['correct']} of {result['total']} answers were graded "
-         f"correct.") if result else ""
 st.markdown(
-    f"""
-    <div class="home-sec" id="accuracy">
-      <div class="eyebrow-up">Accuracy and sources</div>
-      <h2>Answers checked against the law they cite</h2>
-      <div class="trust-cols">
-        <div>
-          <p>The Bridge never answers from memory. It writes only from the sections it found, and a checker confirms
-            that every section an answer cites exists and says what the answer claims.</p>
-          <p>When it might be guessing, it tells you. Ask <b>How sure is this?</b> under any answer and it answers
-            the same question five times and compares the answers. If they disagree, you see a low score and a
-            "talk to a professional" box, with free legal help nearby.{score}</p>
+    """
+    <section class="home-sec" id="trust">
+      <div class="trust">
+        <div><span class="kicker">Accuracy and sources</span>
+          <h2>An answer you can check, not one you have to trust blindly</h2>
+          <p>Answers are written only from the sections of law that were found, and a checker confirms that each
+            cited section exists and says what the answer claims. Ask <b>How sure is this?</b> under any answer and it
+            answers the same question five times; if the answers disagree, you see a low score and a "talk to a
+            professional" box instead of false confidence.</p>
           <p><a href="how-it-works" target="_self">Read how it's tested</a></p>
         </div>
-        <div class="checks">
-          <div><i>✓</i><div><b>Cited to the source</b><span>Every point links to the section of law it came from.</span></div></div>
-          <div><i>✓</i><div><b>Flags low-confidence answers</b><span>A low score shows a "talk to a professional" box.</span></div></div>
-          <div><i>✓</i><div><b>Specific to where you live</b><span>Your province or territory's own law. Legal information, not legal advice.</span></div></div>
+        <div>
+          <div class="feature-card"><span>Every claim cited to source</span><span>✓</span></div>
+          <div class="feature-card"><span>Flags low-confidence answers</span><span>✓</span></div>
+          <div class="feature-card"><span>Specific to your province or territory, not general legal advice</span><span>✓</span></div>
         </div>
       </div>
-    </div>
+    </section>
     """,
     unsafe_allow_html=True,
 )
@@ -302,11 +252,11 @@ st.markdown(
 # ---- Closing band ---------------------------------------------------------------------
 st.markdown(
     """
-    <div class="closer">
-      <h2>Ask about your situation</h2>
+    <section class="closer full">
+      <h2>Ask your first question in under a minute</h2>
       <p>Free, with no account needed.</p>
-      <a class="btn btn-paper" href="assistant" target="_self">Ask a question</a>
-    </div>
+      <a class="btn btn-gold" href="assistant" target="_self">Open the assistant</a>
+    </section>
     """,
     unsafe_allow_html=True,
 )
