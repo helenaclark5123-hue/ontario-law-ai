@@ -926,3 +926,30 @@ all 71 laws, read from the same lists the search uses:
 Every card opens the chat with its example question. On phones the cards
 become a compact two-column list (group and topic only), so the section
 stays short.
+
+## 30. Warmer answers that ask first, a moving wait, and help under every answer (Dec 6)
+
+- **Asks first.** When a key fact is missing (like "My landlord raised my
+  rent"), The Bridge no longer lists what-ifs. It replies with a warm line,
+  one sentence saying it needs a couple of details, up to three short
+  questions in everyday words, and the disclaimer. The full cited answer comes
+  once the person replies. It asks only once per conversation, and not for
+  simple questions about the law. This lives in the chat prompt only
+  (chat.py); answer.py and the test questions are unchanged. Not yet re-run
+  through the test set, so the test scores may move.
+- **Warmer first sentence**: "I'm sorry this is happening. Let's work through
+  it together." (or close to it) when someone describes their own problem.
+- **More options**: full answers end with a **Your options** list, from least
+  to most formal, each with its citation, plus any deadlines.
+- **Moving wait**: the steps ("Searching the laws...", then "Writing your
+  answer...") show in a card with three bouncing dots, a shine on the words
+  and a gold bar sweeping underneath. It stays up until the first words
+  arrive, so there's no still gap. It stops moving for people who turn off
+  motion.
+- **Your options and where to get help**: a box under each full answer with
+  the tribunal or office for the topic, six free and low-cost legal help
+  links for the person's province (legal aid, clinics, the Law Society
+  Referral Service in Ontario), and the laws used as sources. Replies that
+  only ask questions skip the box and the law list.
+- **Home page**: the hero now fills the first screen with the title and
+  buttons centred, instead of sitting at the bottom.

@@ -37,7 +37,8 @@ HOME_STYLE = """
 .sec-head { max-width: 640px; margin-bottom: 64px; }
 
 /* Hero: the bridge at night, words at the bottom left */
-.hero-wrap { position: relative; min-height: 820px; display: flex; align-items: flex-end; padding-bottom: 100px;
+/* Fill the first screen and centre the text, so the title and buttons show on opening. */
+.hero-wrap { position: relative; min-height: calc(100vh - 80px); display: flex; align-items: center; padding-top: 56px; padding-bottom: 72px;
              box-sizing: border-box; overflow: hidden; background-size: cover; background-position: center 40%; }
 .hero-wrap::before { content: ""; position: absolute; inset: 0;
     background: linear-gradient(to bottom, rgba(6,9,16,.25) 0%, rgba(6,9,16,.45) 45%, rgba(10,16,31,.88) 82%, #0A101F 100%); }
@@ -130,7 +131,7 @@ a.area-card .tag { font-size: 11px; letter-spacing: .08em; text-transform: upper
 @media (max-width: 640px) {
     .block-container { padding-left: 20px !important; padding-right: 20px !important; }
     .full { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
-    .hero-wrap { min-height: 640px; padding-bottom: 56px; background-position: 70% 40%; }
+    .hero-wrap { min-height: calc(100svh - 70px); padding-top: 40px; padding-bottom: 48px; background-position: 70% 40%; }
     .hero-in h1 { font-size: 56px !important; }
     .hero-in p { font-size: 17px; }
     .btn { width: 100%; }

@@ -8,7 +8,7 @@ from pathlib import Path
 import anthropic
 import streamlit as st
 
-from answer import MissingKeyError
+from answer import NOT_FOUND, MissingKeyError
 from chat import prepare_turn, stream_reply
 from citations import extract_citations
 from entropy import quick_confidence
@@ -16,7 +16,8 @@ from flags import form_url, send_to_form
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
                       FileProblem, to_block)
 from get_laws import PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, cite
-from help import ESCALATION_BY_PROVINCE, FAMILY_ACTS, NEXT_STEPS, POLICY_NEXT_STEPS_BY_PROVINCE
+from help import (ESCALATION_BY_PROVINCE, FAMILY_ACTS, FREE_HELP_BY_PROVINCE, NEXT_STEPS,
+                  POLICY_NEXT_STEPS_BY_PROVINCE)
 from search import retrieve
 from summary import build_summary, make_pdf
 from ui import CHAT_PHOTO, KAREN_STYLE, STATIC, TROUBLE, log_error, GROUPS, LAWS, current_lookup, footer, law_dates, safe
@@ -158,13 +159,31 @@ def next_steps(i, message):
     groups = [ps[0]["group"] for ps in cited_policies(message).values()]
     policy_steps = POLICY_NEXT_STEPS_BY_PROVINCE.get(province, POLICY_NEXT_STEPS_BY_PROVINCE["ON"])
     bodies = list(dict.fromkeys([b for g in groups for b in policy_steps.get(g, [])]
-                                + [b for act in acts for b in NEXT_STEPS.get(act, [])]))[:3]
-    if bodies:
-        with st.expander("Options people in your situation typically have", icon=":material/signpost:"):
+                                + [b for act in acts for b in NEXT_STEPS.get(act, [])]))[:4]
+    free = FREE_HELP_BY_PROVINCE.get(province, [])
+    if not bodies and not free:
+        return
+    with st.container(border=True, key=f"help-{i}"):
+        st.markdown('<div class="help-head">Your options and where to get help</div>', unsafe_allow_html=True)
+        if bodies:
+            st.markdown("**Where people in this situation can go**")
             for name, what, url in bodies:
-                st.markdown(f"**[{name}]({url})**: {what}")
-            st.caption("This is general information about where people go, not advice about your case. "
-                       "More free and low-cost legal help is listed on the How it works page.")
+                st.markdown(f"- **[{name}]({url})**: {what}")
+        if free:
+            st.markdown("**Free and low-cost legal help, and finding a lawyer**")
+            for name, what, url, phone in free[:6]:
+                st.markdown(f"- **[{name}]({url})**: {what}" + (f" Phone: {phone}." if phone else ""))
+        if acts:
+            st.markdown("**Sources**: " + "; ".join(acts) + ". The exact sections, with links to the official "
+                        "versions, are under *Laws used* above.")
+        st.caption("This is general information about where people go, not advice about your case. "
+                   "More help is listed on the How it works page.")
+
+
+def asks_first(message):
+    """True when the reply only asks follow-up questions (no law cited yet)."""
+    content = message["content"]
+    return not extract_citations(content, None) and NOT_FOUND not in content and "?" in content
 
 
 def how_sure(i, message, question):
@@ -226,6 +245,10 @@ def key_check():
             f"spaces or quotes inside: {odd}, fingerprint {fingerprint}.")
 
 
+THINKING = ('<div class="thinking"><span class="dots"><span class="dot"></span><span class="dot"></span>'
+            '<span class="dot"></span></span><span class="step">{}...</span></div>')
+
+
 def reply_to(message, new_files=()):
     """Answer a new message live: show each step while it searches, then type
     the answer out as it's written (like Claude). Returns the stored reply."""
@@ -236,8 +259,7 @@ def reply_to(message, new_files=()):
     status = st.empty()
 
     def progress(text):
-        status.markdown(f'<div class="thinking"><span class="dot"></span>{html.escape(text)}...</div>',
-                        unsafe_allow_html=True)
+        status.markdown(THINKING.format(html.escape(text)), unsafe_allow_html=True)
 
     progress("Reading your message")
     try:
@@ -245,7 +267,6 @@ def reply_to(message, new_files=()):
         province = st.session_state.get("province") or "ON"
         turn = prepare_turn(history, message, progress=progress, documents=all_documents(),
                             new_files=new_files, karen=karen, province=province)
-        status.empty()
         if turn["new_documents"]:
             show_documents(turn["new_documents"])
         if history:
@@ -253,10 +274,16 @@ def reply_to(message, new_files=()):
                         unsafe_allow_html=True)
         if turn["flags"].get("danger"):
             danger_box("live")
+        # Keep the moving indicator up until the first words arrive, so there's
+        # no still gap between searching and writing.
+        progress("Writing your answer")
         box, text = st.empty(), ""
         for piece in stream_reply(turn):
+            if not text:
+                status.empty()
             text += piece
             box.markdown(safe(text) + " ▍")
+        status.empty()
         box.markdown(safe(turn["reply"]))
         return {"role": "assistant", "content": turn["reply"], "sections": turn["sections"],
                 "searched": turn["question"] if history or new_files else "", "flags": turn["flags"],
@@ -412,6 +439,8 @@ for i, message in enumerate(messages):
                 file_chips(message["files"])
             st.markdown('<span class="user-msg"></span>', unsafe_allow_html=True)  # tints the bubble
         if message["role"] == "assistant":
+            if not message.get("error") and asks_first(message):
+                continue  # just follow-up questions: the laws and help come with the full answer
             show_laws(message, lookup)
             show_policies(message)
             if not message.get("error"):

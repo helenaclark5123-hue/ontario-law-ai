@@ -402,14 +402,36 @@ header [data-testid="stTopNavLink"][aria-current="page"] span, header [data-test
 .file-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; justify-content: flex-end; }
 .file-chip { background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-s);
              padding: .25rem .65rem; font-size: .8rem; color: var(--soft); border-left: 3px solid var(--red); }
-/* While it works: a pulsing red dot and the current step */
-.thinking { display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .92rem;
-            padding: .3rem 0; }
-/* The dot fades while an answer is being written; it's removed when the answer arrives. */
-.thinking .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--red);
-                 animation: fade 1.4s ease-in-out infinite; }
+/* While it works: a card with three bouncing dots, the current step with a moving
+   shine, and a thin bar sweeping underneath, so the page never looks frozen. */
+.thinking { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .75rem;
+            color: var(--soft); font-size: .92rem; padding: .7rem 1rem; margin: .2rem 0 .6rem;
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-m);
+            animation: rise .35s ease-out; }
+.thinking::after { content: ""; position: absolute; left: -40%; bottom: 0; height: 2px; width: 40%;
+                   background: linear-gradient(90deg, transparent, var(--red), transparent);
+                   animation: sweep 1.6s ease-in-out infinite; }
+.thinking .dots { display: inline-flex; gap: .28rem; }
+.thinking .dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--red);
+                 animation: hop 1.1s ease-in-out infinite; }
+.thinking .dot:nth-child(2) { animation-delay: .15s; }
+.thinking .dot:nth-child(3) { animation-delay: .3s; }
+.thinking .step { background: linear-gradient(90deg, var(--muted) 0%, var(--text) 50%, var(--muted) 100%);
+                  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+                  color: transparent; animation: shine 2s linear infinite; }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+                 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes sweep { from { left: -40%; } to { left: 100%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes fade { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .thinking .dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .thinking, .thinking::after, .thinking .dot, .thinking .step { animation: none; }
+    .thinking .step { color: var(--soft); background: none; } }
+/* The options and help box under each full answer */
+[class*="st-key-help-"] { border-left: 3px solid var(--red) !important; background: var(--panel) !important; }
+[class*="st-key-help-"] li { margin-bottom: .25rem; }
+.help-head { font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: var(--text); margin-bottom: .2rem; }
 /* Don't grey out the page while an answer is being written */
 [data-stale="true"], .stale-element { opacity: 1 !important; transition: none !important; }
 .mode-tag { display: inline-block; font-size: .8rem; font-weight: 500;
@@ -593,7 +615,8 @@ a { color: var(--k-pink) !important; }
     background: var(--k-card) !important; border-color: var(--k-line) !important; }
 .mode-tag { background: var(--k-pink) !important; color: #0E0F11 !important; border: 0 !important; }
 .thinking .dot { background: var(--k-pink) !important; }
-.thinking { color: var(--k-text) !important; }
+.thinking { color: var(--k-text) !important; background: var(--k-card) !important; border-color: var(--k-line) !important; }
+.thinking::after { background: linear-gradient(90deg, transparent, var(--k-pink), transparent) !important; }
 /* The Karen Mode title */
 .k-head { text-align: center; padding: 2rem 0 .4rem; }
 .k-title { font-family: var(--sans); font-stretch: 75%; font-variation-settings: 'wdth' 75; font-weight: 500;
