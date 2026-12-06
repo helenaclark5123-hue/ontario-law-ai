@@ -84,8 +84,11 @@ def load_api_key():
 
 
 @st.cache_resource(show_spinner=False)
-def ensure_database():
+def ensure_database(data_version=None):
     """Build the search database when it's missing or out of date.
+
+    data_version (the law data file's size and date) makes this run again
+    whenever the laws change, instead of reusing the first result.
 
     The database (db/) isn't uploaded to GitHub, because it's too big. It's
     rebuilt here from the law chunks (data/chunks.json) and the saved search
@@ -115,7 +118,8 @@ def ensure_database():
 
 
 load_api_key()
-ensure_database()
+_chunks = Path(__file__).parent / "data" / "chunks.json"
+ensure_database((_chunks.stat().st_size, _chunks.stat().st_mtime))
 apply_style()
 st.logo("static/logo.svg", size="large", link="https://ontario-law-ai-hairmdjbph7rmavchjbpbd.streamlit.app/")
 
