@@ -7,11 +7,62 @@
 import quiet  # noqa: F401  (must come before the AI libraries)
 
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from search import build, get_collection
-from ui import apply_style
+
+def compiled_time(module):
+    """The file's modification time when Python compiled it (recorded in its
+    __pycache__ copy), or None if there's no usable copy."""
+    try:
+        header = Path(module.__cached__).read_bytes()[:16]
+        if int.from_bytes(header[4:8], "little") != 0:  # compiled copy without a time stamp
+            return None
+        return int.from_bytes(header[8:12], "little")
+    except (AttributeError, OSError, TypeError):
+        return None
+
+
+def reload_changed_files():
+    """Load this project's files fresh if any changed since they were loaded.
+
+    Streamlit re-reads app.py and the pages on every visit, but keeps the
+    other project files (get_laws.py, search.py, ...) it already loaded. After
+    an update, the old copies would stay in use until the app is restarted.
+    If any project file changed, all of them are dropped so they load again
+    together (so they never mix old and new versions).
+    """
+    root = Path(__file__).parent
+    seen = quiet.__dict__.setdefault("_file_times", {})  # survives between visits
+    fresh = quiet.__dict__.pop("_just_reloaded", False)
+    ours = {name: module for name, module in list(sys.modules.items())
+            if getattr(module, "__file__", None) and Path(module.__file__).parent == root
+            and name not in ("quiet", "__main__")}
+    changed = False
+    for name, module in ours.items():
+        try:
+            now = int(Path(module.__file__).stat().st_mtime) & 0xFFFFFFFF
+        except OSError:
+            continue
+        if name not in seen:
+            # First time we see it: right after a reload it's the current file;
+            # otherwise use the time it was compiled (it may have been loaded
+            # before an update).
+            seen[name] = now if fresh else (compiled_time(module) or now)
+        changed = changed or seen[name] != now
+    if changed:
+        for name in ours:
+            del sys.modules[name]
+        seen.clear()
+        quiet._just_reloaded = True
+
+
+reload_changed_files()
+
+from search import build, get_collection  # noqa: E402
+from ui import apply_style  # noqa: E402
 
 st.set_page_config(page_title="The Bridge: Your rights, in plain words", page_icon=":material/balance:",
                    layout="wide")
