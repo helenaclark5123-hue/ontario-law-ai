@@ -92,14 +92,14 @@ def ensure_database(data_version=None):
     whenever the laws change, instead of reusing the first result.
 
     The database (db/) isn't uploaded to GitHub, because it's too big. It's
-    rebuilt here from the law chunks (data/chunks.json) and the saved search
+    rebuilt here from the law chunks (data/chunks/, one file per province) and the saved search
     numbers (vectors/), which takes seconds.
     """
-    import json
     import shutil
     import policies
     from chromadb.api.client import SharedSystemClient
-    from search import CHUNKS_FILE, DB_DIR
+    from make_chunks import load_chunks
+    from search import DB_DIR
     try:
         count = get_collection().count()
         policies.get_collection().count()
@@ -110,7 +110,7 @@ def ensure_database(data_version=None):
         SharedSystemClient.clear_system_cache()
         shutil.rmtree(DB_DIR, ignore_errors=True)
         count = -1
-    if count != len(json.loads(CHUNKS_FILE.read_text())):
+    if count != len(load_chunks()):
         with st.spinner("Getting the law search ready..."):
             build()
     if policies.get_collection().count() == 0:
@@ -119,8 +119,8 @@ def ensure_database(data_version=None):
 
 
 load_api_key()
-_chunks = Path(__file__).parent / "data" / "chunks.json"
-ensure_database((_chunks.stat().st_size, _chunks.stat().st_mtime))
+from make_chunks import chunks_version  # noqa: E402
+ensure_database(chunks_version())
 apply_style()
 st.logo("static/logo.svg", size="large", link="https://ontario-law-ai-hairmdjbph7rmavchjbpbd.streamlit.app/")
 

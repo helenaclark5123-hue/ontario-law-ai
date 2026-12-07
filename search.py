@@ -6,7 +6,7 @@ is turned into numbers the same way, and the database finds the chunks whose
 numbers are closest, so "can my landlord kick me out" can match eviction
 sections even without the same words.
 
-    python search.py build              # (re)build the database from data/chunks.json
+    python search.py build              # (re)build the database from data/chunks/
     python search.py "your question"    # show the 5 best matching sections
 """
 
@@ -24,7 +24,6 @@ from fastembed import TextEmbedding
 from get_laws import cite
 
 ROOT = Path(__file__).parent
-CHUNKS_FILE = ROOT / "data" / "chunks.json"
 DB_DIR = ROOT / "db"
 COLLECTION = "ontario_laws"
 
@@ -73,7 +72,8 @@ def metadata_for(chunk):
 
 def build():
     """Store every chunk in a fresh database, using the saved numbers in vectors/."""
-    chunks = json.loads(CHUNKS_FILE.read_text())
+    from make_chunks import load_chunks
+    chunks = load_chunks()
 
     client = chromadb.PersistentClient(path=str(DB_DIR))
     if COLLECTION in [c.name for c in client.list_collections()]:

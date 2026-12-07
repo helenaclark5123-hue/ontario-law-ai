@@ -24,7 +24,8 @@ How it works page and in `get_laws.py`.
    [A2AJ Canadian Legal Data](https://huggingface.co/datasets/a2aj/canadian-laws)
    dataset (an unofficial copy of Ontario e-Laws).
 2. **Chunk** (`make_chunks.py`): one chunk per section, keeping the section
-   number and heading.
+   number and heading. Saved in `data/chunks/`, one file per province or territory
+   (`ON.json`, `BC.json`, ...), so no file comes near GitHub's 100 MB limit.
 3. **Search by meaning** (`search.py`): embeds every chunk with the free
    `BAAI/bge-small-en-v1.5` model in a ChromaDB database (`db/`). The numbers are saved compactly in
    `vectors/` (`vectors.py`), so `db/` isn't stored on GitHub: the app rebuilds it

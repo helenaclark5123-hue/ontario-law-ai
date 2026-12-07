@@ -21,7 +21,7 @@ __pycache__/
 # Flagged answers can contain what people typed; keep them off GitHub
 logs/flags.jsonl
 
-# The search database is rebuilt from data/chunks.json and vectors/ when the app
+# The search database is rebuilt from data/chunks/ and vectors/ when the app
 # starts (see vectors.py), so it is not uploaded (it is over GitHub's file size limit).
 db/
 

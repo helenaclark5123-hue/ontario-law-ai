@@ -6,7 +6,7 @@ from datetime import datetime
 import streamlit as st
 
 from get_laws import load_saved_laws
-from make_chunks import CHUNKS_FILE
+from make_chunks import chunks_version, load_chunks
 from update_laws import STATUS_FILE
 
 # Photos are served from static/ (see .streamlit/config.toml); credits are in
@@ -682,10 +682,10 @@ def law_dates():
 def section_lookup(version):
     """Full saved text and heading of every section, by (law, section number).
 
-    `version` is when chunks.json last changed, so the cache refreshes
+    `version` changes whenever the chunk files in data/chunks/ change, so the cache refreshes
     whenever the stored laws change (an update or a fake amendment).
     """
-    chunks = json.loads(CHUNKS_FILE.read_text())
+    chunks = load_chunks()
     headings = {(c["law"], c["section"]): c["heading"] for c in chunks}
     lookup = {}
     for law in load_saved_laws():
@@ -697,12 +697,12 @@ def section_lookup(version):
 
 
 def current_lookup():
-    return section_lookup(CHUNKS_FILE.stat().st_mtime)
+    return section_lookup(chunks_version())
 
 
 @st.cache_data(show_spinner=False)
 def _section_counts(version):
-    chunks = json.loads(CHUNKS_FILE.read_text())
+    chunks = load_chunks()
     sections = {(c["law"], c["section"]) for c in chunks}  # repealed/blank sections have no chunks
     counts = {}
     for law, _ in sections:
@@ -712,7 +712,7 @@ def _section_counts(version):
 
 def section_counts():
     """Number of sections with law text in them, per Act (repealed ones excluded)."""
-    return _section_counts(CHUNKS_FILE.stat().st_mtime)
+    return _section_counts(chunks_version())
 
 
 def number_word(n):

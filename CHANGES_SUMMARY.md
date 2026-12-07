@@ -1144,3 +1144,22 @@ Until then the live site looks and works exactly as before.
 - **Changed files:** `get_laws.py`, `views/home.py` (coverage section only),
   `views/how_it_works.py`, the new files in `data/`, `data/chunks.json` and
   `vectors/`.
+
+## 37. The law text is split into one file per province (Dec 7)
+
+- **Why:** with every province's laws added, `data/chunks.json` had grown to
+  65 MB. GitHub warns above 50 MB and refuses files over 100 MB, so adding more
+  laws would soon have stopped updates going online.
+- **What changed:** the same 60,102 pieces of law are now in `data/chunks/`, one
+  file per province or territory. The largest, Ontario's, is about 12 MB.
+  Nothing in the law text changed: before deleting the old file, every piece
+  was checked to be identical in the new files.
+- **For the app:** the search, the section counts on the home page and the law
+  text shown under answers now read all the province files together. Updates
+  (`update_laws.py`) write them the same way.
+- **Tested on Dec 7:** rebuilt the search from the new files (60,102 pieces
+  stored); a rent increase question found the Residential Tenancies Act,
+  s. 116, and a Manitoba dog bite question found the Animal Liability Act,
+  s. 2; the home page shows the same counts as before (283 laws).
+- **Changed files:** `make_chunks.py`, `search.py`, `ui.py`, `app.py`,
+  `.gitignore`, `README.md`; `data/chunks.json` replaced by `data/chunks/`.

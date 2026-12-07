@@ -15,7 +15,9 @@ from pathlib import Path
 from get_laws import BY_ARTICLE, CIVIL_CODE, cite  # noqa: F401
 
 DATA_DIR = Path(__file__).parent / "data"
-CHUNKS_FILE = DATA_DIR / "chunks.json"
+# One file per province or territory (data/chunks/ON.json, data/chunks/BC.json, ...),
+# so no single file goes over GitHub's 100 MB limit as more laws are added.
+CHUNKS_DIR = DATA_DIR / "chunks"
 
 # Sections longer than this (in characters) get split into parts.
 # ~1200 characters is roughly 250-300 words, which suits small embedding models.
@@ -155,7 +157,31 @@ def chunk_laws(laws):
 
 
 def save_chunks(chunks):
-    CHUNKS_FILE.write_text(json.dumps(chunks, indent=2, ensure_ascii=False))
+    """Save the chunks, one file per province or territory, and remove the file
+    of any province that no longer has chunks."""
+    CHUNKS_DIR.mkdir(parents=True, exist_ok=True)
+    by_province = {}
+    for c in chunks:
+        by_province.setdefault(c.get("province", "ON"), []).append(c)
+    for province, mine in by_province.items():
+        (CHUNKS_DIR / f"{province}.json").write_text(json.dumps(mine, indent=1, ensure_ascii=False))
+    for f in CHUNKS_DIR.glob("*.json"):
+        if f.stem not in by_province:
+            f.unlink()
+
+
+def chunk_files():
+    return sorted(CHUNKS_DIR.glob("*.json"))
+
+
+def load_chunks():
+    """Every chunk, from all the province files."""
+    return [c for f in chunk_files() for c in json.loads(f.read_text())]
+
+
+def chunks_version():
+    """Changes whenever any chunk file changes (used to refresh cached data)."""
+    return tuple((f.name, f.stat().st_size, f.stat().st_mtime) for f in chunk_files())
 
 
 def main():
@@ -164,7 +190,7 @@ def main():
     all_chunks = chunk_laws(load_saved_laws())
     save_chunks(all_chunks)
 
-    print(f"Saved {len(all_chunks)} chunks to {CHUNKS_FILE.name}\n")
+    print(f"Saved {len(all_chunks)} chunks to {CHUNKS_DIR.name}/ (one file per province)\n")
     print(f"{'Law':<36}{'Sections':>9}{'Chunks':>8}{'No heading':>12}")
     for name, count in Counter(c["law"] for c in all_chunks).items():
         law_chunks = [c for c in all_chunks if c["law"] == name]
