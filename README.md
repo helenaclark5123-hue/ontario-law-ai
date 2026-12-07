@@ -20,7 +20,7 @@ How it works page and in `get_laws.py`.
 
 ## How it works
 
-1. **Get the laws** (`get_laws.py`; Ontario, most of the same areas for B.C., Alberta and Quebec, and the core laws of every other province, Yukon and the Northwest Territories): downloads the Acts and regulations from the
+1. **Get the laws** (`get_laws.py`; Ontario, and each other province's, Yukon's and the Northwest Territories' own laws for most of the same areas): downloads the Acts and regulations from the
    [A2AJ Canadian Legal Data](https://huggingface.co/datasets/a2aj/canadian-laws)
    dataset (an unofficial copy of Ontario e-Laws).
 2. **Chunk** (`make_chunks.py`): one chunk per section, keeping the section
@@ -100,13 +100,17 @@ To try it on your computer without Google, run the app with
 
 ## Limitations
 
-- Ontario (27 Acts and 23 regulations). British Columbia (23 Acts, 11 regulations), Alberta (24 Acts,
-  12 regulations) and Quebec (19 Acts, 5 regulations) cover most of the same areas, wherever the province has a
-  matching law in the A2AJ data. Not available as their own law: B.C. dog owners' liability (city bylaws), Alberta
-  general health care consent, Quebec payday loans, trespass and long-term care. For Quebec, only the Civil Code's
-  articles on consent to care, the family, condominiums and leases, and the Code of Civil Procedure's articles on
-  small claims, are used. Every other province, Yukon and the Northwest Territories cover renting, work, buying
-  things and human rights. In all, 98 Acts and 47 regulations outside Ontario. Nunavut isn't
+- Ontario (27 Acts and 23 regulations). Every other province, Yukon and the Northwest Territories have their own
+  laws for most of the same areas, wherever the A2AJ data has a matching law: 256 Acts and 47 regulations outside
+  Ontario (B.C. 23 Acts, Alberta 24, Saskatchewan 24, Manitoba 23, Quebec 19, New Brunswick 25, Nova Scotia 24,
+  P.E.I. 26, Newfoundland and Labrador 23, Yukon 22, N.W.T. 23). Outside B.C., Alberta and Quebec, the new areas are Acts
+  only, without their regulations, so detailed amounts set by regulation (like small claims limits) may be missing.
+  Not available as their own law: dog owners' liability in most provinces (only Manitoba, P.E.I., Yukon and the
+  N.W.T. have one; Alberta and Quebec have dangerous dog laws), Alberta general health care consent, Quebec payday
+  loans, trespass and long-term care, long-term care in Manitoba, N.L., Yukon and the N.W.T., disability support
+  in Saskatchewan, N.B. and N.L., Saskatchewan's ticket procedure, and P.E.I. small claims. For Quebec, only the
+  Civil Code's articles on consent to care, the family, condominiums and leases, and the Code of Civil Procedure's
+  articles on small claims, are used. Nunavut isn't
   covered: the A2AJ dataset has no Nunavut laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.
 - Search can miss the right section when people describe problems in everyday words.

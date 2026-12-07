@@ -1104,3 +1104,43 @@ Until then the live site looks and works exactly as before.
 - **Answers start at the top:** after a question is sent, the page now brings
   that question up near the top of the screen so the answer is read from its
   start (it stops if the person scrolls). Tested on Dec 6 with a long answer.
+
+## 36. Every province and territory now covers most of what Ontario does (Dec 6)
+
+- **Eight more places get the wider coverage.** Saskatchewan, Manitoba, Nova
+  Scotia, New Brunswick, Newfoundland and Labrador, P.E.I., Yukon and the
+  N.W.T. used to have only their renting, work, consumer and human rights laws.
+  Now each has its own law for most of Ontario's areas, in the same groups as
+  section 34: condos, trespassing, workplace safety and injuries, payday loans
+  and debt collectors, family law, parenting and child protection, health care
+  decisions, mental health, health records, long-term care, social assistance,
+  school, driving, tickets, small claims, alcohol, cannabis, smoking and dogs.
+  That's 158 more Acts, all from the A2AJ Canadian Legal Data project, for 256
+  Acts and 47 regulations outside Ontario in all.
+- **Acts only, for now.** For these eight, the new areas use the Acts without
+  their regulations, so detailed amounts that are set by regulation (like a
+  small claims limit or a payday loan cap) may be missing from answers.
+- **What isn't there, because the data has no matching law:** dog owners'
+  liability outside Manitoba, P.E.I., Yukon and the N.W.T. (Nova Scotia's
+  "Provincial Dog Act" only names the provincial dog breed, so it was left
+  out); long-term care in Manitoba, N.L., Yukon and the N.W.T.; a disability
+  support Act in Saskatchewan, N.B. and N.L.; Saskatchewan's ticket procedure
+  Act; and a P.E.I. small claims Act. Payday loans in Manitoba, Nova Scotia and
+  N.L. are part of their consumer laws, which were already included.
+- **Two things to know about traffic laws.** Yukon's new Traffic Safety Act
+  (2024) is in the data alongside the older Motor Vehicles Act, but the data
+  doesn't say when the new one starts, so the Motor Vehicles Act is used. Nova
+  Scotia's data only has its Traffic Safety Act (2025), so that one is used.
+- **Home and How it works pages.** The home page now shows one card for each
+  province and territory, with an example question, and How it works lists
+  every province's laws in the same groups as Ontario's. Counts are read from
+  the law list.
+- **Tested on Dec 6.** Search found the right new law for one question in
+  each of the eight places. In the browser, a Manitoba dog bite question
+  cited the Animal Liability Act, s. 2 (the owner is liable without proof of
+  carelessness), and a P.E.I. question on the deadline for a workers'
+  compensation claim cited the Workers Compensation Act, s. 59(4) (six months)
+  and s. 84(1.3). Both matched the saved law text.
+- **Changed files:** `get_laws.py`, `views/home.py` (coverage section only),
+  `views/how_it_works.py`, the new files in `data/`, `data/chunks.json` and
+  `vectors/`.

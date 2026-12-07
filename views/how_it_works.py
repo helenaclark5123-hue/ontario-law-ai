@@ -183,14 +183,10 @@ for tab, code in zip(st.tabs([SHORT[c] for c in PROVINCES]), PROVINCES):
 section("The details")
 counts = section_counts()
 saved = {law["name"]: law for law in load_saved_laws()}
-# Provinces whose laws are grouped like Ontario's (more than the four core topics), and their names as a list.
-FULL = [code for code in PROVINCES if code != "ON" and any("group" in x for x in PROVINCE_LAWS if x["province"] == code)]
-FULL_NAMES = ", ".join(PROVINCES[c] for c in FULL[:-1]) + " and " + PROVINCES[FULL[-1]]
 with st.expander(f"Laws covered in the other provinces and territories ({len(PROVINCE_LAWS)} Acts and {len(PROVINCE_REGULATIONS)} regulations)"):
-    st.markdown(f"{FULL_NAMES} cover most of the same areas as "
-                "Ontario where the province has a matching law. The other provinces and territories cover the four topics "
-                "people ask about most: renting, work, buying things and human rights. The Bridge asks which province "
-                "you live in at the start of each conversation and only uses that province's laws.")
+    st.markdown("Every province, Yukon and the N.W.T. has its own laws for most of the same areas as Ontario, wherever "
+                "the data has a matching law. The Bridge asks which province you live in at the start of each "
+                "conversation and only uses that province's laws.")
 
     def law_line(item):
         law = saved.get(item["name"], {})
@@ -205,14 +201,10 @@ with st.expander(f"Laws covered in the other provinces and territories ({len(PRO
     for code in [c for c in PROVINCES if c != "ON"]:
         items = [x for x in PROVINCE_LAWS if x["province"] == code]
         st.markdown(f"**{PROVINCES[code]}** ({len(items)} Acts)")
-        if code in FULL:
-            for group in GROUPS:
-                lines = [law_line(x) for x in items if x.get("group") == group]
-                if lines:
-                    st.markdown(f"*{group}*\n" + "\n".join(lines))
-        else:
-            for item in items:
-                st.markdown(law_line(item))
+        for group in GROUPS:
+            lines = [law_line(x) for x in items if x.get("group") == group]
+            if lines:
+                st.markdown(f"*{group}*\n" + "\n".join(lines))
 
 with st.expander(f"Ontario laws covered ({len(LAWS)} Acts and {len(REGULATIONS)} regulations)"):
     for group, names in GROUPS.items():
@@ -260,7 +252,7 @@ with st.expander("Limitations"):
         f"""
 - **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
 - **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
-- **Every province, Yukon and the N.W.T.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; {FULL_NAMES}: most of the same areas, {sum(x['province'] in FULL for x in PROVINCE_LAWS)} Acts in all; everywhere else, only renting, work, buying things and human rights. Some Ontario laws have no match in the data for every province (for example B.C. has no dog owners' law and Alberta no general health care consent law). For Quebec, only the Civil Code's articles on consent to care, the family, condominiums and leases are used, and only the Code of Civil Procedure's articles on small claims, and the French version of Quebec laws prevails if it differs from the English. Nunavut, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
+- **Every province, Yukon and the N.W.T.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; everywhere else, most of the same areas with each province's own laws ({len(PROVINCE_LAWS)} Acts in all). Some Ontario laws have no match in the data for every province (for example several have no dog owners' law, and Alberta has no general health care consent law). For Quebec, only the Civil Code's articles on consent to care, the family, condominiums and leases are used, and only the Code of Civil Procedure's articles on small claims, and the French version of Quebec laws prevails if it differs from the English. Nunavut, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
 - **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
 - **Your files are read by an AI.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read. It's kept only while your browser tab is open, unless you're signed in (see Your privacy). Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
 - **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
