@@ -1283,3 +1283,50 @@ Until then the live site looks and works exactly as before.
   containing one unsupported and one missing section.
 - **Changed files:** `views/assistant.py`, `views/home.py`, `views/how_it_works.py`,
   `views/account.py`, `accounts.py`, `README.md`.
+
+## 41. Eleven more federal laws and five federal regulations (Dec 8)
+
+- **New federal Acts** (searched with every province, and on their own for
+  Nunavut): the Bankruptcy and Insolvency Act (only the parts people use:
+  definitions, consumer proposals, what you keep, collection stays, discharge
+  and debts that survive bankruptcy; 71 sections), the Immigration and Refugee
+  Protection Act, the Citizenship Act, the Canadian Human Rights Act, the Youth
+  Criminal Justice Act, the Cannabis Act (only possession, sharing and home
+  growing; 7 sections), the Controlled Drugs and Substances Act (including the
+  Good Samaritan overdose rule), the Canada Student Financial Assistance Act,
+  the Canada Disability Benefit Act, the Interest Act and the Wage Earner
+  Protection Program Act.
+- **New federal regulations:** Old Age Security Regulations (C.R.C., c. 1246),
+  Canada Pension Plan Regulations (C.R.C., c. 385), Canada Disability Benefit
+  Regulations (SOR/2025-35), Wage Earner Protection Program Regulations
+  (SOR/2008-222) and Canada Student Financial Assistance Regulations
+  (SOR/95-329). Federal now has 18 Acts and 8 regulations.
+- **Answer instructions** (`chat.py`): the federal list names the new laws, and
+  adds that the Canadian Human Rights Act only covers federally regulated
+  employers and services, that immigration questions should go to a lawyer,
+  licensed immigration consultant or clinic before applying or appealing, that
+  young people charged with a crime should get a lawyer, and that bankruptcy and
+  consumer proposals go through a licensed insolvency trustee.
+- **Left out:** the Immigration and Refugee Protection Regulations (very long,
+  mostly program details), the Bankruptcy and Insolvency General Rules (court
+  procedure), the Cannabis Regulations (mostly licensing), and the Income Tax
+  Act (too large). The Charter of Rights and Freedoms isn't in the A2AJ data.
+- **Size:** 69,648 pieces of law in all (federal 5,669, up from 3,594;
+  `data/chunks/FED.json` is about 6.9 MB).
+- **Tested on Dec 8** (full answers, checked against the saved law text):
+  an Ontario consumer proposal question cited ss. 66.12, 66.13, 66.31 (annulled
+  after missing three monthly payments) and 69.2 (the stay on creditors), and
+  said the sections don't say whether phone calls stop; a B.C. cannabis
+  question combined the B.C. Act and the federal 30 g and four-plant limits; an
+  Alberta parent of a 16-year-old got the Youth Criminal Justice Act sections on
+  extrajudicial sanctions and records; a Nunavut overdose question cited the
+  Good Samaritan rule (Controlled Drugs and Substances Act, s. 4.1); an Ontario
+  worker owed wages by a bankrupt employer got the Wage Earner Protection
+  Program and its 56-day deadline (SOR/2008-222, s. 9); a Manitoba bank worker
+  got both the Manitoba Human Rights Code and the Canadian Human Rights Act.
+  Small issue: the cannabis answer said the young person's 5 g limit was "in
+  public"; the Act's limit for young people applies everywhere.
+- **Changed files:** `get_laws.py` (`FEDERAL_LAWS`, `FEDERAL_REGULATIONS`),
+  `chat.py`, `README.md`, new files in `data/`, `data/chunks/FED.json`,
+  `vectors/laws-FED.npz`. The How it works page lists the federal laws by
+  itself from `get_laws.py`.

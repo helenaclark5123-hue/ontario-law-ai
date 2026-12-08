@@ -687,6 +687,30 @@ FEDERAL_LAWS = [
      "topic": "Privacy with businesses (PIPEDA)"},
     {"citation": "RSC 1985, c O-9", "name": "Old Age Security Act", "topic": "Old Age Security"},
     {"citation": "RSC 1985, c C-8", "name": "Canada Pension Plan", "topic": "Canada Pension Plan"},
+    {"citation": "RSC 1985, c B-3", "name": "Bankruptcy and Insolvency Act",
+     "about": "personal bankruptcy, consumer proposals, what you can keep, collection stops, discharge and debts "
+              "that survive bankruptcy",
+     # Definitions, assignments, consumer proposals (66.x), property and stays (67 to 71),
+     # claims (121) and discharge (168 to 182). The rest is mostly about companies and trustees.
+     "articles": [(2, 2), (49, 49), (66, 71), (121, 121), (168, 182)],
+     "topic": "Debt, bankruptcy and consumer proposals"},
+    {"citation": "SC 2001, c 27", "name": "Immigration and Refugee Protection Act",
+     "topic": "Immigration and refugees"},
+    {"citation": "RSC 1985, c H-6", "name": "Canadian Human Rights Act",
+     "topic": "Discrimination by federal employers and services"},
+    {"citation": "SC 2002, c 1", "name": "Youth Criminal Justice Act", "topic": "Young people and crime"},
+    {"citation": "SC 2018, c 16", "name": "Cannabis Act",
+     "about": "how much cannabis adults may carry, share and grow at home, and giving or selling it to young people",
+     "articles": [(2, 2), (8, 12)],
+     "topic": "Cannabis"},
+    {"citation": "SC 1996, c 19", "name": "Controlled Drugs and Substances Act",
+     "topic": "Drugs (including the Good Samaritan overdose rule)"},
+    {"citation": "RSC 1985, c C-29", "name": "Citizenship Act", "topic": "Canadian citizenship"},
+    {"citation": "SC 1994, c 28", "name": "Canada Student Financial Assistance Act", "topic": "Student loans and grants"},
+    {"citation": "SC 2023, c 17", "name": "Canada Disability Benefit Act", "topic": "Canada Disability Benefit"},
+    {"citation": "RSC 1985, c I-15", "name": "Interest Act", "topic": "Interest rates on loans and mortgages"},
+    {"citation": "SC 2005, c 47, s 1", "name": "Wage Earner Protection Program Act",
+     "topic": "Unpaid wages when an employer goes bankrupt"},
 ]
 FEDERAL_REGULATIONS = [
     {"citation": "SOR/97-175", "name": "SOR/97-175", "title": "Federal Child Support Guidelines", "parent": "Divorce Act"},
@@ -694,6 +718,16 @@ FEDERAL_REGULATIONS = [
      "parent": "Employment Insurance Act"},
     {"citation": "CRC, c 986", "name": "C.R.C., c. 986", "title": "Canada Labour Standards Regulations",
      "parent": "Canada Labour Code"},
+    {"citation": "CRC, c 1246", "name": "C.R.C., c. 1246", "title": "Old Age Security Regulations",
+     "parent": "Old Age Security Act"},
+    {"citation": "CRC, c 385", "name": "C.R.C., c. 385", "title": "Canada Pension Plan Regulations",
+     "parent": "Canada Pension Plan"},
+    {"citation": "SOR/2025-35", "name": "SOR/2025-35", "title": "Canada Disability Benefit Regulations",
+     "parent": "Canada Disability Benefit Act"},
+    {"citation": "SOR/2008-222", "name": "SOR/2008-222", "title": "Wage Earner Protection Program Regulations",
+     "parent": "Wage Earner Protection Program Act"},
+    {"citation": "SOR/95-329", "name": "SOR/95-329", "title": "Canada Student Financial Assistance Regulations",
+     "parent": "Canada Student Financial Assistance Act"},
 ]
 
 CIVIL_CODE = "Civil Code of Québec"

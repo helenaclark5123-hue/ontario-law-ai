@@ -16,7 +16,7 @@ project by vibe coding with Claude Code.
 **Laws covered:** 31 Ontario Acts and 25 of their main regulations, grouped
 into housing, work, money, family, health, benefits, rights and school,
 driving and court, and everyday rules; every other province's, Yukon's and the
-N.W.T.'s own laws for most of the same areas; and 7 federal Acts with 3 of
+N.W.T.'s own laws for most of the same areas; and 18 federal Acts with 8 of
 their regulations, which apply everywhere. The full list is on the app's
 How it works page and in `get_laws.py`.
 
@@ -113,7 +113,13 @@ To try it on your computer without Google, run the app with
   Canada Labour Standards Regulations, the Criminal Code's everyday sections only (self-defence, harassment, threats,
   assault, sexual assault, intimate images, impaired driving, theft, extortion, break-ins, fraud, identity theft,
   mischief, citizen's arrest), the Personal Information Protection and Electronic Documents Act (PIPEDA), the Old
-  Age Security Act and the Canada Pension Plan. Their regulations other than these three aren't included.
+  Age Security Act and Regulations, the Canada Pension Plan and its Regulations, the Bankruptcy and Insolvency Act
+  (only the parts on personal bankruptcy, consumer proposals, what you keep, stays and discharge), the Immigration and
+  Refugee Protection Act, the Citizenship Act, the Canadian Human Rights Act, the Youth Criminal Justice Act, the
+  Cannabis Act (only possession, sharing and home growing), the Controlled Drugs and Substances Act, the Canada
+  Student Financial Assistance Act and Regulations, the Canada Disability Benefit Act and Regulations, the Interest
+  Act, and the Wage Earner Protection Program Act and Regulations. Other federal regulations (for example the
+  Immigration and Refugee Protection Regulations) and the Charter aren't included; the Charter isn't in the data.
 - Every other province, Yukon and the Northwest Territories have their own
   laws for most of the same areas, wherever the A2AJ data has a matching law: 256 Acts and 95 regulations outside
   Ontario (B.C. 23 Acts, Alberta 24, Saskatchewan 24, Manitoba 23, Quebec 19, New Brunswick 25, Nova Scotia 24,
