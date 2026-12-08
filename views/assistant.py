@@ -14,7 +14,7 @@ import accounts
 
 from answer import NOT_FOUND, MissingKeyError
 from chat import prepare_turn, stream_reply
-from citations import extract_citations
+from citations import check_citations, extract_citations
 from entropy import quick_confidence
 from flags import form_url, send_to_form
 from evidence import (FILE_TYPES, MAX_FILE_MB, MAX_FILES_PER_MESSAGE, MAX_FILES_TOTAL,
@@ -41,8 +41,8 @@ st.markdown(
 )
 
 PARENT = {r["name"]: r["parent"] for r in REGULATIONS + PROVINCE_REGULATIONS}  # regulation -> its Act
-# Where people can say they live. "OTHER" means a province or territory The Bridge doesn't cover
-# yet (Quebec and the territories).
+# Where people can say they live. "OTHER" means Nunavut or outside Canada: The Bridge has no
+# provincial or territorial law there yet, so only federal laws are searched.
 PROVINCE_CHOICES = [*PROVINCES.items(), ("OTHER", "Somewhere else")]
 
 # Topic groups for the welcome message, e.g. "housing", "work", "money".
@@ -204,14 +204,61 @@ def start_check(index, message):
     question = message.get("searched") or message.get("question", "")
     st.session_state.setdefault("checks", {})[index] = check_pool().submit(
         quick_confidence, anthropic.Anthropic(), question, message["sections"])
+    st.session_state.setdefault("cite_checks", {})[index] = check_pool().submit(
+        citation_check, anthropic.Anthropic(), message["content"], message["sections"])
+
+
+def citation_check(client, answer_text, sections):
+    """Read every law section the answer cites and check it says what the answer
+    claims (three AI judges vote, as in the tests). Returns a short list."""
+    found, _ = check_citations(client, answer_text, sections)
+    return [{"ref": cite(c["law"], c["section"]), "status": c["status"],
+             "reason": c.get("reason", "").split("  [votes:")[0]} for c in found]
 
 
 @st.fragment(run_every=2)
-def check_running(job):
-    """While the background check runs: a small moving note, refreshed every 2 seconds."""
+def check_running(job, text="Checking how sure this is"):
+    """While a background check runs: a small moving note, refreshed every 2 seconds."""
     if job.done():
         st.rerun()
-    st.markdown(SMALL_THINKING.format("Checking how sure this is"), unsafe_allow_html=True)
+    st.markdown(SMALL_THINKING.format(text), unsafe_allow_html=True)
+
+
+def cited_law_check(i, message):
+    """The live citation check: does each cited section say what the answer claims?
+    Problems are shown plainly; a clean result is one quiet line."""
+    job = st.session_state.get("cite_checks", {}).get(i)
+    if job is not None and "citation_check" not in message:
+        if not job.done():
+            check_running(job, "Checking each cited section against the law")
+            return
+        st.session_state["cite_checks"].pop(i)
+        try:
+            message["citation_check"] = job.result()
+            autosave()
+        except (anthropic.AnthropicError, KeyError, ValueError) as e:
+            log_error("citation check", e)
+            return
+    results = message.get("citation_check")
+    if not results:
+        return
+    problems = [c for c in results if c["status"] in ("unsupported", "not_found")]
+    if problems:
+        items = "\n".join(
+            f"- **{c['ref']}**: " + ("this section isn't in The Bridge's copy of the law."
+                                     if c["status"] == "not_found" else c["reason"][:400])
+            for c in problems)
+        st.warning(f"**Check this before relying on it.** The Bridge read the cited law again, and "
+                   f"{'this part' if len(problems) == 1 else 'these parts'} of the answer may say more than "
+                   f"the law does:\n\n{items}\n\nRead the section yourself, or ask a legal clinic.",
+                   icon=":material/report:")
+    else:
+        checked = sum(c["status"] == "verified" for c in results)
+        n = len(results)
+        which = "the cited section" if n == 1 else "both cited sections" if n == 2 else f"all {n} cited sections"
+        rest = (" and found nothing the law doesn't support." if checked == n else
+                f"; {checked} clearly {'matches' if checked == 1 else 'match'} the answer and none were contradicted.")
+        st.caption(f"Citations checked: The Bridge re-read {which}{rest}")
 
 
 def how_sure(i, message, question):
@@ -455,6 +502,7 @@ def new_conversation():
     st.session_state["province"] = None
     st.session_state.pop("waiting", None)
     st.session_state.pop("checks", None)
+    st.session_state.pop("cite_checks", None)
 
 
 def choose_province(code):
@@ -618,6 +666,7 @@ for i, message in enumerate(messages):
             show_policies(message)
             if not message.get("error"):
                 question = messages[i - 1]["content"] if i else ""
+                cited_law_check(i, message)
                 next_steps(i, message)
                 with st.container(key=f"actions-{i}", horizontal=True, vertical_alignment="center"):
                     how_sure(i, message, question)

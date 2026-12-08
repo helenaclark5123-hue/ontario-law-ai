@@ -13,14 +13,16 @@ project by vibe coding with Claude Code.
 
 **This is legal information, not legal advice.**
 
-**Laws covered:** 27 Ontario Acts and 22 of their main regulations, grouped
+**Laws covered:** 31 Ontario Acts and 25 of their main regulations, grouped
 into housing, work, money, family, health, benefits, rights and school,
-driving and court, and everyday rules. The full list is on the app's
+driving and court, and everyday rules; every other province's, Yukon's and the
+N.W.T.'s own laws for most of the same areas; and 7 federal Acts with 3 of
+their regulations, which apply everywhere. The full list is on the app's
 How it works page and in `get_laws.py`.
 
 ## How it works
 
-1. **Get the laws** (`get_laws.py`; Ontario, and each other province's, Yukon's and the Northwest Territories' own laws for most of the same areas): downloads the Acts and regulations from the
+1. **Get the laws** (`get_laws.py`; Ontario, each other province's, Yukon's and the Northwest Territories' own laws for most of the same areas, and federal laws that apply everywhere): downloads the Acts and regulations from the
    [A2AJ Canadian Legal Data](https://huggingface.co/datasets/a2aj/canadian-laws)
    dataset (an unofficial copy of Ontario e-Laws).
 2. **Chunk** (`make_chunks.py`): one chunk per section, keeping the section
@@ -55,8 +57,11 @@ How it works page and in `get_laws.py`.
    and free legal help; a "talk to a professional" box for serious situations;
    911 first for immediate danger.
 6. **Checks:** an AI-judge evaluation (`evaluate.py`), a citation checker
-   (`citations.py`), a semantic entropy confidence score (`entropy.py`, also
-   the app's "How sure is this?" button), and a "Flag this answer" button.
+   (`citations.py`), a semantic entropy confidence score (`entropy.py`), and a
+   "Flag this answer" button. After every answer the app runs two checks in the
+   background: the confidence score, and the citation checker, which re-reads
+   each cited section and shows a "Check this before relying on it" box if part
+   of the answer goes further than the law.
 7. **Get ready for a lawyer** (`summary.py`): a PDF case summary written for
    counsel: matter overview, parties, facts in order, key dates, legal issues,
    the laws cited, options described, and what information is still needed.
@@ -101,18 +106,28 @@ To try it on your computer without Google, run the app with
 
 ## Limitations
 
-- Ontario (27 Acts and 23 regulations). Every other province, Yukon and the Northwest Territories have their own
-  laws for most of the same areas, wherever the A2AJ data has a matching law: 256 Acts and 47 regulations outside
+- Ontario (31 Acts and 25 regulations, including car insurance and accident benefits, wills and estates,
+  deadlines to sue, and accessibility).
+- Federal laws, searched together with every province's own laws: the Divorce Act and the Federal Child Support
+  Guidelines, the Employment Insurance Act and Regulations, the Canada Labour Code (federally regulated work) and the
+  Canada Labour Standards Regulations, the Criminal Code's everyday sections only (self-defence, harassment, threats,
+  assault, sexual assault, intimate images, impaired driving, theft, extortion, break-ins, fraud, identity theft,
+  mischief, citizen's arrest), the Personal Information Protection and Electronic Documents Act (PIPEDA), the Old
+  Age Security Act and the Canada Pension Plan. Their regulations other than these three aren't included.
+- Every other province, Yukon and the Northwest Territories have their own
+  laws for most of the same areas, wherever the A2AJ data has a matching law: 256 Acts and 95 regulations outside
   Ontario (B.C. 23 Acts, Alberta 24, Saskatchewan 24, Manitoba 23, Quebec 19, New Brunswick 25, Nova Scotia 24,
-  P.E.I. 26, Newfoundland and Labrador 23, Yukon 22, N.W.T. 23). Outside B.C., Alberta and Quebec, the new areas are Acts
-  only, without their regulations, so detailed amounts set by regulation (like small claims limits) may be missing.
+  P.E.I. 26, Newfoundland and Labrador 23, Yukon 22, N.W.T. 23). Outside B.C., Alberta and Quebec, only the key
+  regulations are included (tenancies, employment standards, payday loans, debt collection, condos, social
+  assistance and disability benefits, child support guidelines, small claims, and demerit points or new drivers where
+  the data has them), so other detailed rules set by regulation may be missing.
   Not available as their own law: dog owners' liability in most provinces (only Manitoba, P.E.I., Yukon and the
   N.W.T. have one; Alberta and Quebec have dangerous dog laws), Alberta general health care consent, Quebec payday
   loans, trespass and long-term care, long-term care in Manitoba, N.L., Yukon and the N.W.T., disability support
   in Saskatchewan, N.B. and N.L., Saskatchewan's ticket procedure, and P.E.I. small claims. For Quebec, only the
   Civil Code's articles on consent to care, the family, condominiums and leases, and the Code of Civil Procedure's
-  articles on small claims, are used. Nunavut isn't
-  covered: the A2AJ dataset has no Nunavut laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
+  articles on small claims, are used. Nunavut's own laws
+  aren't covered: the A2AJ dataset has no Nunavut laws, so for Nunavut The Bridge only uses the federal laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.
 - Search can miss the right section when people describe problems in everyday words.
 - Translations into other languages are unofficial.

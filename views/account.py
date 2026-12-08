@@ -78,7 +78,7 @@ except (requests.RequestException, OSError, ValueError) as e:
 
 top_new, top_project = st.columns([1, 1.4], vertical_alignment="bottom")
 if top_new.button("New conversation", icon=":material/add:", type="primary", use_container_width=True):
-    for key in ("messages", "conversation_id", "project_id", "province", "checks", "waiting", "lawyer_pdf"):
+    for key in ("messages", "conversation_id", "project_id", "province", "checks", "cite_checks", "waiting", "lawyer_pdf"):
         st.session_state.pop(key, None)
     st.switch_page("views/assistant.py")
 with top_project.form("new-project", border=False, clear_on_submit=True):

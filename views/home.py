@@ -335,10 +335,10 @@ st.markdown(
       <div class="trust">
         <div><span class="kicker">Accuracy and sources</span>
           <h2>An answer you can check, not one you have to trust blindly</h2>
-          <p>Answers are written only from the sections of law that were found, and a checker confirms that each
-            cited section exists and says what the answer claims. Ask <b>How sure is this?</b> under any answer and it
-            answers the same question five times; if the answers disagree, you see a low score and a "talk to a
-            professional" box instead of false confidence.</p>
+          <p>Answers are written only from the sections of law that were found. After every answer, The Bridge
+            re-reads each section it cited and checks that the section says what the answer claims; if a part goes
+            further than the law, you see a warning under the answer that names it. It also answers the same question
+            five times: if the answers disagree, you see a low score instead of false confidence.</p>
           <p><a href="how-it-works" target="_self">Read how it's tested</a></p>
         </div>
         <div>

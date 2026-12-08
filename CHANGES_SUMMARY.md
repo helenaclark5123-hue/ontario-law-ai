@@ -1163,3 +1163,123 @@ Until then the live site looks and works exactly as before.
   s. 2; the home page shows the same counts as before (283 laws).
 - **Changed files:** `make_chunks.py`, `search.py`, `ui.py`, `app.py`,
   `.gitignore`, `README.md`; `data/chunks.json` replaced by `data/chunks/`.
+
+## 38. Key regulations for the other eight provinces and territories (Dec 7)
+
+- **Why:** Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and
+  Labrador, P.E.I., Yukon and the N.W.T. had their own Acts but almost none of
+  the regulations under them, and many everyday amounts and rules (payday loan
+  costs, small claims details, child support tables, assistance rates, demerit
+  points) are set in regulations.
+- **What was added:** 48 regulations from the A2AJ data, each linked to its
+  parent Act in `get_laws.py` (`PROVINCE_REGULATIONS`):
+  - **Saskatchewan (6):** small claims, payday loans, collection agents,
+    condominiums, income support, and disability income (SAID).
+  - **Manitoba (7):** payday loans, child support guidelines, condominiums,
+    assistance, disability support, small claims, and preset fines.
+  - **Nova Scotia (6):** payday lenders, debt collection, condominiums, income
+    assistance, child support guidelines, and small claims procedures.
+  - **New Brunswick (3):** payday lending, child support guidelines, and young
+    drivers.
+  - **Newfoundland and Labrador (8):** payday loans, collections, condominiums,
+    child support guidelines, demerit points, income support, disability
+    benefit, and small claims.
+  - **P.E.I. (7):** payday loans, collection agencies, condominiums, demerit
+    points, graduated licences, child support, and disability supports.
+  - **Yukon (5):** small claims, child support guidelines, social assistance,
+    condominiums, and collection agents.
+  - **N.W.T. (6):** child support guidelines, condominiums, debt collection,
+    demerit points, income assistance, and income assistance for seniors and
+    people with disabilities.
+- **Checked:** every citation exists in the data, and each regulation's parent
+  Act was checked against its official source link (the P.E.I. and N.W.T. child
+  support rules are under each place's Children's Law Act).
+- **Left out:** Manitoba's driver rating and licensing rules (they are under
+  the Drivers and Vehicles Act, which isn't in the law list), P.E.I.'s small
+  claims regulation (no matching Act in the list), and New Brunswick small
+  claims and assistance regulations and a Saskatchewan demerit point
+  regulation (none found in the data).
+- **Size:** 2,410 more pieces of law; 95 regulations outside Ontario (was 47).
+- **Tested on Dec 7** (full answers, checked against the saved law text): a
+  Saskatchewan small claims question gave the $50,000 limit (Small Claims
+  Regulations, 2017, s. 3(1)); a Newfoundland and Labrador demerit point
+  question gave 12 points in 2 years, or 6 in one year for new drivers
+  (C.N.L.R. 753/96, s. 5); a P.E.I. child support question for an unmarried
+  couple used the Children's Law Act, s. 60, and P.E.I. Reg. EC98/21. Searches
+  for Manitoba payday loan costs and N.W.T. disability assistance found the new
+  regulations first.
+
+## 39. Federal laws, four more Ontario areas, and Nunavut (Dec 7)
+
+- **Federal laws (new):** 7 Acts and 3 regulations from the A2AJ federal data,
+  in their own file (`data/chunks/FED.json`, about 4.5 MB): the Divorce Act and
+  the Federal Child Support Guidelines (SOR/97-175), the Employment Insurance
+  Act and Regulations (SOR/96-332), the Canada Labour Code and the Canada Labour
+  Standards Regulations (C.R.C., c. 986), the Criminal Code's everyday sections
+  (62 sections: self-defence, voyeurism and intimate images, harassment,
+  threats, assault, sexual assault, impaired driving, theft, extortion,
+  break-ins, fraud, identity theft, mischief and citizen's arrest), the
+  Personal Information Protection and Electronic Documents Act, the Old Age
+  Security Act and the Canada Pension Plan. Links go to the Justice Laws
+  website.
+- **How they're used:** federal pieces are tagged "FED", and every search now
+  looks in the person's province plus the federal laws (`search.py`). The
+  answer instructions (`chat.py`) say when federal law applies: the Canada
+  Labour Code only for federally regulated work, the Divorce Act only for
+  married people divorcing, and that the Criminal Code is explained but anyone
+  charged or in danger should get a lawyer or call the police.
+- **More Ontario areas:** the Insurance Act with the Statutory Accident
+  Benefits Schedule (O. Reg. 34/10), the Succession Law Reform Act (wills and
+  estates), the Limitations Act, 2002 (deadlines to sue), and the Accessibility
+  for Ontarians with Disabilities Act, 2005 with the Integrated Accessibility
+  Standards (O. Reg. 191/11). Ontario now has 31 Acts and 25 regulations. They
+  have topic cards and groups in `ui.py`.
+- **Nunavut:** the A2AJ data has no Nunavut laws (its files cover the federal
+  government, the ten provinces, Yukon and the N.W.T. only). People who choose
+  "Somewhere else" are now answered from the federal laws, instead of with no
+  law sections at all.
+- **Size:** 67,573 pieces of law in all (federal 3,594; Ontario 10,983).
+- **Tested on Dec 7** (full answers, checked against the saved law text):
+  "How long do I have to sue someone who owes me money?" gave two years from
+  discovery (Limitations Act, 2002, s. 4) and the 15-year outer limit; a bank
+  employee fired in Ontario got the Canada Labour Code sections and was asked
+  how long they had worked there; an Alberta question about intimate photos
+  posted online cited Criminal Code, s. 162.1; an Ontario car accident
+  question found the Statutory Accident Benefits Schedule and asked about the
+  person's work and injuries first; "Somewhere else" with an Old Age Security
+  question answered from the Old Age Security Act. Searches for a store and a
+  service animal found O. Reg. 191/11, s. 80.45, and a question about a parent
+  dying without a will found the Succession Law Reform Act, Part II.
+- **Not done:** the How it works page doesn't list the federal laws yet (that
+  page was being changed in another session at the same time).
+- **Changed files:** `get_laws.py` (`FEDERAL_LAWS`, `FEDERAL_REGULATIONS`,
+  `fetch_federal`, federal links, the Ontario additions), `search.py`,
+  `chat.py`, `rerank.py`, `ui.py`, `README.md`, new files in `data/`,
+  `data/chunks/`, `vectors/`.
+
+## 40. Every answer's citations are checked live (Dec 7)
+
+- **Why:** a test on Dec 7 (one question per province and territory, plus three
+  trick questions about laws The Bridge doesn't have) found no made-up sections,
+  but 3 of 60 citations said more than the law does: a B.C. strata answer
+  ("in writing or in person") and two Saskatchewan family property answers
+  (s. 7 and s. 26(3)(q)). All three still scored "high" confidence, because the
+  confidence check measures whether answers agree, not whether they're right.
+  The citation checker that caught them only ran in tests.
+- **What changed:** after every answer, the app now re-reads each section the
+  answer cites, and three AI judges vote on whether the section says what the
+  answer claims (the same checker as the tests). It runs in the background,
+  next to the confidence check. If any part goes further than the law, or cites
+  a section that isn't there, a **Check this before relying on it** box under the
+  answer names the section and explains why. Otherwise one quiet line says the
+  cited sections were re-read and nothing unsupported was found.
+- **Wording:** the home page and How it works now describe what the app really
+  does (before, the home page said a checker ran on every answer when it only ran
+  in tests). How it works also lists the federal laws from section 39.
+- **Tested on Dec 7:** run on the Saskatchewan answer from the test, the live
+  check flagged s. 7 and s. 26 again. In the app, a new Saskatchewan family home
+  question showed "re-read all 8 cited sections and found nothing the law doesn't
+  support" with confidence high. The warning box was checked with a test answer
+  containing one unsupported and one missing section.
+- **Changed files:** `views/assistant.py`, `views/home.py`, `views/how_it_works.py`,
+  `views/account.py`, `accounts.py`, `README.md`.

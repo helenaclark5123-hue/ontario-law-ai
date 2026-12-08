@@ -336,6 +336,6 @@ def open_conversation(conversation_id):
     st.session_state["karen"] = bool(record.get("karen"))
     st.session_state["conversation_id"] = record["id"]
     st.session_state["project_id"] = record.get("project_id")
-    for key in ("checks", "waiting", "lawyer_pdf", "flagged"):
+    for key in ("checks", "cite_checks", "waiting", "lawyer_pdf", "flagged"):
         st.session_state.pop(key, None)
     return True

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, SHORT, load_saved_laws
+from get_laws import PROVINCE_LAWS, PROVINCE_REGULATIONS, PROVINCES, REGULATIONS, SHORT, load_saved_laws, FEDERAL_LAWS, FEDERAL_REGULATIONS
 from accounts import available as accounts_available
 from help import FREE_HELP_BY_PROVINCE
 from policies import NOT_INCLUDED, load_policies
@@ -84,10 +84,11 @@ with st.expander("Learn more about the checks"):
     st.markdown(
         "- **AI judge.** Each test question has an answer key written from the law text. A separate AI judge grades "
         "every answer as correct, wrong, or made up (stating law that isn't there).\n"
-        "- **Citation checker.** For every section an answer cites, it checks that the section exists and actually "
-        "says what the answer claims.\n"
+        "- **Citation checker.** After every answer, The Bridge re-reads each section it cited and three AI judges "
+        "check that the section exists and actually says what the answer claims. If any part may say more than the "
+        "law does, a **Check this before relying on it** box under the answer names the section and why.\n"
         "- **Confidence score (semantic entropy).** The Bridge answers the same question 5 times from the same "
-        "sections and compares the answers by meaning. Run it yourself with **How sure is this?** under any answer; "
+        "sections and compares the answers by meaning. This runs by itself after every answer; "
         "a low score shows the \"talk to a professional\" box.\n"
         "- **You.** Every answer has a **Flag this answer** button, so it can be checked against the law."
     )
@@ -253,6 +254,7 @@ with st.expander("Limitations"):
 - **Legal information, not legal advice.** It explains what the law says; it can't tell you what to do in your case.
 - **Translations are unofficial.** If you write in another language, the answer is translated, but the law text and citations are in English.
 - **Every province, Yukon and the N.W.T.** {number_word(len(LAWS)).capitalize()} Ontario Acts and {len(REGULATIONS)} regulations; everywhere else, most of the same areas with each province's own laws ({len(PROVINCE_LAWS)} Acts in all). Some Ontario laws have no match in the data for every province (for example several have no dog owners' law, and Alberta has no general health care consent law). For Quebec, only the Civil Code's articles on consent to care, the family, condominiums and leases are used, and only the Code of Civil Procedure's articles on small claims, and the French version of Quebec laws prevails if it differs from the English. Nunavut, city bylaws and court decisions aren't covered yet; for those, The Bridge only uses the federal rules and company policies.
+- **Federal laws, everywhere.** {', '.join(law['name'] for law in FEDERAL_LAWS)} (only the Criminal Code's everyday sections), plus {len(FEDERAL_REGULATIONS)} of their regulations, are searched for every province and territory, and on their own for Nunavut.
 - **Unofficial copy.** The law text comes from the A2AJ Canadian Legal Data project and is only as current as their last update.
 - **Your files are read by an AI.** If you attach a letter, notice or photo, it's sent to Claude (Anthropic's AI) to be read. It's kept only while your browser tab is open, unless you're signed in (see Your privacy). Cover up things like your SIN or bank numbers first. The Bridge doesn't check whether a document is genuine, and court decisions you upload aren't verified.
 - **Company policies change.** The library copies are dated; always check the company's official page before you rely on one.
