@@ -67,7 +67,7 @@ def rerank_retrieve(client, question, queries, k=8, province="ON"):
         max_tokens=2000,
         output_config={"effort": "low"},
         system=RERANK_PROMPT.format(k=k) if province == "ON" else
-        RERANK_PROMPT.format(k=k).replace("an Ontario law assistant", "a law assistant for " + PROVINCES[province]),
+        RERANK_PROMPT.format(k=k).replace("an Ontario law assistant", "a law assistant for " + PROVINCES.get(province, "Canada")),
         messages=[{"role": "user", "content": f"QUESTION: {question}\n\nCANDIDATE SECTIONS:\n\n{listing}"}],
     )
     reply = "".join(b.text for b in response.content if b.type == "text")

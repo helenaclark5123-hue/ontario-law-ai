@@ -1,0 +1,18 @@
+{
+  "name": "N.L.R. 69/04",
+  "province": "NL",
+  "citation": "NLR 69/04",
+  "url": "https://www.assembly.nl.ca/Legislation/sr/regulations/rc040069.htm",
+  "source_api_url": "https://www.assembly.nl.ca/Legislation/sr/regulations/rc040069.htm",
+  "scraped_timestamp": "2026-11-28T11:57:16.087000+00:00",
+  "num_sections": 2,
+  "full_text": "# Small Claims Regulations\n\nNLR 69/04\n\n*Made under the Small Claims Act*\n\n### Short title\n\n1 These regulations may be cited as the Small Claims Regulations.\n\n### Maximum amount of claim\n\n2 The maximum amount of a claim over which a judge has jurisdiction is $25,000.",
+  "sections": {
+    "1": "These regulations may be cited as the Small Claims Regulations.",
+    "2": "The maximum amount of a claim over which a judge has jurisdiction is $25,000."
+  },
+  "kind": "regulation",
+  "title": "Small Claims Regulations",
+  "parent": "N.L. Small Claims Act",
+  "display": "N.L.R. 69/04 (Small Claims Regulations), a regulation under the N.L. Small Claims Act"
+}

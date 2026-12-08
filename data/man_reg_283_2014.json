@@ -1,0 +1,20 @@
+{
+  "name": "Man. Reg. 283/2014",
+  "province": "MB",
+  "citation": "Man Reg 283/2014",
+  "url": "https://web2.gov.mb.ca/laws/regs/current/283-2014.php?lang=en",
+  "source_api_url": "https://web2.gov.mb.ca/laws/regs/current/283-2014.php?lang=en",
+  "scraped_timestamp": "2026-11-28T11:54:53.525000+00:00",
+  "num_sections": 4,
+  "full_text": "# Court of King's Bench Small Claims Practices Regulation\n\nM.R. 283/2014\n\nThe Court of King's Bench Small Claims Practices Act, C.C.S.M. c. C285\n\n### Definition\n\n1 In this regulation, \"Act\" means The Court of King's Bench Small Claims Practices Act.\n\n### Government claims heard by a judge\n\n1.1 The government is specified for the purpose of clause 2.1(2)(b) of the Act.\n\n### Claim limit\n\n1.2 For the purpose of clause 3(1)(a) of the Act, a person may file a claim under the Act for an amount not exceeding $20,000.\n\n### Coming into force\n\n2 This regulation comes into force on January 1, 2015.",
+  "sections": {
+    "1": "In this regulation, \"Act\" means The Court of King's Bench Small Claims Practices Act.",
+    "1.1": "The government is specified for the purpose of clause 2.1(2)(b) of the Act.",
+    "1.2": "For the purpose of clause 3(1)(a) of the Act, a person may file a claim under the Act for an amount not exceeding $20,000.",
+    "2": "This regulation comes into force on January 1, 2015."
+  },
+  "kind": "regulation",
+  "title": "Court of King's Bench Small Claims Practices Regulation",
+  "parent": "Manitoba Court of King's Bench Small Claims Practices Act",
+  "display": "Man. Reg. 283/2014 (Court of King's Bench Small Claims Practices Regulation), a regulation under the Manitoba Court of King's Bench Small Claims Practices Act"
+}

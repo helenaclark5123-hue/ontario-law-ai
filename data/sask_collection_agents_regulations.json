@@ -1,0 +1,20 @@
+{
+  "name": "Sask. Collection Agents Regulations",
+  "province": "SK",
+  "citation": "RRS c C-15 Reg 1",
+  "url": "https://publications.saskatchewan.ca/api/v1/products/1001/formats/1639/download",
+  "source_api_url": "https://publications.saskatchewan.ca/api/v1/products/1001/formats/1639/download",
+  "scraped_timestamp": "2026-11-28T11:22:45.896000+00:00",
+  "num_sections": 4,
+  "full_text": "# The Collection Agents Regulations\n\nRRS c C-15 Reg 1\n\n*Made under The Collection Agents Act*\n\n### Title\n\n1 These regulations may be cited as The Collection Agents Regulations.\n\n### Interpretation\n\n2 In these regulations, “Act” means The Collection Agents Act.\n\n### Licence fees\n\n3 The fee for a licence as:\n(a) a collector is $300;\n(b) a collection agent is $1,500.\n\n### Exemption from Act\n\n4 The Act does not apply to a merchant who, as incidental to his principal business,\nenters into an arrangement with other merchants whereby he agrees or undertakes\nto pay to those merchants any amount in respect of goods or services sold or supplied\nby those merchants to persons to whom he has issued credit cards.",
+  "sections": {
+    "1": "These regulations may be cited as The Collection Agents Regulations.",
+    "2": "In these regulations, “Act” means The Collection Agents Act.",
+    "3": "The fee for a licence as:\n(a) a collector is $300;\n(b) a collection agent is $1,500.",
+    "4": "The Act does not apply to a merchant who, as incidental to his principal business,\nenters into an arrangement with other merchants whereby he agrees or undertakes\nto pay to those merchants any amount in respect of goods or services sold or supplied\nby those merchants to persons to whom he has issued credit cards."
+  },
+  "kind": "regulation",
+  "title": "Collection Agents Regulations",
+  "parent": "Sask. Collection Agents Act",
+  "display": "Sask. Collection Agents Regulations (Collection Agents Regulations), a regulation under the Sask. Collection Agents Act"
+}

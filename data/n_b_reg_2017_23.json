@@ -1,0 +1,23 @@
+{
+  "name": "N.B. Reg. 2017-23",
+  "province": "NB",
+  "citation": "NB Reg 2017-23",
+  "url": "https://laws.gnb.ca/en/document/cr/2017-23",
+  "source_api_url": "https://laws.gnb.ca/en/document/cr/2017-23",
+  "scraped_timestamp": "2026-11-28T12:06:30.322000+00:00",
+  "num_sections": 7,
+  "full_text": "# Payday Lending\n\nNEW BRUNSWICK REGULATION 2017-23\n\nunder the Cost of Credit Disclosure and Payday Loans Act (O.C. 2017-184)\n\nFiled August 1, 2017\n\nUnder section 62 of the Cost of Credit Disclosure and Payday Loans Act, the Lieutenant-Governor in Council makes the following Regulation:\n\n### Citation\n\n1 This Regulation may be cited as the Payday Lending Regulation – Cost of Credit Disclosure and Payday Loans Act.\n\n### Definition of “Act”\n\n2 In this Regulation, “Act” means the Cost of Credit Disclosure and Payday Loans Act.\n\n### Limit regarding total cost of credit\n\n3 For the purposes of subsection 37.31(1) of the Act, the total cost of credit advanced under the payday loan shall not exceed the limit on the total cost of borrowing set under paragraph 347.1(2)(a.1) of the Criminal Code (Canada).\n\n### Limit regarding percentage borrowed in relation to net pay or other net income\n\n4 For the purposes of section 37.36 of the Act, the maximum amount of credit that a payday lender may extend to a borrower is 30% of the net pay or other net income that will be received by the borrower during the term of the payday loan.\n\n### Limit regarding amounts payable for default\n\n5(1) For the purposes of subsection 37.37(1) of the Act, a payday lender may, in relation to a default by a borrower under a payday loan, charge, require or accept the payment of\n(a) a penalty calculated at a rate not exceeding 2.5% per month on the amount of the payday loan in default, and\n(b) a penalty not exceeding $20 for each dishonoured cheque or dishonoured pre-authorized debit.\n5(2) The penalty referred to in paragraph (1)(a) is not to be compounded and may be charged, required or accepted only once in a 30-day period.\n\n### Limit regarding cheque cashing fees\n\n6 For the purposes of subsection 37.45(2) of the Act, the maximum amount that a person may charge, require or accept as a cheque cashing fee is\n(a) $5 for a government cheque for an amount not exceeding $2,500, and\n(b) $10 for a government cheque for an amount greater than $2,500.\n\n### Commencement\n\n7 This Regulation comes into force on January 1, 2018.",
+  "sections": {
+    "1": "This Regulation may be cited as the Payday Lending Regulation – Cost of Credit Disclosure and Payday Loans Act.",
+    "2": "In this Regulation, “Act” means the Cost of Credit Disclosure and Payday Loans Act.",
+    "3": "For the purposes of subsection 37.31(1) of the Act, the total cost of credit advanced under the payday loan shall not exceed the limit on the total cost of borrowing set under paragraph 347.1(2)(a.1) of the Criminal Code (Canada).",
+    "4": "For the purposes of section 37.36 of the Act, the maximum amount of credit that a payday lender may extend to a borrower is 30% of the net pay or other net income that will be received by the borrower during the term of the payday loan.",
+    "5": "(1) For the purposes of subsection 37.37(1) of the Act, a payday lender may, in relation to a default by a borrower under a payday loan, charge, require or accept the payment of\n(a) a penalty calculated at a rate not exceeding 2.5% per month on the amount of the payday loan in default, and\n(b) a penalty not exceeding $20 for each dishonoured cheque or dishonoured pre-authorized debit.\n(2) The penalty referred to in paragraph (1)(a) is not to be compounded and may be charged, required or accepted only once in a 30-day period.",
+    "6": "For the purposes of subsection 37.45(2) of the Act, the maximum amount that a person may charge, require or accept as a cheque cashing fee is\n(a) $5 for a government cheque for an amount not exceeding $2,500, and\n(b) $10 for a government cheque for an amount greater than $2,500.",
+    "7": "This Regulation comes into force on January 1, 2018."
+  },
+  "kind": "regulation",
+  "title": "Payday Lending",
+  "parent": "N.B. Cost of Credit Disclosure and Payday Loans Act",
+  "display": "N.B. Reg. 2017-23 (Payday Lending), a regulation under the N.B. Cost of Credit Disclosure and Payday Loans Act"
+}

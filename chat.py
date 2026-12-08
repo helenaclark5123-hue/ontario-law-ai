@@ -26,7 +26,7 @@ from dotenv import load_dotenv
 
 from answer import MODEL, NOT_FOUND, DISCLAIMER, SYSTEM_PROMPT, MissingKeyError, format_sections, rewrite_question
 from evidence import format_documents, read_files
-from get_laws import PROVINCES, cite, laws_in
+from get_laws import FEDERAL, PROVINCES, cite, laws_in
 from policies import format_policies, retrieve_policies
 from rerank import rerank_retrieve
 
@@ -91,17 +91,26 @@ If the person describes something serious rather than a small dispute (an evicti
 def province_prompt(province):
     """The answer instructions for one province. Ontario's are unchanged."""
     if province == "ON":
-        return CHAT_PROMPT
+        return CHAT_PROMPT + FEDERAL_NOTE
     if province in PROVINCES:
         name = PROVINCES[province]
         return CHAT_PROMPT.replace("people in Ontario", f"people in {name}") + f"""
 
 ## Province
-The person lives in {name}. The law sections you get are {name} laws. Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({cite(laws_in(province)[0], 1)}).""" + (QUEBEC_NOTE if province == "QC" else "")
+The person lives in {name}. The law sections you get are {name} laws, plus any federal laws (labelled as federal). Never apply Ontario law to them, and don't mention Ontario law. Cite these laws by the names given, for example ({cite(laws_in(province)[0], 1)}).""" + (QUEBEC_NOTE if province == "QC" else "") + FEDERAL_NOTE
     return CHAT_PROMPT.replace("people in Ontario", "people in Canada") + f"""
 
 ## Province
-The person lives in Nunavut or outside Canada. The Bridge has no territorial or provincial law for where they live, so the <sections> block is empty. Answer only from any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers every province plus Yukon and the Northwest Territories, but not Nunavut yet, and that a local legal clinic can help."""
+The person lives in Nunavut or outside Canada. The Bridge has no territorial or provincial law for where they live, so the <sections> block only has federal laws, which apply across Canada. Answer only from those federal laws and any federal rules or company policies provided. If they don't answer the question, say exactly "{NOT_FOUND}" and add one sentence saying The Bridge covers every province plus Yukon and the Northwest Territories, but not Nunavut's own laws yet, and that a local legal clinic can help. If the person lives outside Canada, say these federal laws only apply in Canada.""" + FEDERAL_NOTE
+
+
+FEDERAL_NOTE = """
+
+## Federal laws
+Some provided sections may be federal laws, labelled "federal law, applies in every province and territory": the Divorce Act and the Federal Child Support Guidelines, the Employment Insurance Act and Regulations, the Canada Labour Code and the Canada Labour Standards Regulations, everyday sections of the Criminal Code, the Personal Information Protection and Electronic Documents Act, the Old Age Security Act and the Canada Pension Plan. Cite them by the names given, like (Divorce Act, s. 16). Say when a point comes from federal law. A few things to keep straight:
+- Work: most jobs follow the province's employment law. The Canada Labour Code only applies to federally regulated work (for example banks, airlines, railways, telecoms, and trucking between provinces). If you don't know which kind of employer it is, say so, or ask.
+- Family: the Divorce Act applies to married people who are divorcing; the province's family law applies to unmarried couples and to separated spouses who aren't divorcing.
+- The Criminal Code describes crimes. The Bridge explains what a section says, but anyone charged with a crime, or in danger, should get a lawyer or call the police; don't say whether someone is guilty."""
 
 
 QUEBEC_NOTE = """
@@ -195,8 +204,9 @@ def prepare_turn(history, message, k=8, progress=None, documents=(), new_files=(
         rewrite = rewrite_question(client, question, province)
         flags = flags.result()
     progress("Searching the laws and picking the sections that apply")
-    sections = (rerank_retrieve(client, question, [question, rewrite] if rewrite else [question], k, province)
-                if province in PROVINCES else [])  # no provincial law for other provinces yet
+    # Nunavut and anywhere else: no provincial law yet, so only the federal laws are searched.
+    sections = rerank_retrieve(client, question, [question, rewrite] if rewrite else [question], k,
+                               province if province in PROVINCES else FEDERAL)
     policies = retrieve_policies([question, message, rewrite] if rewrite else [question, message])
 
     messages = [{"role": m["role"], "content": m["content"]} for m in history[-HISTORY_MESSAGES:]]

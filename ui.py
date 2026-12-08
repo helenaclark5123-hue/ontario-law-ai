@@ -260,6 +260,42 @@ LAWS = {
             'How do I complain about care in a nursing home?',
         ],
     },
+    "Insurance Act": {
+        "topic": "Car accidents and insurance",
+        "photo": f"{STATIC}/driving.jpg",
+        "about": "Car insurance, accident benefits after a crash, and disputes with your insurer.",
+        "examples": [
+            "I was hurt in a car accident. What benefits can I get from my insurance?",
+            "My insurer denied my accident benefits claim. What can I do?",
+        ],
+    },
+    "Succession Law Reform Act": {
+        "topic": "Wills and estates",
+        "photo": f"{STATIC}/family.jpg",
+        "about": "Making a valid will, what happens with no will, and support for family left out of a will.",
+        "examples": [
+            "What happens to my parent's property if they died without a will?",
+            "Does a handwritten will count?",
+        ],
+    },
+    "Limitations Act, 2002": {
+        "topic": "Deadlines to sue",
+        "photo": f"{STATIC}/small-claims.jpg",
+        "about": "How long you have to start a lawsuit, and when the clock starts.",
+        "examples": [
+            "How long do I have to sue someone who owes me money?",
+            "Is it too late to sue for something that happened three years ago?",
+        ],
+    },
+    "Accessibility for Ontarians with Disabilities Act, 2005": {
+        "topic": "Accessibility",
+        "photo": f"{STATIC}/disability.jpg",
+        "about": "Accessibility standards for businesses and public services, including customer service and websites.",
+        "examples": [
+            "Does a store have to let my service animal in?",
+            "What accessibility rules do businesses in Ontario have to follow?",
+        ],
+    },
 }
 
 # Topic groups for the tabs on the Home and How it works pages.
@@ -267,12 +303,14 @@ GROUPS = {
     "Housing": ["Residential Tenancies Act, 2006", "Condominium Act, 1998", "Trespass to Property Act"],
     "Work": ["Employment Standards Act, 2000", "Occupational Health and Safety Act", "Workplace Safety and Insurance Act, 1997"],
     "Money": ["Consumer Protection Act, 2002", "Payday Loans Act, 2008", "Collection and Debt Settlement Services Act"],
-    "Family": ["Family Law Act", "Children's Law Reform Act", "Child, Youth and Family Services Act, 2017"],
+    "Family": ["Family Law Act", "Children's Law Reform Act", "Child, Youth and Family Services Act, 2017",
+               "Succession Law Reform Act"],
     "Health": ["Health Care Consent Act, 1996", "Mental Health Act", "Personal Health Information Protection Act, 2004",
                "Fixing Long-Term Care Act, 2021"],
     "Benefits": ["Ontario Works Act, 1997", "Ontario Disability Support Program Act, 1997"],
-    "Rights and school": ["Human Rights Code", "Education Act"],
-    "Driving and court": ["Highway Traffic Act", "Provincial Offences Act", "Courts of Justice Act"],
+    "Rights and school": ["Human Rights Code", "Education Act", "Accessibility for Ontarians with Disabilities Act, 2005"],
+    "Driving and court": ["Highway Traffic Act", "Insurance Act", "Provincial Offences Act", "Courts of Justice Act",
+                          "Limitations Act, 2002"],
     "Everyday rules": ["Liquor Licence and Control Act, 2019", "Cannabis Control Act, 2017", "Smoke-Free Ontario Act, 2017",
                        "Dog Owners' Liability Act"],
 }

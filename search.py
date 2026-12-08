@@ -21,7 +21,7 @@ import chromadb
 import numpy as np
 from fastembed import TextEmbedding
 
-from get_laws import cite
+from get_laws import FEDERAL, cite
 
 ROOT = Path(__file__).parent
 DB_DIR = ROOT / "db"
@@ -100,11 +100,12 @@ def build():
 
 def search(question, k=5, province="ON"):
     """Return the k chunks whose meaning is closest to the question, from one
-    province's laws (Ontario unless another province is given)."""
+    province's laws (Ontario unless another province is given) and the federal
+    laws, which apply everywhere."""
     results = get_collection().query(
         query_embeddings=embed([QUERY_PREFIX + question]),
         n_results=k,
-        where={"province": province},
+        where={"province": {"$in": [province, FEDERAL]}},
     )
     return [
         {**meta, "text": doc, "score": round(1 - dist, 3)}

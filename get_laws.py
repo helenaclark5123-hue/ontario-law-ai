@@ -48,6 +48,11 @@ LAWS = [
     "Smoke-Free Ontario Act, 2017",
     "Child, Youth and Family Services Act, 2017",
     "Fixing Long-Term Care Act, 2021",
+    # Added Dec 7, 2026: car insurance and accident benefits, wills and estates, deadlines to sue, accessibility.
+    "Insurance Act",
+    "Succession Law Reform Act",
+    "Limitations Act, 2002",
+    "Accessibility for Ontarians with Disabilities Act, 2005",
 ]
 
 # Regulations made under those Acts that fill gaps the Acts leave (detailed
@@ -81,6 +86,9 @@ REGULATIONS = [
     {"citation": "O Reg 626/00", "title": "Small Claims Court Jurisdiction and Appeal Limit", "parent": "Courts of Justice Act"},
     {"citation": "O Reg 268/18", "title": "General", "parent": "Smoke-Free Ontario Act, 2017"},
     {"citation": "O Reg 493/17", "title": "Food Premises", "parent": "Health Protection and Promotion Act"},
+    {"citation": "O Reg 34/10", "title": "Statutory Accident Benefits Schedule", "parent": "Insurance Act"},
+    {"citation": "O Reg 191/11", "title": "Integrated Accessibility Standards",
+     "parent": "Accessibility for Ontarians with Disabilities Act, 2005"},
 ]
 
 
@@ -559,6 +567,133 @@ PROVINCE_REGULATIONS = [
      "parent": "N.W.T. Employment Standards Act"},
     {"province": "NT", "citation": "NWT Reg 052-2010", "name": "N.W.T. Reg. 052-2010", "title": "Residential Tenancies Regulations",
      "parent": "N.W.T. Residential Tenancies Act"},
+    # Key regulations for the other eight provinces and territories (Dec 7, 2026).
+    {"province": "SK", "citation": "RRS c S-50.12 Reg 1", "name": "Sask. Small Claims Regulations, 2017", "title": "Small Claims Regulations, 2017",
+     "parent": "Sask. Small Claims Act, 2016"},
+    {"province": "SK", "citation": "RRS c P-4.3 Reg 1", "name": "Sask. Payday Loans Regulations", "title": "Payday Loans Regulations",
+     "parent": "Sask. Payday Loans Act"},
+    {"province": "SK", "citation": "RRS c C-15 Reg 1", "name": "Sask. Collection Agents Regulations", "title": "Collection Agents Regulations",
+     "parent": "Sask. Collection Agents Act"},
+    {"province": "SK", "citation": "RRS c C-26.1 Reg 2", "name": "Sask. Condominium Property Regulations, 2001", "title": "Condominium Property Regulations, 2001",
+     "parent": "Sask. Condominium Property Act, 1993"},
+    {"province": "SK", "citation": "RRS c S-8 Reg 13", "name": "Sask. Saskatchewan Income Support Regulations", "title": "Saskatchewan Income Support Regulations",
+     "parent": "Sask. Saskatchewan Assistance Act"},
+    {"province": "SK", "citation": "RRS c S-8 Reg 11", "name": "Sask. Saskatchewan Assured Income for Disability Regulations, 2012", "title": "Saskatchewan Assured Income for Disability Regulations, 2012",
+     "parent": "Sask. Saskatchewan Assistance Act"},
+    {"province": "MB", "citation": "Man Reg 99/2007", "name": "Man. Reg. 99/2007", "title": "Payday Loans Regulation",
+     "parent": "Manitoba Consumer Protection Act"},
+    {"province": "MB", "citation": "Man Reg 52/2023", "name": "Man. Reg. 52/2023", "title": "Manitoba Child Support Guidelines Regulation",
+     "parent": "Manitoba Family Law Act"},
+    {"province": "MB", "citation": "Man Reg 164/2014", "name": "Man. Reg. 164/2014", "title": "Condominium Regulation",
+     "parent": "Manitoba Condominium Act"},
+    {"province": "MB", "citation": "Man Reg 404/88 R", "name": "Man. Reg. 404/88 R", "title": "Assistance Regulation",
+     "parent": "Manitoba Manitoba Assistance Act"},
+    {"province": "MB", "citation": "Man Reg 164/2022", "name": "Man. Reg. 164/2022", "title": "Disability Support Regulation",
+     "parent": "Manitoba Disability Support Act"},
+    {"province": "MB", "citation": "Man Reg 283/2014", "name": "Man. Reg. 283/2014", "title": "Court of King's Bench Small Claims Practices Regulation",
+     "parent": "Manitoba Court of King's Bench Small Claims Practices Act"},
+    {"province": "MB", "citation": "Man Reg 96/2017", "name": "Man. Reg. 96/2017", "title": "Preset Fines and Offence Descriptions Regulation",
+     "parent": "Manitoba Provincial Offences Act"},
+    {"province": "NS", "citation": "NS Reg 248/2009", "name": "N.S. Reg. 248/2009", "title": "Payday Lenders Regulations",
+     "parent": "N.S. Consumer Protection Act"},
+    {"province": "NS", "citation": "NS Reg 5/2021", "name": "N.S. Reg. 5/2021", "title": "Collection and Debt Management Agencies Regulations",
+     "parent": "N.S. Collection and Debt Management Agencies Act"},
+    {"province": "NS", "citation": "NS Reg 60/1971", "name": "N.S. Reg. 60/1971", "title": "Condominium Regulations",
+     "parent": "N.S. Condominium Act"},
+    {"province": "NS", "citation": "NS Reg 195/2019", "name": "N.S. Reg. 195/2019", "title": "Employment Support and Income Assistance Regulations",
+     "parent": "N.S. Employment Support and Income Assistance Act"},
+    {"province": "NS", "citation": "NS Reg 53/1998", "name": "N.S. Reg. 53/1998", "title": "Provincial Child Support Guidelines",
+     "parent": "N.S. Parenting and Support Act"},
+    {"province": "NS", "citation": "NS Reg 17/93", "name": "N.S. Reg. 17/93", "title": "Small Claims Court Forms and Procedures Regulations",
+     "parent": "N.S. Small Claims Court Act"},
+    {"province": "NB", "citation": "NB Reg 2017-23", "name": "N.B. Reg. 2017-23", "title": "Payday Lending",
+     "parent": "N.B. Cost of Credit Disclosure and Payday Loans Act"},
+    {"province": "NB", "citation": "NB Reg 2021-19", "name": "N.B. Reg. 2021-19", "title": "Child Support Guidelines",
+     "parent": "N.B. Family Law Act"},
+    {"province": "NB", "citation": "NB Reg 2009-51", "name": "N.B. Reg. 2009-51", "title": "Young Driver",
+     "parent": "N.B. Motor Vehicle Act"},
+    {"province": "NL", "citation": "NLR 10/19", "name": "N.L.R. 10/19", "title": "Payday Loans Regulations",
+     "parent": "N.L. Consumer Protection and Business Practices Act"},
+    {"province": "NL", "citation": "CNLR 986/96", "name": "C.N.L.R. 986/96", "title": "Collections Regulations",
+     "parent": "N.L. Collections Act"},
+    {"province": "NL", "citation": "NLR 80/11", "name": "N.L.R. 80/11", "title": "Condominium Regulations, 2011",
+     "parent": "N.L. Condominium Act, 2009"},
+    {"province": "NL", "citation": "NLR 40/98", "name": "N.L.R. 40/98", "title": "Child Support Guidelines Regulations",
+     "parent": "N.L. Family Law Act"},
+    {"province": "NL", "citation": "CNLR 753/96", "name": "C.N.L.R. 753/96", "title": "Highway Traffic Demerit Point System Regulations",
+     "parent": "N.L. Highway Traffic Act"},
+    {"province": "NL", "citation": "NLR 144/04", "name": "N.L.R. 144/04", "title": "Income and Employment Support Regulations",
+     "parent": "N.L. Income and Employment Support Act"},
+    {"province": "NL", "citation": "NLR 102/24", "name": "N.L.R. 102/24", "title": "Disability Benefit Regulations",
+     "parent": "N.L. Income and Employment Support Act"},
+    {"province": "NL", "citation": "NLR 69/04", "name": "N.L.R. 69/04", "title": "Small Claims Regulations",
+     "parent": "N.L. Small Claims Act"},
+    {"province": "PE", "citation": "PEI Reg EC67/13", "name": "P.E.I. Reg. EC67/13", "title": "Payday Loans Act Regulations",
+     "parent": "P.E.I. Payday Loans Act"},
+    {"province": "PE", "citation": "PEI Reg EC450/95", "name": "P.E.I. Reg. EC450/95", "title": "Collection Agencies Act Regulations",
+     "parent": "P.E.I. Collection Agencies Act"},
+    {"province": "PE", "citation": "PEI Reg EC10/78", "name": "P.E.I. Reg. EC10/78", "title": "Condominium Act Regulations",
+     "parent": "P.E.I. Condominium Act"},
+    {"province": "PE", "citation": "PEI Reg EC1216/80", "name": "P.E.I. Reg. EC1216/80", "title": "Demerit Point System Regulations",
+     "parent": "P.E.I. Highway Traffic Act"},
+    {"province": "PE", "citation": "PEI Reg EC225/07", "name": "P.E.I. Reg. EC225/07", "title": "Graduated Driver Licensing Regulations",
+     "parent": "P.E.I. Highway Traffic Act"},
+    {"province": "PE", "citation": "PEI Reg EC98/21", "name": "P.E.I. Reg. EC98/21", "title": "Child Support Regulations",
+     "parent": "P.E.I. Children's Law Act"},
+    {"province": "PE", "citation": "PEI Reg EC737/21", "name": "P.E.I. Reg. EC737/21", "title": "Supports for Persons with Disabilities Act General Regulations",
+     "parent": "P.E.I. Supports for Persons with Disabilities Act"},
+    {"province": "YT", "citation": "YOIC 1995/152", "name": "Y.O.I.C. 1995/152", "title": "Small Claims Court Regulations",
+     "parent": "Yukon Small Claims Court Act"},
+    {"province": "YT", "citation": "YOIC 2000/63", "name": "Y.O.I.C. 2000/63", "title": "Yukon Child Support Guidelines",
+     "parent": "Yukon Family Property and Support Act"},
+    {"province": "YT", "citation": "YOIC 2012/83", "name": "Y.O.I.C. 2012/83", "title": "Social Assistance Regulation",
+     "parent": "Yukon Social Assistance Act"},
+    {"province": "YT", "citation": "YOIC 2022/22", "name": "Y.O.I.C. 2022/22", "title": "Condominium General Regulation",
+     "parent": "Yukon Condominium Act, 2015"},
+    {"province": "YT", "citation": "YOIC 2025/135", "name": "Y.O.I.C. 2025/135", "title": "Collection Agents Regulation",
+     "parent": "Yukon Collection Act"},
+    {"province": "NT", "citation": "NWT Reg 138-98", "name": "N.W.T. Reg. 138-98", "title": "Child Support Guidelines",
+     "parent": "N.W.T. Children's Law Act"},
+    {"province": "NT", "citation": "NWT Reg 098-2008", "name": "N.W.T. Reg. 098-2008", "title": "Condominium Regulations",
+     "parent": "N.W.T. Condominium Act"},
+    {"province": "NT", "citation": "NWT Reg 049-2003", "name": "N.W.T. Reg. 049-2003", "title": "Debt Collection Practice Regulations",
+     "parent": "N.W.T. Consumer Protection Act"},
+    {"province": "NT", "citation": "NWT Reg 093-93", "name": "N.W.T. Reg. 093-93", "title": "Driver's Licence Demerit Point Regulations",
+     "parent": "N.W.T. Motor Vehicles Act"},
+    {"province": "NT", "citation": "NWT Reg 038-2024", "name": "N.W.T. Reg. 038-2024", "title": "Income Assistance Regulations",
+     "parent": "N.W.T. Social Assistance Act"},
+    {"province": "NT", "citation": "NWT Reg 037-2024", "name": "N.W.T. Reg. 037-2024", "title": "Income Assistance for Seniors and Persons With Disabilities Regulations",
+     "parent": "N.W.T. Social Assistance Act"},
+]
+
+# ---- Federal laws: they apply in every province and territory, so search adds them to every
+# province's own laws (their chunks are tagged with the province code "FED"). Only the Criminal
+# Code's everyday sections are used ("articles" ranges, by section number).
+FEDERAL = "FED"
+FEDERAL_LAWS = [
+    {"citation": "RSC 1985, c 3 (2nd Supp)", "name": "Divorce Act", "topic": "Divorce, custody and support"},
+    {"citation": "SC 1996, c 23", "name": "Employment Insurance Act", "topic": "Employment Insurance (EI)"},
+    {"citation": "RSC 1985, c L-2", "name": "Canada Labour Code",
+     "topic": "Federally regulated work (banks, airlines, telecoms, trucking between provinces)"},
+    {"citation": "RSC 1985, c C-46", "name": "Criminal Code",
+     "about": "self-defence, harassment, threats, assault, sexual assault, intimate images, impaired driving, theft, "
+              "extortion, break-ins, fraud, identity theft, mischief and citizen's arrest",
+     "articles": [(34, 35), (162, 162), (264, 268), (271, 273), (320, 320), (322, 322), (334, 334), (346, 346),
+                  (348, 348), (380, 380), (402, 402), (430, 430), (494, 494)],
+     # In 320, keep only impaired driving (320.11 to 320.39), not hate propaganda or conversion therapy.
+     "skip": ["320", "320.1", "320.2", "320.3", "320.4", "320.101", "320.102", "320.103", "320.104", "320.1001"],
+     "topic": "Crimes in everyday life"},
+    {"citation": "SC 2000, c 5", "name": "Personal Information Protection and Electronic Documents Act",
+     "topic": "Privacy with businesses (PIPEDA)"},
+    {"citation": "RSC 1985, c O-9", "name": "Old Age Security Act", "topic": "Old Age Security"},
+    {"citation": "RSC 1985, c C-8", "name": "Canada Pension Plan", "topic": "Canada Pension Plan"},
+]
+FEDERAL_REGULATIONS = [
+    {"citation": "SOR/97-175", "name": "SOR/97-175", "title": "Federal Child Support Guidelines", "parent": "Divorce Act"},
+    {"citation": "SOR/96-332", "name": "SOR/96-332", "title": "Employment Insurance Regulations",
+     "parent": "Employment Insurance Act"},
+    {"citation": "CRC, c 986", "name": "C.R.C., c. 986", "title": "Canada Labour Standards Regulations",
+     "parent": "Canada Labour Code"},
 ]
 
 CIVIL_CODE = "Civil Code of Québec"
@@ -599,7 +734,8 @@ def regulations_in(province):
 
 # Every document in the database: the Acts, then the regulations.
 ALL_NAMES = (LAWS + [r["name"] for r in REGULATIONS]
-             + [law["name"] for law in PROVINCE_LAWS] + [r["name"] for r in PROVINCE_REGULATIONS])
+             + [law["name"] for law in PROVINCE_LAWS] + [r["name"] for r in PROVINCE_REGULATIONS]
+             + [law["name"] for law in FEDERAL_LAWS] + [r["name"] for r in FEDERAL_REGULATIONS])
 
 
 def download_ontario(kind="LEGISLATION", province="ON"):
@@ -621,6 +757,12 @@ def official_url(api_url, province):
         return public_url(api_url)
     if province == "BC":
         return api_url.removesuffix("/xml")
+    if province == FEDERAL:
+        # .../eng/XML/D-3.4.xml -> https://laws-lois.justice.gc.ca/eng/acts/D-3.4/ (regulations: /eng/regulations/)
+        from urllib.parse import unquote
+        code = unquote(api_url.rsplit("/", 1)[-1]).removesuffix(".xml")
+        kind = "regulations" if code.startswith(("SOR", "SI", "C.R.C")) else "acts"
+        return f"https://laws-lois.justice.gc.ca/eng/{kind}/{code.replace(', ', ',_')}/"
     return api_url
 
 
@@ -710,6 +852,40 @@ def fetch_laws():
             law["title"], law["parent"] = reg["title"], reg["parent"]
             law["display"] = f"{reg['name']} ({reg['title']}), a regulation under the {reg['parent']}"
             laws.append(law)
+    laws += fetch_federal()
+    return laws
+
+
+def fetch_federal():
+    """The federal Acts and regulations in FEDERAL_LAWS / FEDERAL_REGULATIONS."""
+    laws = []
+    everywhere = "federal law, applies in every province and territory"
+    acts = download_ontario("LEGISLATION", FEDERAL)
+    for item in FEDERAL_LAWS:
+        rows = acts[acts["citation_en"] == item["citation"]]
+        if rows.empty:
+            print(f"!! Could not find '{item['citation']}' (federal) in the dataset")
+            continue
+        law = law_record(rows.iloc[0], item["name"], FEDERAL)
+        law["display"] = f"{item['name']} ({everywhere})"
+        if "articles" in item:
+            law["sections"] = {k: v for k, v in law["sections"].items()
+                               if in_ranges(k, item["articles"]) and k not in item.get("skip", [])}
+            law["num_sections"] = len(law["sections"])
+            law["display"] = f"{item['name']}, {item['about']} ({everywhere})"
+        laws.append(law)
+    regulations = download_ontario("REGULATIONS", FEDERAL)
+    for reg in FEDERAL_REGULATIONS:
+        rows = regulations[regulations["citation_en"] == reg["citation"]]
+        if rows.empty:
+            print(f"!! Could not find '{reg['citation']}' (federal) in the dataset")
+            continue
+        law = law_record(rows.iloc[0], reg["name"], FEDERAL)
+        law["kind"] = "regulation"
+        law["title"], law["parent"] = reg["title"], reg["parent"]
+        law["display"] = (f"{reg['name']} ({reg['title']}), a regulation under the {reg['parent']} "
+                          f"({everywhere})")
+        laws.append(law)
     return laws
 
 
