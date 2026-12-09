@@ -13,10 +13,10 @@ project by vibe coding with Claude Code.
 
 **This is legal information, not legal advice.**
 
-**Laws covered:** 31 Ontario Acts and 25 of their main regulations, grouped
+**Laws covered:** 34 Ontario Acts and 25 of their main regulations, grouped
 into housing, work, money, family, health, benefits, rights and school,
 driving and court, and everyday rules; every other province's, Yukon's and the
-N.W.T.'s own laws for most of the same areas; and 18 federal Acts with 8 of
+N.W.T.'s own laws for most of the same areas; and 19 federal Acts with 8 of
 their regulations, which apply everywhere. The full list is on the app's
 How it works page and in `get_laws.py`.
 
@@ -106,8 +106,8 @@ To try it on your computer without Google, run the app with
 
 ## Limitations
 
-- Ontario (31 Acts and 25 regulations, including car insurance and accident benefits, wills and estates,
-  deadlines to sue, and accessibility).
+- Ontario (34 Acts and 25 regulations, including car insurance and accident benefits, wills and estates,
+  handling an estate, powers of attorney and substitute decisions, deadlines to sue, and accessibility).
 - Federal laws, searched together with every province's own laws: the Divorce Act and the Federal Child Support
   Guidelines, the Employment Insurance Act and Regulations, the Canada Labour Code (federally regulated work) and the
   Canada Labour Standards Regulations, the Criminal Code's everyday sections only (self-defence, harassment, threats,
@@ -118,20 +118,27 @@ To try it on your computer without Google, run the app with
   Refugee Protection Act, the Citizenship Act, the Canadian Human Rights Act, the Youth Criminal Justice Act, the
   Cannabis Act (only possession, sharing and home growing), the Controlled Drugs and Substances Act, the Canada
   Student Financial Assistance Act and Regulations, the Canada Disability Benefit Act and Regulations, the Interest
-  Act, and the Wage Earner Protection Program Act and Regulations. Other federal regulations (for example the
+  Act, the Wage Earner Protection Program Act and Regulations, and the Income Tax Act's sections on the medical
+  expense and disability tax credits, the GST/HST credit, the Canada Child Benefit and the Canada Workers Benefit
+  (only those 13 sections; the GST/HST credit is in the Income Tax Act, not the Excise Tax Act). Other federal regulations (for example the
   Immigration and Refugee Protection Regulations) and the Charter aren't included; the Charter isn't in the data.
 - Every other province, Yukon and the Northwest Territories have their own
-  laws for most of the same areas, wherever the A2AJ data has a matching law: 256 Acts and 95 regulations outside
-  Ontario (B.C. 23 Acts, Alberta 24, Saskatchewan 24, Manitoba 23, Quebec 19, New Brunswick 25, Nova Scotia 24,
-  P.E.I. 26, Newfoundland and Labrador 23, Yukon 22, N.W.T. 23). Outside B.C., Alberta and Quebec, only the key
+  laws for most of the same areas, wherever the A2AJ data has a matching law: 325 Acts and 105 regulations outside
+  Ontario (B.C. 30 Acts, Alberta 31, Saskatchewan 32, Manitoba 29, Quebec 21, New Brunswick 33, Nova Scotia 32,
+  P.E.I. 31, Newfoundland and Labrador 29, Yukon 28, N.W.T. 29). This includes each place's car insurance and
+  accident benefits, wills and estates, deadlines to sue, accessibility (where it has an Act), and powers of
+  attorney and substitute decisions, with key car insurance regulations. Outside B.C., Alberta and Quebec, only the key
   regulations are included (tenancies, employment standards, payday loans, debt collection, condos, social
   assistance and disability benefits, child support guidelines, small claims, and demerit points or new drivers where
   the data has them), so other detailed rules set by regulation may be missing.
   Not available as their own law: dog owners' liability in most provinces (only Manitoba, P.E.I., Yukon and the
   N.W.T. have one; Alberta and Quebec have dangerous dog laws), Alberta general health care consent, Quebec payday
   loans, trespass and long-term care, long-term care in Manitoba, N.L., Yukon and the N.W.T., disability support
-  in Saskatchewan, N.B. and N.L., Saskatchewan's ticket procedure, and P.E.I. small claims. For Quebec, only the
-  Civil Code's articles on consent to care, the family, condominiums and leases, and the Code of Civil Procedure's
+  in Saskatchewan, N.B. and N.L., Saskatchewan's ticket procedure, P.E.I. small claims, accessibility in Alberta,
+  P.E.I., Yukon and the N.W.T., a separate wills Act in P.E.I. (its Probate Act has probate and who inherits
+  without a will), and adult guardianship in Manitoba and N.L. For Quebec, only the Civil Code's articles on
+  consent to care, protecting adults, the family, wills and estates, condominiums, leases, mandates (including
+  protection mandates) and time limits (prescription), and the Code of Civil Procedure's
   articles on small claims, are used. Nunavut's own laws
   aren't covered: the A2AJ dataset has no Nunavut laws, so for Nunavut The Bridge only uses the federal laws. For Quebec, the French version of a law prevails, plus the policy library; no city bylaws or court decisions.
   The law text is an unofficial copy, only as current as A2AJ's last update.

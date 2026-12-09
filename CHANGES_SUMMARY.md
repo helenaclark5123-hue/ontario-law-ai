@@ -1330,3 +1330,85 @@ Until then the live site looks and works exactly as before.
   `chat.py`, `README.md`, new files in `data/`, `data/chunks/FED.json`,
   `vectors/laws-FED.npz`. The How it works page lists the federal laws by
   itself from `get_laws.py`.
+
+## 42. Car insurance, wills and estates, deadlines to sue, accessibility and powers of attorney everywhere; federal tax credits and benefits (Dec 8)
+
+- **Every other province and territory** now has its own law for Ontario's
+  newest areas, wherever the A2AJ data has one (69 Acts, `PROVINCE_LAWS` in
+  `get_laws.py`):
+  - Car insurance and accident benefits: Alberta, N.S., N.B., P.E.I., Yukon and
+    N.W.T. Insurance Acts; B.C. Insurance (Vehicle) Act; Sask. Automobile
+    Accident Insurance Act; Manitoba Public Insurance Corporation Act; N.L.
+    Automobile Insurance Act; Quebec Automobile Insurance Act.
+  - Wills and estates: each place's wills and intestate succession laws (B.C.
+    and Alberta have one combined Act; P.E.I.'s Probate Act has probate and who
+    inherits without a will), plus estate administration or probate Acts in
+    Alberta, Sask., N.S., N.B., P.E.I. and Yukon.
+  - Deadlines to sue: every province's and territory's limitations Act.
+  - Accessibility: B.C., Sask., Manitoba, N.S., N.B., N.L., and Quebec's Act to
+    secure handicapped persons in the exercise of their rights.
+  - Powers of attorney and substitute decisions: powers of attorney Acts
+    everywhere, plus adult guardianship, co-decision, representation agreement,
+    supported decision-making and personal directive Acts where the data has
+    them.
+- **Key regulations (10):** Alberta Minor Injury Regulation (Alta. Reg.
+  123/2004) and Automobile Accident Insurance Benefits Regulation (Alta. Reg.
+  352/72); B.C. Enhanced Accident Benefits Regulation (B.C. Reg. 59/2021) and
+  Insurance (Vehicle) Regulation (B.C. Reg. 447/83); Sask. Automobile Accident
+  Insurance (Injury) Regulations; Manitoba's Reimbursement of Expenses (Universal
+  Bodily Injury Compensation) Regulation (Man. Reg. 40/94) and Accessible
+  Customer Service Standard Regulation (Man. Reg. 171/2015); N.B. Injury
+  Regulation (N.B. Reg. 2003-20); N.L. Automobile Insurance Regulations, 2019;
+  Quebec's indemnities regulation under the Automobile Insurance Act (CQLR c
+  A-25, r. 12).
+- **Quebec Civil Code:** now also uses articles 256-297 (protecting adults),
+  613-898 (successions: wills and estates), 2130-2185 (mandates, including
+  protection mandates) and 2875-2933 (prescription: time limits). The existing
+  articles are unchanged (1,185 articles in all, up from 691).
+- **Ontario:** the Substitute Decisions Act, 1992, the Powers of Attorney Act and
+  the Estates Administration Act, with topic cards in `ui.py` (34 Acts now).
+- **Federal:** 13 sections of the Income Tax Act: the medical expense and
+  disability tax credits (ss. 118.2-118.4), the GST/HST credit (ss. 122.5,
+  122.51), the Canada Child Benefit (ss. 122.6-122.64) and the Canada Workers
+  Benefit (ss. 122.7-122.72). The GST/HST credit is in the Income Tax Act, not the
+  Excise Tax Act, so the Excise Tax Act isn't added. `fetch_federal` takes an
+  "only" list of sections for this.
+- **Answer instructions** (`chat.py`): the Quebec note lists the new Civil Code
+  areas; the federal note lists the Income Tax Act sections, says not to work out
+  dollar amounts unless every number is in the sections, and says to use each
+  benefit's own definitions (the Canada Child Benefit's "qualified dependant" is
+  under 18; the GST/HST credit's is different).
+- **Not in the data:** accessibility Acts for Alberta, P.E.I., Yukon and the
+  N.W.T.; a separate P.E.I. wills Act; an adult guardianship Act for N.L.;
+  Manitoba's substitute decision law (its Vulnerable Persons Act was left out
+  as a different subject). The N.S. minor injury regulation's entry in the data
+  is garbled, so it was left out.
+- **Size:** 81,060 pieces of law in all (up from 69,648); the largest file is
+  `data/chunks/ON.json` at 13.5 MB.
+- **Tested on Dec 8** (full answers with the live citation check):
+  - N.S. contractor lawsuit deadline: Limitation of Actions Act, 6 of 6
+    citations verified.
+  - Ontario power of attorney for property: Substitute Decisions Act, 6 of 6
+    verified.
+  - Quebec protection mandate: Civil Code arts. 2166-2172, 7 of 7 verified.
+  - N.L. enduring power of attorney: 5 of 5 verified.
+  - B.C. mother died without a will (with details given): Wills, Estates and
+    Succession Act s. 21 ($300,000 spousal share, then half the rest), s. 24,
+    and the spousal home rules, 5 of 5 verified.
+  - Alberta whiplash cap: found the Minor Injury Regulation and asked follow-up
+    questions first (no citations yet).
+  - Manitoba store and service animal: Man. Reg. 171/2015, 4 of 5 verified;
+    one flag, correctly, for saying a store "must remove" barriers where the
+    regulation says "seek to remove".
+  - Canada Child Benefit: the first answer used the GST/HST credit's age (19)
+    instead of 18, and the check flagged it. After the new instruction, the
+    answer no longer gave a wrong age, but the check still flagged two
+    citations, while the judges' own reasons said the claims matched.
+- **Known limit:** s. 122.6 of the Income Tax Act is one long definitions
+  section, and the citation judges only see part of it, so correct Canada Child
+  Benefit answers can still be flagged.
+- **Changed files:** `get_laws.py`, `chat.py`, `ui.py`, `README.md`, new and
+  changed files in `data/`, every file in `data/chunks/`, every
+  `vectors/laws-*.npz`. Not changed: `views/` and `accounts.py`. The How it
+  works page's Quebec sentence (in `views/how_it_works.py`) still names only the
+  older Civil Code areas.

@@ -53,6 +53,10 @@ LAWS = [
     "Succession Law Reform Act",
     "Limitations Act, 2002",
     "Accessibility for Ontarians with Disabilities Act, 2005",
+    # Added Dec 8, 2026: powers of attorney, substitute decisions and handling an estate.
+    "Substitute Decisions Act, 1992",
+    "Powers of Attorney Act",
+    "Estates Administration Act",
 ]
 
 # Regulations made under those Acts that fill gaps the Acts leave (detailed
@@ -246,14 +250,19 @@ PROVINCE_LAWS = [
     {"province": "PE", "citation": "RSPEI 1988, c C-19", "name": "P.E.I. Consumer Protection Act", "topic": "Buying things", "group": "Money"},
     {"province": "PE", "citation": "RSPEI 1988, c H-12", "name": "P.E.I. Human Rights Act", "topic": "Human rights", "group": "Rights and school"},
     # Quebec. Several areas are in the Civil Code, so only its articles on those areas are used:
-    # consent to care (10-31), the family (365-612), condominiums, called divided co-ownership
-    # (1038-1109), and leases (1851-2000). Small claims are the Code of Civil Procedure's articles
+    # consent to care (10-31), protecting adults who can't decide for themselves (256-297), the family
+    # (365-612), wills and estates (613-898), condominiums, called divided co-ownership (1038-1109),
+    # leases (1851-2000), mandates, including protection mandates (2130-2185), and time limits to sue,
+    # called prescription (2875-2933). Small claims are the Code of Civil Procedure's articles
     # 536-570. Quebec has no payday loan Act (its Consumer Protection Act sets the credit rules), no
     # trespass Act, and no separate long-term care Act in the data.
     {"province": "QC", "citation": "CQLR c CCQ-1991", "name": "Civil Code of Québec",
-     "topic": "Renting, condos, family, parenting and consent to care", "group": "Housing",
-     "articles": [(10, 31), (365, 612), (1038, 1109), (1851, 2000)],
-     "about": "articles on consent to care, the family, condominiums (divided co-ownership) and leases"},
+     "topic": "Renting, condos, family, parenting, consent to care, wills and estates, protection mandates and time limits",
+     "group": "Housing",
+     "articles": [(10, 31), (256, 297), (365, 612), (613, 898), (1038, 1109), (1851, 2000), (2130, 2185), (2875, 2933)],
+     "about": "articles on consent to care, protecting adults, the family, wills and estates (successions), "
+              "condominiums (divided co-ownership), leases, mandates (including protection mandates) and "
+              "time limits (prescription)"},
     {"province": "QC", "citation": "CQLR c N-1.1", "name": "Que. Act respecting labour standards", "topic": "Work",
      "group": "Work"},
     {"province": "QC", "citation": "CQLR c P-40.1", "name": "Que. Consumer Protection Act", "topic": "Buying things and credit",
@@ -666,6 +675,96 @@ PROVINCE_REGULATIONS = [
      "parent": "N.W.T. Social Assistance Act"},
 ]
 
+# Added Dec 8, 2026: Ontario's newest areas everywhere else (car insurance and accident benefits, wills
+# and estates, deadlines to sue, accessibility), plus powers of attorney and substitute decisions. Not in the
+# data: accessibility Acts for Alberta, P.E.I., Yukon and the N.W.T.; a separate wills Act for P.E.I. (its
+# Probate Act has the wills rules); an adult guardianship Act for N.L. and Manitoba (Manitoba's is about
+# vulnerable persons with a mental disability, left out). Quebec's wills, estates, protection mandates and
+# time limits are Civil Code articles (see the Civil Code entry above).
+PROVINCE_LAWS += [
+    {"province": "AB", "citation": "RSA 2000, c I-3", "name": "Alberta Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "AB", "citation": "SA 2010, c W-12.2", "name": "Alberta Wills and Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "AB", "citation": "SA 2014, c E-12.5", "name": "Alberta Estate Administration Act", "topic": "Handling an estate (probate)", "group": "Family"},
+    {"province": "AB", "citation": "RSA 2000, c L-12", "name": "Alberta Limitations Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "AB", "citation": "RSA 2000, c P-20", "name": "Alberta Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "AB", "citation": "SA 2008, c A-4.2", "name": "Alberta Adult Guardianship and Trusteeship Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "AB", "citation": "RSA 2000, c P-6", "name": "Alberta Personal Directives Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "BC", "citation": "RSBC 1996, c 231", "name": "B.C. Insurance (Vehicle) Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "BC", "citation": "SBC 2009, c 13", "name": "B.C. Wills, Estates and Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "BC", "citation": "SBC 2012, c 13", "name": "B.C. Limitation Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "BC", "citation": "SBC 2021, c 19", "name": "B.C. Accessible British Columbia Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "BC", "citation": "RSBC 1996, c 370", "name": "B.C. Power of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "BC", "citation": "RSBC 1996, c 405", "name": "B.C. Representation Agreement Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "BC", "citation": "RSBC 1996, c 6", "name": "B.C. Adult Guardianship Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "SK", "citation": "RSS 1978, c A-35", "name": "Sask. Automobile Accident Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "SK", "citation": "SS 1996, c W-14.1", "name": "Sask. Wills Act, 1996", "topic": "Wills and estates", "group": "Family"},
+    {"province": "SK", "citation": "SS 2019, c I-13.2", "name": "Sask. Intestate Succession Act, 2019", "topic": "Wills and estates", "group": "Family"},
+    {"province": "SK", "citation": "SS 1998, c A-4.1", "name": "Sask. Administration of Estates Act", "topic": "Handling an estate (probate)", "group": "Family"},
+    {"province": "SK", "citation": "SS 2004, c L-16.1", "name": "Sask. Limitations Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "SK", "citation": "SS 2023, c 19", "name": "Sask. Accessible Saskatchewan Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "SK", "citation": "SS 2002, c P-20.3", "name": "Sask. Powers of Attorney Act, 2002", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "SK", "citation": "SS 2000, c A-5.3", "name": "Sask. Adult Guardianship and Co-decision-making Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "MB", "citation": "CCSM c P215", "name": "Manitoba Public Insurance Corporation Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "MB", "citation": "CCSM c W150", "name": "Manitoba Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "MB", "citation": "CCSM c I85", "name": "Manitoba Intestate Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "MB", "citation": "CCSM c L150", "name": "Manitoba Limitations Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "MB", "citation": "CCSM c A1.7", "name": "Manitoba Accessibility for Manitobans Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "MB", "citation": "CCSM c P97", "name": "Manitoba Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NS", "citation": "RSNS 1989, c 231", "name": "N.S. Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "NS", "citation": "RSNS 1989, c 505", "name": "N.S. Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NS", "citation": "RSNS 1989, c 236", "name": "N.S. Intestate Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NS", "citation": "SNS 2000, c 31", "name": "N.S. Probate Act", "topic": "Handling an estate (probate)", "group": "Family"},
+    {"province": "NS", "citation": "SNS 2014, c 35", "name": "N.S. Limitation of Actions Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "NS", "citation": "SNS 2017, c 2", "name": "N.S. Accessibility Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "NS", "citation": "RSNS 1989, c 352", "name": "N.S. Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NS", "citation": "SNS 2017, c 4", "name": "N.S. Adult Capacity and Decision-making Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NB", "citation": "RSNB 1973, c I-12", "name": "N.B. Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "NB", "citation": "RSNB 1973, c W-9", "name": "N.B. Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NB", "citation": "RSNB 1973, c D-9", "name": "N.B. Devolution of Estates Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NB", "citation": "SNB 1982, c P-17.1", "name": "N.B. Probate Court Act", "topic": "Handling an estate (probate)", "group": "Family"},
+    {"province": "NB", "citation": "SNB 2009, c L-8.5", "name": "N.B. Limitation of Actions Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "NB", "citation": "SNB 2024, c 27", "name": "N.B. Accessibility Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "NB", "citation": "SNB 2019, c 30", "name": "N.B. Enduring Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NB", "citation": "SNB 2022, c 60", "name": "N.B. Supported Decision-Making and Representation Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NL", "citation": "RSNL 1990, c A-22", "name": "N.L. Automobile Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "NL", "citation": "RSNL 1990, c W-10", "name": "N.L. Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NL", "citation": "RSNL 1990, c I-21", "name": "N.L. Intestate Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NL", "citation": "SNL 1995, c L-16.1", "name": "N.L. Limitations Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "NL", "citation": "SNL 2021, c A-1.001", "name": "N.L. Accessibility Act", "topic": "Accessibility", "group": "Rights and school"},
+    {"province": "NL", "citation": "RSNL 1990, c E-11", "name": "N.L. Enduring Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "PE", "citation": "RSPEI 1988, c I-4", "name": "P.E.I. Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "PE", "citation": "RSPEI 1988, c P-21", "name": "P.E.I. Probate Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "PE", "citation": "RSPEI 1988, c S-7", "name": "P.E.I. Statute of Limitations", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "PE", "citation": "RSPEI 1988, c P-16.1", "name": "P.E.I. Powers of Attorney and Personal Directives Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "PE", "citation": "RSPEI 1988, c A-4.2", "name": "P.E.I. Adult Guardianship and Trusteeship Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "YT", "citation": "RSY 2002, c 119", "name": "Yukon Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "YT", "citation": "RSY 2002, c 230", "name": "Yukon Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "YT", "citation": "RSY 2002, c 77", "name": "Yukon Estate Administration Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "YT", "citation": "RSY 2002, c 139", "name": "Yukon Limitation of Actions Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "YT", "citation": "RSY 2002, c 73", "name": "Yukon Enduring Power of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "YT", "citation": "SY 2003, c 21, Sch A", "name": "Yukon Adult Protection and Decision Making Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NT", "citation": "RSNWT 1988, c I-4", "name": "N.W.T. Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "NT", "citation": "RSNWT 1988, c W-5", "name": "N.W.T. Wills Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NT", "citation": "RSNWT 1988, c I-10", "name": "N.W.T. Intestate Succession Act", "topic": "Wills and estates", "group": "Family"},
+    {"province": "NT", "citation": "RSNWT 1988, c L-8", "name": "N.W.T. Limitation of Actions Act", "topic": "Deadlines to sue", "group": "Driving and court"},
+    {"province": "NT", "citation": "SNWT 2001, c 15", "name": "N.W.T. Powers of Attorney Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "NT", "citation": "SNWT 1994, c 29", "name": "N.W.T. Guardianship and Trusteeship Act", "topic": "Powers of attorney and substitute decisions", "group": "Family"},
+    {"province": "QC", "citation": "CQLR c A-25", "name": "Que. Automobile Insurance Act", "topic": "Car insurance and accident benefits", "group": "Driving and court"},
+    {"province": "QC", "citation": "CQLR c E-20.1", "name": "Que. Act to secure handicapped persons in the exercise of their rights", "topic": "Accessibility", "group": "Rights and school"},
+]
+PROVINCE_REGULATIONS += [
+    {"province": "AB", "citation": "Alta Reg 123/2004", "name": "Alta. Reg. 123/2004", "title": "Minor Injury Regulation", "parent": "Alberta Insurance Act"},
+    {"province": "AB", "citation": "Alta Reg 352/72", "name": "Alta. Reg. 352/72", "title": "Automobile Accident Insurance Benefits Regulation", "parent": "Alberta Insurance Act"},
+    {"province": "BC", "citation": "BC Reg 59/2021", "name": "B.C. Reg. 59/2021", "title": "Enhanced Accident Benefits Regulation", "parent": "B.C. Insurance (Vehicle) Act"},
+    {"province": "BC", "citation": "BC Reg 447/83", "name": "B.C. Reg. 447/83", "title": "Insurance (Vehicle) Regulation", "parent": "B.C. Insurance (Vehicle) Act"},
+    {"province": "SK", "citation": "RRS c A-35 Reg 5", "name": "Sask. Automobile Accident Insurance (Injury) Regulations", "title": "Automobile Accident Insurance (Injury) Regulations", "parent": "Sask. Automobile Accident Insurance Act"},
+    {"province": "MB", "citation": "Man Reg 40/94", "name": "Man. Reg. 40/94", "title": "Reimbursement of Expenses (Universal Bodily Injury Compensation) Regulation", "parent": "Manitoba Public Insurance Corporation Act"},
+    {"province": "MB", "citation": "Man Reg 171/2015", "name": "Man. Reg. 171/2015", "title": "Accessible Customer Service Standard Regulation", "parent": "Manitoba Accessibility for Manitobans Act"},
+    {"province": "NB", "citation": "NB Reg 2003-20", "name": "N.B. Reg. 2003-20", "title": "Injury Regulation", "parent": "N.B. Insurance Act"},
+    {"province": "NL", "citation": "NLR 56/19", "name": "N.L.R. 56/19", "title": "Automobile Insurance Regulations, 2019", "parent": "N.L. Automobile Insurance Act"},
+    {"province": "QC", "citation": "CQLR c A-25, r 12", "name": "CQLR c A-25, r. 12", "title": "Regulation respecting indemnities payable under Title II of the Automobile Insurance Act", "parent": "Que. Automobile Insurance Act"},
+]
+
 # ---- Federal laws: they apply in every province and territory, so search adds them to every
 # province's own laws (their chunks are tagged with the province code "FED"). Only the Criminal
 # Code's everyday sections are used ("articles" ranges, by section number).
@@ -711,6 +810,13 @@ FEDERAL_LAWS = [
     {"citation": "RSC 1985, c I-15", "name": "Interest Act", "topic": "Interest rates on loans and mortgages"},
     {"citation": "SC 2005, c 47, s 1", "name": "Wage Earner Protection Program Act",
      "topic": "Unpaid wages when an employer goes bankrupt"},
+    {"citation": "RSC 1985, c 1 (5th Supp)", "name": "Income Tax Act",
+     "about": "the medical expense and disability tax credits, the GST/HST credit, the Canada Child Benefit "
+              "and the Canada Workers Benefit",
+     # Only these sections; the GST/HST credit is in the Income Tax Act (s. 122.5), not the Excise Tax Act.
+     "only": ["118.2", "118.3", "118.4", "122.5", "122.51", "122.6", "122.61", "122.62", "122.63", "122.64",
+              "122.7", "122.71", "122.72"],
+     "topic": "Tax credits and benefits"},
 ]
 FEDERAL_REGULATIONS = [
     {"citation": "SOR/97-175", "name": "SOR/97-175", "title": "Federal Child Support Guidelines", "parent": "Divorce Act"},
@@ -902,9 +1008,10 @@ def fetch_federal():
             continue
         law = law_record(rows.iloc[0], item["name"], FEDERAL)
         law["display"] = f"{item['name']} ({everywhere})"
-        if "articles" in item:
+        if "articles" in item or "only" in item:
             law["sections"] = {k: v for k, v in law["sections"].items()
-                               if in_ranges(k, item["articles"]) and k not in item.get("skip", [])}
+                               if (k in item["only"] if "only" in item else in_ranges(k, item["articles"]))
+                               and k not in item.get("skip", [])}
             law["num_sections"] = len(law["sections"])
             law["display"] = f"{item['name']}, {item['about']} ({everywhere})"
         laws.append(law)

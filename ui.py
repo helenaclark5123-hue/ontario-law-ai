@@ -295,6 +295,31 @@ LAWS = {
             "Does a store have to let my service animal in?",
             "What accessibility rules do businesses in Ontario have to follow?",
         ],
+    },    "Substitute Decisions Act, 1992": {
+        "topic": "Powers of attorney",
+        "photo": f"{STATIC}/consent.jpg",
+        "about": "Powers of attorney for property and personal care, guardians, and who decides when someone can't.",
+        "examples": [
+            "How do I make a power of attorney for my mother?",
+            "What can a power of attorney for personal care decide?",
+        ],
+    },
+    "Powers of Attorney Act": {
+        "topic": "Powers of attorney",
+        "photo": f"{STATIC}/consent.jpg",
+        "about": "The older general rules on powers of attorney, used together with the Substitute Decisions Act.",
+        "examples": [
+            "Does a power of attorney end when the person dies?",
+        ],
+    },
+    "Estates Administration Act": {
+        "topic": "Handling an estate",
+        "photo": f"{STATIC}/family.jpg",
+        "about": "How an estate passes to the estate trustee and heirs, and selling property from an estate.",
+        "examples": [
+            "My father died. Who handles his estate?",
+            "Can the estate trustee sell the house?",
+        ],
     },
 }
 
@@ -304,7 +329,8 @@ GROUPS = {
     "Work": ["Employment Standards Act, 2000", "Occupational Health and Safety Act", "Workplace Safety and Insurance Act, 1997"],
     "Money": ["Consumer Protection Act, 2002", "Payday Loans Act, 2008", "Collection and Debt Settlement Services Act"],
     "Family": ["Family Law Act", "Children's Law Reform Act", "Child, Youth and Family Services Act, 2017",
-               "Succession Law Reform Act"],
+               "Succession Law Reform Act", "Estates Administration Act", "Substitute Decisions Act, 1992",
+               "Powers of Attorney Act"],
     "Health": ["Health Care Consent Act, 1996", "Mental Health Act", "Personal Health Information Protection Act, 2004",
                "Fixing Long-Term Care Act, 2021"],
     "Benefits": ["Ontario Works Act, 1997", "Ontario Disability Support Program Act, 1997"],
