@@ -10,12 +10,12 @@ from urllib.parse import quote_plus
 
 import streamlit as st
 
-from get_laws import PROVINCE_LAWS, PROVINCES
+from get_laws import FEDERAL_LAWS, PROVINCE_LAWS, PROVINCES
 from results_summary import latest_result
 from ui import GROUPS, LAWS, STATIC, footer, section_counts, start_chat
 
 sections = sum(section_counts().values())
-law_count = len(LAWS) + len(PROVINCE_LAWS)
+law_count = len(LAWS) + len(PROVINCE_LAWS) + len(FEDERAL_LAWS)
 result = latest_result()
 
 # A coverage card was clicked: open the chat with its example question.
@@ -303,6 +303,18 @@ others = "".join(
     for c in OTHERS
 )
 national = "".join([
+    card("Separation and divorce", "Getting a divorce, parenting orders and child and spousal support under federal law.",
+         "Divorce Act", "How long do we have to be separated before we can get a divorce?"),
+    card("EI and pensions", "Employment Insurance, Old Age Security and the Canada Pension Plan.",
+         "Employment Insurance Act, OAS, CPP", "I quit my job because my boss harassed me. Can I still get EI?"),
+    card("Debt and bankruptcy", "Bankruptcy, consumer proposals, interest rates, and unpaid wages when an employer goes under.",
+         "Bankruptcy and Insolvency Act, Interest Act", "What is the difference between bankruptcy and a consumer proposal?"),
+    card("Tax benefits", "The Canada Child Benefit, the GST/HST credit, the disability tax credit and the Canada Workers Benefit.",
+         "Income Tax Act", "Who can claim the disability tax credit?"),
+    card("Immigration and citizenship", "Permanent residence, sponsorship, refugee claims and becoming a citizen.",
+         "Immigration and Refugee Protection Act, Citizenship Act", "How long do I have to live in Canada before I can apply for citizenship?"),
+    card("Criminal law", "Everyday Criminal Code rules, youth justice, cannabis and drugs.",
+         "Criminal Code, Youth Criminal Justice Act, Controlled Drugs and Substances Act", "If I call 911 for someone overdosing, can I be charged for having drugs?"),
     card("Flights and phone plans", "Delays, cancellations, lost bags, and cancelling a phone contract.",
          "Air Passenger Protection Regulations, CRTC codes",
          "The airline lost my checked suitcase for more than 21 days. What does it have to pay me?"),
@@ -315,13 +327,14 @@ st.markdown(
       <div class="sec-head"><span class="kicker">Coverage</span>
         <h2>Built around the law people actually run into</h2>
         <p class="sec-sub">{law_count} laws: {len(LAWS)} in Ontario and {len(PROVINCE_LAWS)} across the other provinces and
-          territories, plus federal travel and phone rules. Choose one to start with an example question.</p></div>
+          territories, plus {len(FEDERAL_LAWS)} federal laws that apply everywhere, and federal travel and phone rules. Choose one to start with an example question.</p></div>
       <div class="cover-group"><div class="group-title">Ontario <span>{len(LAWS)} laws</span></div>
         <div class="cards area-grid">{ontario}</div></div>
       <div class="cover-group"><div class="group-title">Every other province and territory <span>{len(PROVINCE_LAWS)} laws</span></div>
         <p class="cover-note">Each with its own laws for most of the same areas as Ontario, wherever it has a matching law.</p>
         <div class="cards area-grid">{others}</div></div>
-      <div class="cover-group"><div class="group-title">Across Canada</div>
+      <div class="cover-group"><div class="group-title">Across Canada <span>{len(FEDERAL_LAWS)} federal laws</span></div>
+        <p class="cover-note">Federal laws are searched alongside your province or territory's own laws, and on their own for Nunavut.</p>
         <div class="cards area-grid">{national}</div></div>
     </section>
     """,

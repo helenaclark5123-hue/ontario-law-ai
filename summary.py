@@ -195,7 +195,8 @@ def make_pdf(summary, messages, province=""):
         details.append(f"Area of law: {summary['area']}")
     para("   |   ".join(details), size=9, color=grey)
     para("Facts are as reported by the client and have not been verified. "
-         "Prepared with The Bridge, a legal information tool.", size=8.5, color=grey)
+         "Prepared with The Bridge, a legal information tool, from an unofficial copy of the legislation; "
+         "check the official text before relying on it.", size=8.5, color=grey)
 
     if summary.get("overview"):
         heading("Matter overview")
@@ -259,7 +260,4 @@ def make_pdf(summary, messages, province=""):
         heading("Client's questions for counsel")
         bullets(summary["questions"], numbered=True)
 
-    pdf.ln(2)
-    para("This summary describes what the law says, based on an unofficial copy of the legislation. "
-         "It is not legal advice and may be incomplete. Always check the official text.", size=8.5, color=grey)
     return bytes(pdf.output())

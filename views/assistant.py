@@ -566,7 +566,7 @@ SCROLL_HOLD = """<script>
   const GAP = 90;  // room for the top bar
   function limitFor(box) {
     const asks = box.querySelectorAll('[data-testid="stChatMessage"]:has(.user-msg)');
-    if (!asks.length) return Infinity;
+    if (!asks.length) return 0;  // nothing asked yet: keep the page at its top
     const last = asks[asks.length - 1];
     const top = last.getBoundingClientRect().top - box.getBoundingClientRect().top + real.get.call(box);
     return Math.max(0, top - GAP);
@@ -575,6 +575,8 @@ SCROLL_HOLD = """<script>
     const box = document.querySelector('[data-testid="stAppScrollToBottomContainer"]');
     if (!box || box.__bridgeHeld) return;
     box.__bridgeHeld = true;
+    // Streamlit may already have pulled an empty chat to the bottom, hiding its heading.
+    if (!box.querySelector('[data-testid="stChatMessage"]')) real.set.call(box, 0);
     Object.defineProperty(box, "scrollTop", {
       configurable: true,
       get() { return real.get.call(this); },

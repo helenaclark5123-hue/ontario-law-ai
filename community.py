@@ -47,6 +47,7 @@ Turn it away ("reject") only if it is: spam or advertising; hateful, harassing o
 
 If you publish, make the smallest edits needed to make it anonymous, and otherwise keep the person's own words exactly:
 - Replace names of people with their role in brackets, like [my landlord], [my manager], [my ex].
+  Replace the whole phrase so no word is doubled: "my landlord John Smith" becomes "[my landlord]", not "my [my landlord]".
 - Replace names of businesses, buildings and organizations with a general description in brackets, like [a large grocery chain], [a food delivery app], [my property management company]. Government bodies and tribunals (like the Landlord and Tenant Board or Service Canada) can stay.
 - Replace street addresses, unit numbers, phone numbers, emails, websites, and account, file, case, licence or policy numbers with [removed].
 - Keep cities and provinces, dates, amounts and what happened.

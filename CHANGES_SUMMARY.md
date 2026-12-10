@@ -1412,3 +1412,37 @@ Until then the live site looks and works exactly as before.
   `vectors/laws-*.npz`. Not changed: `views/` and `accounts.py`. The How it
   works page's Quebec sentence (in `views/how_it_works.py`) still names only the
   older Civil Code areas.
+
+## 43. Site review: fixes to the home page, phone chat page, community stories and lawyer PDF (Dec 9)
+
+A walk through every page on desktop and on a phone-sized screen, trying each
+feature on the local copy and the live site.
+
+- **Home page left out the federal laws.** The count said 359 laws and named
+  only "federal travel and phone rules", although 19 federal Acts are searched
+  with every province. The count now includes them (378), and "Across Canada"
+  has six new cards (separation and divorce, EI and pensions, debt and
+  bankruptcy, tax benefits, immigration and citizenship, criminal law), each
+  opening an example question.
+- **Phone chat page opened scrolled past its own heading.** Streamlit pulled
+  the empty chat to the bottom. The scroll rule now keeps a chat with nothing
+  asked at its top; after a question it still holds the question near the top
+  while the answer is written (checked: question stayed in view).
+- **Community anonymizer could double words** ("My [my landlord]"). The
+  instructions now say to replace the whole phrase. Retested on two made-up
+  stories: names, a business and an address removed, no doubled words.
+- **Lawyer PDF put one disclaimer line alone on a blank last page.** That line
+  now sits in the header, under "Facts are as reported by the client"; the
+  footer on every page still says it is legal information, not legal advice.
+- **How it works page** now lists all the Quebec Civil Code areas in use
+  (adds protecting adults, successions, mandates and prescription).
+- **Checked and working (Dec 9):** home, assistant, Consumer Resolution,
+  community posting and sorting, How it works, sign-in page; a federal tax
+  question ("Who can claim the disability tax credit?", Ontario) cited Income
+  Tax Act s. 118.3, both citations passed the live check, confidence medium
+  (4 of 5 agreed). Live pages load in about 2 seconds once the app is awake.
+- **Not changed:** the community page still keeps stories only until the app
+  restarts, until the Supabase database is set up (docs/ACCOUNTS_SETUP.md).
+- **Changed files:** `views/home.py`, `views/assistant.py`,
+  `views/how_it_works.py`, `community.py`, `summary.py`,
+  `CHANGES_SUMMARY.md`.
