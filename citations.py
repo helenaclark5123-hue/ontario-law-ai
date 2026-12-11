@@ -264,9 +264,36 @@ def judge_support(client, citations, model=JUDGE_MODEL):
         c["reason"] = (reasons[0] if reasons else "(judges split)") + f"  [votes: {c['votes']}]"
 
 
+# Province laws are stored as "Alberta Consumer Protection Act", "B.C. ...", but
+# answers often write just "Consumer Protection Act". Before reading citations,
+# the short name of each law the answer was given is expanded to its full name.
+PROVINCE_PREFIX = re.compile(r"^(B\.C\.|Alberta|Alta\.|Sask\.|Manitoba|Man\.|N\.S\.|N\.B\.|N\.L\.|P\.E\.I\.|"
+                             r"Que\.|Yukon|N\.W\.T\.)\s+")
+
+
+def expand_short_names(text, laws):
+    """Write each given province law's full name where the answer used its short name."""
+    for law in sorted(laws, key=len, reverse=True):
+        prefix = PROVINCE_PREFIX.match(law)
+        if not prefix:
+            continue
+        short = law[prefix.end():]
+
+        def full(m, law=law):
+            # Leave it if any province's tag is already in front ("Alberta Residential Tenancies Act").
+            return m.group(0) if TAG_BEFORE.search(m.string[:m.start()]) else law
+        text = re.sub(rf"{re.escape(short)}(?!\w)(?!,\s*\d{{4}})", full, text)
+    return text
+
+
+TAG_BEFORE = re.compile(r"(?:B\.C\.|Alberta|Alta\.|Sask\.|Manitoba|Man\.|N\.S\.|N\.B\.|N\.L\.|P\.E\.I\.|Que\.|Yukon|"
+                        r"N\.W\.T\.|Ontario)\s+$")
+
+
 def check_citations(client, answer_text, sections_used=(), model=JUDGE_MODEL):
     """Check every citation in an answer. Returns (citations, summary)."""
     laws_used = {s["law"] for s in sections_used}
+    answer_text = expand_short_names(answer_text, laws_used)
     default_law = laws_used.pop() if len(laws_used) == 1 else None
     citations = extract_citations(answer_text, default_law)
 
@@ -277,6 +304,11 @@ def check_citations(client, answer_text, sections_used=(), model=JUDGE_MODEL):
         c["given"] = (c["law"], c["section"]) in given
         if (c["law"], c["section"]) in sections:
             to_judge.append(c)
+        elif c["law"] == "unknown law":
+            # The answer gave a section number without a law name we know, so
+            # there's nothing to look up. Not counted as a missing section.
+            c["status"] = "unclear"
+            c["reason"] = "the answer doesn't say clearly which law this section is from"
         else:
             c["status"] = "not_found"
             c["reason"] = "this section isn't in the law database"

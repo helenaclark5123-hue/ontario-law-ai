@@ -213,7 +213,8 @@ def citation_check(client, answer_text, sections):
     claims (three AI judges vote, as in the tests). Returns a short list."""
     found, _ = check_citations(client, answer_text, sections)
     return [{"ref": cite(c["law"], c["section"]), "status": c["status"],
-             "reason": c.get("reason", "").split("  [votes:")[0]} for c in found]
+             "reason": c.get("reason", "").split("  [votes:")[0]}
+            for c in found if c["law"] != "unknown law"]  # no law named: nothing to check
 
 
 @st.fragment(run_every=2)
@@ -257,6 +258,7 @@ def cited_law_check(i, message):
         n = len(results)
         which = "the cited section" if n == 1 else "both cited sections" if n == 2 else f"all {n} cited sections"
         rest = (" and found nothing the law doesn't support." if checked == n else
+                "; none were contradicted, though none clearly match the answer either." if checked == 0 else
                 f"; {checked} clearly {'matches' if checked == 1 else 'match'} the answer and none were contradicted.")
         st.caption(f"Citations checked: The Bridge re-read {which}{rest}")
 

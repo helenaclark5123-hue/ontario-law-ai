@@ -1485,3 +1485,34 @@ feature on the local copy and the live site.
 - **Changed files:** `policies.py`, `help.py`, `app.py`,
   `views/how_it_works.py`, `README.md`, `vectors/policies.npz`, 8 new files in
   `policies/`.
+
+## 45. Live citation check now works with short law names outside Ontario (Dec 11)
+
+Found while trying the new company policies on the live site:
+
+- **Short names weren't checked.** Laws outside Ontario are stored with a
+  province tag ("Alberta Consumer Protection Act", "B.C. Business Practices
+  and Consumer Protection Act"), but answers often write the name without it.
+  The check didn't recognise those, so:
+  - A Home Depot question (Alberta) cited "Consumer Protection Act (s. 27)"
+    and got no citation check at all.
+  - An Instacart question (B.C.) cited "Business Practices and Consumer
+    Protection Act (s. 55) ... s. 50" and showed a false warning: "unknown
+    law, s. 50: this section isn't in The Bridge's copy of the law."
+- **Fix (`citations.py`):** before reading citations, the short name of each
+  province law the answer was given is expanded to its full name. A name that
+  already has a province tag in front, and Ontario names with a year
+  ("Consumer Protection Act, 2002"), are left alone.
+- **A section number with no law named** is now marked "unclear" instead of
+  "not found", and the app leaves it out of the check line instead of warning
+  that the section is missing. When no citation clearly matches, the check
+  line now says "none were contradicted, though none clearly match the answer
+  either" instead of "0 clearly match".
+- **Checked (Dec 11):** the Alberta answer's s. 27 is now found and verified
+  (3 of 3 judges); the B.C. answer's ss. 55 and 50 are both found and
+  verified; a bare "s. 12" is marked unclear, not missing.
+- **Live site, Dec 11 (before this fix), new policies in use:** Rogers (Ont.):
+  15-day in-store return, high confidence. Home Depot (Alta.): the 30-day rule
+  for power tools, high confidence. Instacart (B.C.): the one-week guarantee,
+  and no law that forces a refund, high confidence.
+- **Changed files:** `citations.py`, `views/assistant.py`.
