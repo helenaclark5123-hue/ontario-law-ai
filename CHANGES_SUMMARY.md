@@ -1446,3 +1446,42 @@ feature on the local copy and the live site.
 - **Changed files:** `views/home.py`, `views/assistant.py`,
   `views/how_it_works.py`, `community.py`, `summary.py`,
   `CHANGES_SUMMARY.md`.
+
+## 44. More company policies for the Consumer Resolution Bot (Dec 11)
+
+- **Eight new sources** in the policy library (now 23), each downloaded from
+  the official page on Dec 11, 2026 and dated:
+  - Phone and internet: Rogers (returning a phone or accessory), Bell
+    (equipment returns and refunds).
+  - Food and delivery: Instacart Canada (quality guarantee terms).
+  - Stores and returns: Home Depot Canada, IKEA Canada and Apple Canada return
+    policies, and the federal Office of Consumer Affairs page on when a store
+    has to give a refund or exchange.
+  - New group, Banks and credit cards: the Financial Consumer Agency of
+    Canada's page on complaining to your bank. Answers in this group now list
+    FCAC under "Where people in this situation can go".
+- **Tried and left out** (listed on the How it works page): Air Transat (site
+  doesn't allow automated reading); VIA Rail and TELUS (their pages fill in
+  the policy text only in a browser, so the download got menus); Loblaw
+  stores (no official return policy page found).
+- **Page footers are now skipped** when a policy page is split into sections,
+  so footer links (for example IKEA's loyalty program) aren't searched.
+- **Live site fix:** the app rebuilt the policy search only when it was empty,
+  so new companies could be missed after an update. It now rebuilds whenever
+  the saved policies change (`policies_version()` and `section_count()`).
+- **Checked (Dec 11, Ontario, Consumer Resolution Bot on):**
+  - Each new company is found for a matching question, and none for "My
+    landlord won't fix the heat".
+  - "I bought a bookcase at IKEA 5 months ago and opened it. The store refused
+    my return." It asked one follow-up (damaged or changed mind), then cited
+    IKEA's 90-day rule for opened products and the federal consumer office,
+    and wrote scripts. It first called that office "Ontario's regulator", so
+    the source is now named "Office of Consumer Affairs (Government of
+    Canada)".
+  - "Someone used my credit card for $600 and my bank refuses to refund it."
+    Cited FCAC and Ontario's Consumer Protection Act s. 99 (credit card
+    charge reversal); both citations passed the live check; confidence medium
+    (3 of 5 agreed).
+- **Changed files:** `policies.py`, `help.py`, `app.py`,
+  `views/how_it_works.py`, `README.md`, `vectors/policies.npz`, 8 new files in
+  `policies/`.

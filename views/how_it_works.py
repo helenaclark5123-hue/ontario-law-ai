@@ -60,7 +60,7 @@ with st.expander("Learn more about how an answer is made"):
         f"are matched by meaning against every section of the {number_word(len(LAWS))} Acts and {len(REGULATIONS)} "
         "regulations. Claude reads short previews of about 40 matches and picks the 8 sections that answer the "
         "question best, pulled in whole so related rules and exceptions stay together. For flights, phone and "
-        "internet, food delivery and store returns, matching federal rules and company policies are added too. "
+        "internet, food delivery, store returns and bank complaints, matching federal rules and company policies are added too. "
         "Claude then writes the answer using only those sources, cites one for every point, says \"I couldn't find "
         "this\" when they don't cover the question, and asks a follow-up if a key fact is missing."
     )
@@ -233,13 +233,13 @@ with st.expander(f"Ontario laws covered ({len(LAWS)} Acts and {len(REGULATIONS)}
 
 with st.expander(f"Federal rules and company policies ({len(load_policies())} sources)"):
     st.markdown(
-        "For a lost bag, a cancelled flight, a phone contract, a delivery order or a store return, The Bridge also "
+        "For a lost bag, a cancelled flight, a phone contract, a delivery order, a store return or a bank complaint, The Bridge also "
         "checks official rules and company policies, each downloaded from the official page and dated. Answers say "
         "which kind of rule they're quoting: a **federal regulation** or **regulator rules** that companies must "
         "follow, or a **company policy**, which is the company's own description of its process and can change."
     )
     library = load_policies()
-    for group in ["Air travel", "Phone and internet", "Food and delivery", "Stores and returns"]:
+    for group in ["Air travel", "Phone and internet", "Food and delivery", "Stores and returns", "Banks and credit cards"]:
         st.markdown(f"**{group}**")
         for pol in [x for x in library if x["group"] == group]:
             st.markdown(f"- [{pol['name']}]({pol['url']}) ({pol['kind'].lower()}, checked {pol['checked']}): "

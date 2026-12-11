@@ -88,8 +88,10 @@ def load_api_key():
 def ensure_database(data_version=None):
     """Build the search database when it's missing or out of date.
 
-    data_version (the law data file's size and date) makes this run again
-    whenever the laws change, instead of reusing the first result.
+    data_version (the law and policy files' sizes and dates) makes this run
+    again whenever the laws or company policies change, instead of reusing the
+    first result. The policy search is rebuilt whenever its size doesn't match
+    the saved policies, so new companies show up after an update.
 
     The database (db/) isn't uploaded to GitHub, because it's too big. It's
     rebuilt here from the law chunks (data/chunks/, one file per province) and the saved search
@@ -113,14 +115,15 @@ def ensure_database(data_version=None):
     if count != len(load_chunks()):
         with st.spinner("Getting the law search ready..."):
             build()
-    if policies.get_collection().count() == 0:
+    if policies.get_collection().count() != policies.section_count():
         with st.spinner("Getting the policy search ready..."):
             policies.build_index()
 
 
 load_api_key()
 from make_chunks import chunks_version  # noqa: E402
-ensure_database(chunks_version())
+from policies import policies_version  # noqa: E402
+ensure_database((chunks_version(), policies_version()))
 apply_style()
 st.logo("static/logo.svg", size="large", link="https://ontario-law-ai-hairmdjbph7rmavchjbpbd.streamlit.app/")
 

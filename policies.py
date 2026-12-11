@@ -83,6 +83,12 @@ SOURCES = [
     {"group": "Phone and internet", "name": "CCTS: How to file a complaint", "kind": REGULATOR,
      "url": "https://www.ccts-cprst.ca/for-consumers/telecom-complaints/methods-of-submitting-a-complaint/",
      "about": "The free complaints commission for phone, internet and TV services."},
+    {"group": "Phone and internet", "name": "Rogers: Returning a wireless phone or accessory", "kind": COMPANY,
+     "url": "https://www.rogers.com/support/mobility/returning-a-wireless-phone-or-accessory",
+     "about": "Rogers' return period and conditions for phones and accessories."},
+    {"group": "Phone and internet", "name": "Bell: Equipment returns and refunds", "kind": COMPANY,
+     "url": "https://support.bell.ca/billing-and-accounts/Policies/Returns",
+     "about": "Bell's return period and conditions for phones and other equipment."},
     # ---- Food and delivery (for Karen Mode) ----------------------------------
     {"group": "Food and delivery", "name": "DoorDash: Missing or incorrect items", "kind": COMPANY,
      "url": "https://help.doordash.com/en-us/consumers/article/my-order-was-missing-an-item-incorrect-order",
@@ -91,6 +97,9 @@ SOURCES = [
     {"group": "Food and delivery", "name": "SkipTheDishes: Frequently asked questions", "kind": COMPANY,
      "url": "https://www.skipthedishes.com/faq",
      "about": "Skip's answers on wrong orders, cancellations, refunds and contacting support."},
+    {"group": "Food and delivery", "name": "Instacart Canada: Quality guarantee terms", "kind": COMPANY,
+     "url": "https://instacart.ca/help/article/quality-guarantee-terms",
+     "about": "Instacart's refunds and credits for missing, damaged or wrong grocery items."},
     # ---- Stores -------------------------------------------------------------
     {"group": "Stores and returns", "name": "Canadian Tire: Returns", "kind": COMPANY,
      "url": "https://www.canadiantire.ca/en/customer-service/returns.html",
@@ -101,6 +110,22 @@ SOURCES = [
     {"group": "Stores and returns", "name": "Walmart Canada: Standard return policy", "kind": COMPANY,
      "url": "https://www.walmart.ca/en/help/article/return-policy/6657a60d5a3f4e6cbd1409330b680562",
      "about": "Walmart Canada's return policy."},
+    {"group": "Stores and returns", "name": "Home Depot Canada: Return policy", "kind": COMPANY,
+     "url": "https://www.homedepot.ca/returns",
+     "about": "Home Depot Canada's return period, exceptions and refunds."},
+    {"group": "Stores and returns", "name": "IKEA Canada: Return policy", "kind": COMPANY,
+     "url": "https://www.ikea.com/ca/en/customer-service/returns-claims/return-policy",
+     "about": "IKEA Canada's return periods for unopened and opened products, and exceptions."},
+    {"group": "Stores and returns", "name": "Apple Canada: Sales and refund policy", "kind": COMPANY,
+     "url": "https://www.apple.com/ca/legal/sales-support/sales-policies/retail_ca.html",
+     "about": "Apple's return period, refunds and price adjustments for purchases in Canada."},
+    {"group": "Stores and returns", "name": "Office of Consumer Affairs (Government of Canada): Refund and exchange", "kind": REGULATOR,
+     "url": "https://ised-isde.canada.ca/site/office-consumer-affairs/en/business-practices-and-consumer-concerns/refund-and-exchange",
+     "about": "The federal consumer office's explanation of when a store has to give a refund or exchange."},
+    # ---- Banks and credit cards ---------------------------------------------
+    {"group": "Banks and credit cards", "name": "FCAC: How to file a complaint with your financial institution", "kind": REGULATOR,
+     "url": "https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html",
+     "about": "The federal agency's steps for complaining to a bank or credit card company, and where to go next."},
 ]
 
 # Tried and left out (Nov 25, 2026), so nobody adds them by mistake:
@@ -112,6 +137,9 @@ NOT_INCLUDED = {
     "Uber Eats": "its help pages block automated reading",
     "Amazon.ca": "its robots rules don't allow automated reading",
     "Tim Hortons and McDonald's Canada": "no published refund policy for wrong orders was found",
+    "Air Transat": "its website doesn't allow automated reading (Dec 11, 2026)",
+    "VIA Rail and TELUS": "their pages load the policy text only in a browser, so the download got just menus (Dec 11, 2026)",
+    "Loblaw stores (Real Canadian Superstore and others)": "no official return policy page was found (Dec 11, 2026)",
 }
 
 # Headings of menus, footers and other parts that aren't the policy itself.
@@ -178,7 +206,8 @@ def split_page(markdown, start=None, end=None):
             level, title = len(heading.group(1)), clean(heading.group(2))
             path = {k: v for k, v in path.items() if k < level}
             path[level] = title
-            skipping = bool(SKIP_HEADING.search(title))
+            # Skip menus and the like, and everything under a page's footer.
+            skipping = bool(SKIP_HEADING.search(title)) or any("footer" in t.lower() for t in path.values())
         else:
             body.append(line)
     flush()
@@ -306,6 +335,16 @@ def load_policies():
     """Every saved source, in the order of SOURCES."""
     saved = {p.stem: json.loads(p.read_text()) for p in POLICY_DIR.glob("*.json")}
     return [saved[slug(s["name"])] for s in SOURCES if slug(s["name"]) in saved]
+
+
+def policies_version():
+    """Changes whenever a saved policy file is added, removed or updated."""
+    return tuple(sorted((f.name, f.stat().st_size, f.stat().st_mtime) for f in POLICY_DIR.glob("*.json")))
+
+
+def section_count():
+    """How many sections the policy search should hold."""
+    return sum(len(chunk([(p["heading"], p["text"]) for p in pol["parts"]])) for pol in load_policies())
 
 
 def get_collection():

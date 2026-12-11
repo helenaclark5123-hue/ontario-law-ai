@@ -44,11 +44,14 @@ How it works page and in `get_laws.py`.
      (who, dates, amounts, key wording), which are shown to the person, used to
      search the laws, and given to the answer. Files are kept only for the
      browser session.
-   - **Policy library** (`policies.py`, `policies/`): for flights, phone and
-     internet, and store returns, the federal Air Passenger Protection
-     Regulations, the CRTC Wireless and Internet Codes, the Canadian
-     Transportation Agency and CCTS complaint pages, and the published policies
-     of Air Canada, WestJet, Porter, Canadian Tire, Best Buy and Walmart. Each
+   - **Policy library** (`policies.py`, `policies/`, 23 sources): for flights,
+     phone and internet, food delivery, store returns and bank complaints, the
+     federal Air Passenger Protection Regulations, the CRTC Wireless and
+     Internet Codes, the Canadian Transportation Agency, CCTS, Financial
+     Consumer Agency of Canada and federal Office of Consumer Affairs pages, and
+     the published policies of Air Canada, WestJet, Porter, Rogers, Bell,
+     DoorDash, SkipTheDishes, Instacart, Canadian Tire, Best Buy, Walmart, Home
+     Depot, IKEA and Apple. Each
      is downloaded from its official page, dated, split into sections and kept
      in its own search collection. Answers say whether they're quoting a rule
      companies must follow or a company's own policy. Refresh with
@@ -145,8 +148,10 @@ To try it on your computer without Google, run the app with
 - Search can miss the right section when people describe problems in everyday words.
 - Translations into other languages are unofficial.
 - Company policies change; the library copies are dated and only cover the
-  companies listed. Flair, Costco and Shoppers Drug Mart couldn't be included
-  because their sites block automated reading.
+  companies listed. Some couldn't be included: Flair, Costco, Amazon, Uber
+  Eats and Air Transat block automated reading, and VIA Rail's and TELUS's
+  pages only show their text in a browser (the full list is on the How it
+  works page).
 - Attached files are sent to Anthropic's API to be read. The Bridge doesn't check
   whether a document is genuine, and court decisions people upload aren't verified.
 - On Streamlit Community Cloud, "Check for updates" changes and flagged answers

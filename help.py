@@ -52,12 +52,17 @@ CCTS = ("Commission for Complaints for Telecom-television Services (CCTS)",
         "A free, independent service for complaints about phone, internet and TV providers.",
         "https://www.ccts-cprst.ca/for-consumers/telecom-complaints/methods-of-submitting-a-complaint/")
 
+FCAC = ("Financial Consumer Agency of Canada",
+        "If your bank or credit card company doesn't resolve a complaint, FCAC explains your rights and the next step.",
+        "https://www.canada.ca/en/financial-consumer-agency/services/complaints.html")
+
 # Next steps by policy library group (see policies.py).
 POLICY_NEXT_STEPS = {
     "Air travel": [CTA],
     "Phone and internet": [CCTS],
     "Stores and returns": [CONSUMER, SMALL_CLAIMS],
     "Food and delivery": [CONSUMER, SMALL_CLAIMS],
+    "Banks and credit cards": [FCAC],
 }
 
 NEXT_STEPS = {
@@ -167,7 +172,7 @@ POLICY_NEXT_STEPS_BY_PROVINCE = {
     "ON": POLICY_NEXT_STEPS,
     "BC": {**POLICY_NEXT_STEPS, "Stores and returns": [BC_CPBC, BC_CRT], "Food and delivery": [BC_CPBC, BC_CRT]},
     "AB": {**POLICY_NEXT_STEPS, "Stores and returns": [AB_CONSUMER, AB_COURT], "Food and delivery": [AB_CONSUMER, AB_COURT]},
-    "OTHER": {k: v for k, v in POLICY_NEXT_STEPS.items() if k in ("Air travel", "Phone and internet")},
+    "OTHER": {k: v for k, v in POLICY_NEXT_STEPS.items() if k in ("Air travel", "Phone and internet", "Banks and credit cards")},
 }
 
 FREE_HELP_BY_PROVINCE = {
